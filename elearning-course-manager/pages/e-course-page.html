@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/e-course-page.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Thanh menu -->
+      <div class="menu-bar">
+        <div class="manager-item">
+          <div class="logo">
+            <img src="../icons/LogoPhennikaa.png" alt="LogoPhennikaa" />
+          </div>
+          <div class="search-input">
+            <input
+              class="input-search-content"
+              type="text"
+              placeholder="Tìm kiếm"
+            />
+            <span class="place_holder"
+              ><img src="../icons/IconSearch.png"
+            /></span>
+          </div>
+          <div class="list-manager">
+            <ul>
+              <li>
+                <img class="menu-icon" src="../icons/IconAccounts.png" /><span>
+                  Tài khoản</span
+                >
+              </li>
+              <li>
+                <img class="menu-icon" src="../icons/IconPartner.png" /><span>
+                  Đối tác</span
+                >
+              </li>
+              <li>
+                <img class="menu-icon" src="../icons/IconCourses.png" /><span>
+                  Khóa học (E-learning)</span
+                >
+              </li>
+              <li>
+                <img class="menu-icon" src="../icons/IconClasses.png" /><span>
+                  Lớp học offline</span
+                >
+              </li>
+              <li>
+                <img class="menu-icon" src="../icons/IconExams.png" /><span>
+                  Kỳ thi</span
+                >
+              </li>
+              <li>
+                <img
+                  class="menu-icon"
+                  src="../icons/IconCertificate.png"
+                /><span> Chứng chỉ</span>
+              </li>
+              <li>
+                <img class="menu-icon" src="../icons/IconFinance.png" /><span>
+                  Báo cáo tài chính</span
+                >
+              </li>
+              <li>
+                <img
+                  class="menu-icon"
+                  src="../icons/IconInfrastructure.png"
+                /><span> Cơ sở hạ tầng</span>
+              </li>
+              <li>
+                <img
+                  class="menu-icon"
+                  src="../icons/IconNotice_News.png"
+                /><span> Tin tức, thông báo</span>
+              </li>
+              <li>
+                <img class="menu-icon" src="../icons/IconSetting.png" /><span>
+                  Cấu hình</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Accounts -->
+        <div class="Account">
+          <div class="avt-present">
+            <img src="../icons/AvatarUser.png" alt="AvatarUser" />
+          </div>
+          <div class="infor-account">
+            <div class="NameUser">
+              <div class="user-name">Trần Hữu Nam</div>
+              <div class="logOut-icon">
+                <img src="../icons/IconLogOut.png" alt="" />
+              </div>
+            </div>
+            <span class="user-email">namtran94@phenikaa.com</span>
+          </div>
+        </div>
+      </div>
+      <!-- Phần nội dung chính và danh sách -->
+      <div class="main-content">
+        <div class="header-content">
+          <!-- Khối chuyển hướng -->
+          <div class="manage-page">
+            <span class="icon-home"><img src="../icons/IconHome.png" /></span>
+            <span style="color: #932f08">Danh sách khoá học</span>
+          </div>
+          <!-- Khối title và các button -->
+          <div class="title-block">
+            <span class="title-list">Danh sách khóa học</span>
+            <div class="button-action">
+              <button class="import-list">
+                <img src="../icons/excelIcon.png" />Tải danh sách
+              </button>
+              <div class="select-upload">
+                <select class="import-select">
+                  <option selected value="0">Nhập từ file</option>
+                  <option value="1">Upload file</option>
+                  <option value="2">Tải template</option>
+                </select>
+                <img
+                  class="select-vecto"
+                  src="../icons/selectVector.png"
+                  alt=""
+                />
+              </div>
+              <button
+                onclick="openAddCourse()"
+                style="cursor: pointer"
+                class="add-account"
+              >
+                + Thêm khóa học
+              </button>
+            </div>
+          </div>
+          <!-- Khối bộ lọc -->
+          <div class="filter-list">
+            <ul>
+              <li style="color: #932f08; background-color: #fff1eb">
+                Tất cả <span style="color: #932f08">130</span>
+              </li>
+              <li>CNTT <span>32</span></li>
+              <li>Marketing <span>50</span></li>
+              <li>Thiết kế <span>16</span></li>
+            </ul>
+          </div>
+          <!-- Khối lọc và tìm kiếm -->
+          <div class="filter-search">
+            <button class="btn-filter">
+              <img src="../icons/filterIcon.png" /> Bộ lọc
+            </button>
+            <div class="search-input-main">
+              <input type="text" class="input-block" placeholder="Tìm kiếm" />
+              <div class="search-placeholder">
+                <img src="../icons/IconSearch.png" />
+              </div>
+            </div>
+          </div>
+          <!-- Table danh sách khóa học -->
+          <div class="list-course">
+            <table>
+              <thead>
+                <tr id="thead-row">
+                  <th><input type="checkbox" class="checkbox" /></th>
+                  <th>Mã khóa học</th>
+                  <th>Tên khóa học</th>
+                  <th>Tên đối tác</th>
+                  <th>Số bài học</th>
+                  <th>Thời lượng</th>
+                  <th colspan="2"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox" class="checkbox" /></td>
+                  <td>TK002341</td>
+                  <td>Nhập môn lập trình C++</td>
+                  <td>FPT Software</td>
+                  <td>24</td>
+                  <td>2</td>
+                  <td class="deleteIcon">
+                    <img src="../icons/deleteIcon.png" />
+                  </td>
+                  <td class="editIcon"><img src="../icons/editIcon.png" /></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="checkbox" /></td>
+                  <td>TK002341</td>
+                  <td>Nhập môn lập trình C++</td>
+                  <td>FPT Software</td>
+                  <td>24</td>
+                  <td>2</td>
+                  <td class="deleteIcon">
+                    <img src="../icons/deleteIcon.png" />
+                  </td>
+                  <td class="editIcon"><img src="../icons/editIcon.png" /></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="checkbox" /></td>
+                  <td>TK002341</td>
+                  <td>Nhập môn lập trình C++</td>
+                  <td>FPT Software</td>
+                  <td>24</td>
+                  <td>2</td>
+                  <td class="deleteIcon">
+                    <img src="../icons/deleteIcon.png" />
+                  </td>
+                  <td class="editIcon"><img src="../icons/editIcon.png" /></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="checkbox" /></td>
+                  <td>TK002341</td>
+                  <td>Nhập môn lập trình C++</td>
+                  <td>FPT Software</td>
+                  <td>24</td>
+                  <td>2</td>
+                  <td class="deleteIcon">
+                    <img src="../icons/deleteIcon.png" />
+                  </td>
+                  <td class="editIcon"><img src="../icons/editIcon.png" /></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="checkbox" /></td>
+                  <td>TK002341</td>
+                  <td>Nhập môn lập trình C++</td>
+                  <td>FPT Software</td>
+                  <td>24</td>
+                  <td>2</td>
+                  <td class="deleteIcon">
+                    <img src="../icons/deleteIcon.png" />
+                  </td>
+                  <td class="editIcon"><img src="../icons/editIcon.png" /></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pagination">
+              <div class="tfoot-row">
+                <div>
+                  <button class="prev-btn">
+                    <img src="../icons/iconNavLeft.png" /> &#160;Trang trước
+                  </button>
+                </div>
+                <div>Trang 1 trong 152</div>
+                <div>
+                  <button class="next-btn">
+                    Trang sau &#160;<img
+                      style="color: #101828"
+                      src="../icons/iconNavRight.png"
+                    />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- model -->
+    <div class="model-add-course">
+      <div class="overlay-model-course"></div>
+      <div class="around">
+        <div class="around-header">
+          <h2>Thêm khoá học</h2>
+
+          <span
+            ><img class="exit-model" src="../icons/exitIcon.png" alt="X"
+          /></span>
+        </div>
+        <div class="around-body">
+          <div class="around-left">
+            <div>Thông tin chung</div>
+            <span>Cập nhật thông tin cơ bản về khoá học</span>
+          </div>
+          <div class="around-right">
+            <div class="modal">
+              <div class="modal-body">
+                <div class="upload-box">
+                  <span class="img-upload">
+                    <img src="../icons/uploadIcon.png" />
+                  </span>
+                  <p>
+                    <span style="cursor: pointer">Click to upload banner</span>
+                    or drag & drop<br />
+                    SVG, PNG, JPG or GIF (max. 1200x800px)
+                  </p>
+                </div>
+                <div class="form-group">
+                  <label>Tên khóa học</label>
+                  <input
+                    style="width: 100%; height: 40px; padding: 10px"
+                    type="text"
+                    placeholder="Nhập tên khóa học"
+                  />
+                </div>
+
+                <div class="form-group inline">
+                  <div class="half-width">
+                    <label>Đối tượng học</label>
+                    <select>
+                      <option>Mới bắt đầu</option>
+                      <option>Mới bắt đầu</option>
+                    </select>
+                    <img src="../icons/selectVector.png" class="icon-down" />
+                  </div>
+                  <div class="half-width">
+                    <label>Ước tính giờ học</label>
+                    <input class="select" type="text" />
+                  </div>
+                </div>
+
+                <div class="form-group inline">
+                  <div class="half-width">
+                    <label>Ngành nghề</label>
+                    <select>
+                      <option>Công nghệ thông tin</option>
+                    </select>
+                    <img src="../icons/selectVector.png" class="icon-down" />
+                  </div>
+                  <div class="half-width">
+                    <label>Trung tâm</label>
+                    <select>
+                      <option>Rikkei Academy</option>
+                    </select>
+                    <img src="../icons/selectVector.png" class="icon-down" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Mô tả khoá học</label>
+                  <input
+                    style="width: 100%; height: 40px; padding: 10px"
+                    class="description"
+                    type="text"
+                    placeholder="Nhập mã khóa học của bạn"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Các kỹ năng được học</label>
+                  <div class="form-group-input">
+                    <input
+                      style="width: 100%; height: 40px; padding: 10px"
+                      type="text"
+                      placeholder="HTML căn bản"
+                    />
+                    <button style="cursor: pointer" class="add-skill">
+                      <img src="../icons/addIcon.png" alt="+" />Thêm kỹ năng
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Mức giá</label>
+                  <input
+                    style="width: 100%; height: 40px; padding: 10px"
+                    type="text"
+                    placeholder="Nhập giá tiền khóa học"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="around-footer">
+          <button
+            style="background-color: #ffffff; cursor: pointer"
+            class="cancel-btn"
+          >
+            Hủy
+          </button>
+          <button
+            style="
+              background-color: #ffb194;
+              color: #ffffff;
+              border-color: #ffb194;
+              cursor: pointer;
+            "
+            class="submit-btn"
+          >
+            Tạo khóa học
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="../javascripts/e-course-page.js"></script>
+  </body>
+</html>

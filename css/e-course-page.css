@@ -390,6 +390,7 @@ tr > th {
   background-color: white;
   border-radius: 16px;
   padding: 1vw;
+  margin-bottom: 10px;
 }
 .around-header {
   display: flex;
@@ -455,6 +456,12 @@ button,
 select {
   border: 1px solid #d0d5dd;
   border-radius: 8px;
+}
+.modal-body input:focus,
+button:focus,
+select:focus {
+  outline: none;
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
 }
 .upload-box {
   width: 654px;
@@ -553,7 +560,7 @@ input::placeholder {
 }
 .around-footer {
   border-top: 1px solid #d0d5dd;
-  padding: 10px 20px;
+  padding: 7px 20px;
   display: flex;
   justify-content: end;
   gap: 1vw;

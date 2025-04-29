@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm Đối Tác</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/test.css">
+</head>
+
+<body>
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+        Thêm đối tác
+    </button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="border-bottom: none;">
+                    <h5 class="modal-title">Thêm đối tác</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" style="display: flex; gap: 32px;">
+                    <div class="general-info">
+                        <span class="info-title">Thông tin chung</span><br>
+                        <span class="info-subtitle">Cập nhật thông tin chung về đối tác</span>
+                    </div>
+
+                    <form class="form-container">
+                        <div class="upload-container">
+                            <img id="preview-image" class="upload-avatar" src="../assest/icon/Avatar.png" alt="Avatar">
+                            <button class="upload-button" type="button"
+                                onclick="document.getElementById('upload-input').click()">
+                                <img class="upload-icon" src="../assest/icon/Featured icon.png" alt="">
+                                <span class="upload-text">Click to upload</span>
+                                <span class="upload-subtext">SVG, PNG, JPG or GIF (max. 400x400px)</span>
+                            </button>
+                            <input type="file" id="upload-input" class="upload-input" style="display: none;"
+                                accept="image/*" onchange="handleImageUpload(event)">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="partner-name" class="form-label">Tên đối tác</label>
+                            <input type="text" id="partner-name" class="form-input" placeholder="Nhập tên đối tác">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="partner-address" class="form-label">Địa chỉ văn phòng</label>
+                            <input type="text" id="partner-address" class="form-input" placeholder="Nhập địa chỉ"
+                                style="background: url('../assest/icon/MapPin.png') no-repeat 10px center; background-size: 20px; padding-left: 40px;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="partner-website" class="form-label">Website</label>
+                            <input type="url" id="partner-website" class="form-input" placeholder="Nhập website"
+                                style="background: url('../assest/icon/GlobeSimple.png') no-repeat 10px center; background-size: 20px; padding-left: 40px;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="partner-hotline" class="form-label">Hotline</label>
+                            <input type="phone" id="partner-hotline" class="form-input" placeholder="Nhập số điện thoại"
+                                style="background: url('../assest/icon/phone.png') no-repeat 10px center; background-size: 20px; padding-left: 40px;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="partner-email" class="form-label">Email</label>
+                            <input type="email" id="partner-email" class="form-input" placeholder="Nhập email đối tác"
+                                style="background: url('../assest/icon/mail.png') no-repeat 10px center; background-size: 20px; padding-left: 40px;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="partner-specialization" class="form-label">Chuyên ngành</label>
+                            <input type="text" id="partner-specialization" class="form-input"
+                                placeholder="Nhập mã số thuế">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-primary">Thêm đối tác</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous">
+        </script>
+    <script src="../js/test.js"></script>
+</body>
+
+</html>

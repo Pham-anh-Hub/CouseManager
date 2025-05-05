@@ -461,7 +461,7 @@ th {
     height: 44px;
 }
 
-.partnerTableBody td {
+#partnerTableBody td {
     height: 72px;
     border-bottom: 1px solid rgb(203, 203, 203);
     font-size: 14px;
@@ -517,4 +517,67 @@ th {
     font-size: 14px;
     font-weight: 500;
     color: #667085;
+}
+
+#deleteModal .modal-content {
+    width: 452px;
+    height: 196px;
+}
+
+#deleteModal .modal-footer {
+    border-top: none;
+}
+
+#confirmDeleteButton {
+    background-color: #B54115;
+}
+
+/* Style cho các thẻ chuyên ngành */
+.specialization-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding: 8px;
+}
+
+.specialization-tag {
+    border-radius: 12px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: #2D3748;
+    white-space: nowrap;
+    font-weight: 500;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.more-tags {
+    background-color: #EDF2F7;
+    border-radius: 12px;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: #4A5568;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.more-tags:hover {
+    background-color: #E2E8F0;
+}
+
+/* Màu sắc cụ thể cho từng chuyên ngành (có thể thêm vào nếu muốn ghi đè) */
+.specialization-tag[style*="CNTT"] {
+    color: #0369A1;
+    border-color: #BAE6FD;
+}
+
+.specialization-tag[style*="Marketing"] {
+    color: #166534;
+    border-color: #BBF7D0;
+}
+
+.specialization-tag[style*="Design"] {
+    color: #7E22CE;
+    border-color: #E9D5FF;
 }

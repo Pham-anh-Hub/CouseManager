@@ -130,8 +130,8 @@ ul {
   padding: 20px 16px;
 }
 /* Phần điều hướng */
-.header-content {
-}
+/* .header-content {
+} */
 .manage-page {
   margin-bottom: 1vh;
   display: flex;
@@ -209,6 +209,9 @@ ul {
   border-radius: 8px;
   padding: 8px 12px;
   cursor: pointer;
+}
+.add-course:checked ~ .model-add-course {
+  display: block;
 }
 
 .filter-list ul {

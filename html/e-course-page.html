@@ -150,9 +150,18 @@
           <div class="title-block">
             <span class="title-list">Danh sách khóa học</span>
             <div class="button-action">
-              <button class="import-list">
+              <button onclick="triggerFileInput()" class="import-list">
                 <img src="../assest/icon/ms_excel.png" />Tải danh sách
               </button>
+              <!-- Input file ẩn -->
+              <input
+                type="file"
+                class="import-clone"
+                accept=".csv, .txt, xlsx, .xls"
+                style="display: none"
+                onchange="importCourse()"
+              />
+
               <div class="select-input">
                 <select class="import-select">
                   <option selected value="">Nhập từ file</option>
@@ -166,7 +175,7 @@
                   alt=""
                 />
               </div>
-              <button class="add-course">
+              <button onclick="addCourseToList()" class="add-course">
                 <img
                   style="width: 12px; height: 12px"
                   src="../assest/icon/plus.png"
@@ -179,7 +188,10 @@
           <!-- Khối bộ lọc -->
           <div class="filter-list">
             <ul>
-              <li style="color: #932f08; background-color: #fff1eb">
+              <li
+                class="block-active"
+                style="color: #932f08; background-color: #fff1eb"
+              >
                 Tất cả <span style="color: #932f08">130</span>
               </li>
               <li>CNTT <span>32</span></li>
@@ -211,10 +223,18 @@
               <th colspan="2"></th>
             </thead>
             <tbody class="tbody">
-              <tr>
+              <!-- <tr>
                 <td><input class="checkbox" type="checkbox" /></td>
                 <td>TK002341</td>
-                <td>Nhập môn lập trình C++</td>
+                <td>
+                  <a
+                    style="text-decoration: none; color: #101828"
+                    href="../html/update-infor-course.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Nhập môn lập trình C++</a
+                  >
+                </td>
                 <td>FPT Software</td>
                 <td>24</td>
                 <td>2</td>
@@ -226,26 +246,48 @@
               <tr>
                 <td><input class="checkbox" type="checkbox" /></td>
                 <td>TK002341</td>
-                <td>Nhập môn lập trình C++</td>
-                <td>FPT Software</td>
-                <td>24</td>
+                <td>
+                  <a
+                    style="text-decoration: none; color: #101828"
+                    href="../html/update-infor-course.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Nhập môn lập trình Python
+                  </a>
+                </td>
+                <td>Rikkei Academy</td>
+                <td>32</td>
                 <td>2</td>
                 <td class="deleteIcon">
                   <img src="../assest/icon/Delete.png" />
                 </td>
-                <td class="editIcon"><img src="../assest/icon/Edit.png" /></td>
+                <td class="editIcon">
+                  <img src="../assest/icon/Edit.png" />
+                </td>
               </tr>
               <tr>
                 <td><input class="checkbox" type="checkbox" /></td>
                 <td>TK002341</td>
-                <td>Nhập môn lập trình C++</td>
-                <td>FPT Software</td>
-                <td>24</td>
-                <td>2</td>
+                <td>
+                  <a
+                    style="text-decoration: none; color: #101828"
+                    href="../html/update-infor-course.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Nhập môn lập trình Python
+                  </a>
+                </td>
+                <td>FPT</td>
+                <td>16</td>
+                <td>3</td>
                 <td class="deleteIcon">
                   <img src="../assest/icon/Delete.png" />
                 </td>
-                <td class="editIcon"><img src="../assest/icon/Edit.png" /></td>
+                <td class="editIcon">
+                  <img src="../assest/icon/Edit.png" />
+                </td>
               </tr>
               <tr>
                 <td><input class="checkbox" type="checkbox" /></td>
@@ -272,7 +314,7 @@
                 <td class="editIcon">
                   <img src="../assest/icon/Edit.png" />
                 </td>
-              </tr>
+              </tr> -->
             </tbody>
             <tfoot>
               <tr>
@@ -309,7 +351,11 @@
         <div class="around-header">
           <h2>Thêm khoá học</h2>
           <span
-            ><img class="exit-model" src="../assest/icon/x.png" alt="X"
+            ><img
+              onclick="exitModel()"
+              class="exit-model"
+              src="../assest/icon/x.png"
+              alt="X"
           /></span>
         </div>
         <div class="around-body">
@@ -336,6 +382,7 @@
                 <div class="form-group">
                   <label>Tên khóa học</label>
                   <input
+                    class="input-course-name"
                     style="width: 100%"
                     type="text"
                     placeholder="Nhập tên khóa học"
@@ -346,7 +393,7 @@
                     <td>
                       <label>Đối tượng học</label>
                       <br />
-                      <select>
+                      <select class="study-object">
                         <option>Mới bắt đầu</option>
                         <option>Mới bắt đầu</option>
                       </select>
@@ -354,21 +401,29 @@
                     <td>
                       <label>Ước tính giờ học</label>
                       <br />
-                      <input class="select" type="text" value="12" />
+                      <input
+                        class="hours-lesson"
+                        type="text"
+                        placeholder="12"
+                      />
                     </td>
                   </tr>
                   <tr>
                     <td>
                       <label>Ngành nghề</label>
                       <br />
-                      <select>
+                      <select class="major">
+                        <option>Công nghệ thông tin</option>
+                        <option>Công nghệ thông tin</option>
                         <option>Công nghệ thông tin</option>
                       </select>
                     </td>
                     <td>
                       <label>Trung tâm</label>
                       <br />
-                      <select>
+                      <select class="organization">
+                        <option selected>RikkeiAcademy</option>
+                        <option>Rikkei Academy</option>
                         <option>Rikkei Academy</option>
                       </select>
                     </td>
@@ -404,11 +459,12 @@
           </div>
         </div>
         <div class="around-footer">
-          <button class="cancel-btn">Hủy</button>
+          <button onclick="exitModel()" class="cancel-btn">Hủy</button>
           <button class="submit-btn">Tạo khóa học</button>
         </div>
       </div>
     </div>
-    <!-- <script src="../js/e-course-page.js"></script> -->
+    <script src="../js/e-course-page.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   </body>
 </html>

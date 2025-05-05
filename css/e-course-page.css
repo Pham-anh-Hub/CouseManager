@@ -6,6 +6,7 @@
   font-family: "Inter", sans-serif;
 }
 .container {
+  position: relative;
   display: flex;
   height: 100vh;
 }
@@ -173,6 +174,12 @@ ul {
   padding: 8px 10px;
   display: flex;
   align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.import-list:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
 }
 .import-list ::content {
   font-size: 14px;
@@ -210,9 +217,13 @@ ul {
   padding: 8px 12px;
   cursor: pointer;
 }
-.add-course:checked ~ .model-add-course {
-  display: block;
+.add-course:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
 }
+/* .add-course:checked ~ .model-add-course {
+  display: block;
+} */
 
 .filter-list ul {
   list-style: none;
@@ -260,6 +271,11 @@ ul {
   border-radius: 8px;
   background-color: #ffffff;
   padding: 10px 15px;
+  cursor: pointer;
+}
+.btn-filter:hover {
+  opacity: 0.8;
+  transform: scale(1.02);
 }
 .btn-filter img {
   width: 15px;
@@ -359,6 +375,7 @@ table thead #thead-row {
   border: 1px solid #e4e7ec;
   border-radius: 8px;
   background-color: #ffffff;
+  cursor: pointer;
   color: #d0d5dd;
 }
 .pagination .next-btn {
@@ -371,6 +388,7 @@ table thead #thead-row {
   border: 1px solid #e4e7ec;
   border-radius: 8px;
   background-color: #ffffff;
+  cursor: pointer;
 }
 
 .pagination .tfoot-row img {
@@ -393,7 +411,7 @@ table thead #thead-row {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -64%);
+  transform: translate(-50%, -95%);
   width: 80vw;
   height: fit-content;
   display: flex;
@@ -440,7 +458,7 @@ table thead #thead-row {
 }
 .around-left {
   flex: 1;
-  margin-right: 1vw;
+  /* margin-right: 1vw; */
 }
 .around-left div {
   font-size: 14px;
@@ -454,7 +472,10 @@ table thead #thead-row {
 }
 
 .around-right {
-  flex: 2;
+  flex: 2.5;
+  height: 75vh;
+  overflow-x: hidden;
+  overflow-y: scroll;
   border: 1px solid rgba(201, 198, 198, 0.5);
   border-radius: 8px;
   border-top: none;
@@ -467,12 +488,12 @@ table thead #thead-row {
   flex-direction: column;
   gap: 20px;
 }
-.modal-body label {
-  margin-bottom: 6px;
+.around-right label {
 }
 .modal-body input,
 .modal-body button,
 .modal-body select {
+  margin-top: 8px;
   border: 1px solid #d0d5dd;
   border-radius: 8px;
   padding: 10px 12px;
@@ -523,6 +544,7 @@ select:focus {
 .infor-course input,
 .infor-course select {
   width: 98%;
+  margin-bottom: 8px;
 }
 
 .course-discript {
@@ -572,6 +594,10 @@ select:focus {
 .around-footer button {
   padding: 10px 16px;
 }
+.around-footer button:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
 .cancel-btn {
   border: 1px solid #d0d5dd;
   border-radius: 8px;
@@ -582,6 +608,13 @@ select:focus {
   border: 1px solid #ffb194;
   border-radius: 8px;
   background-color: #ffb194;
+  color: #ffffff;
+  cursor: pointer;
+}
+.submit-btn-active {
+  border: 1px solid #b54115;
+  border-radius: 8px;
+  background-color: #b54115;
   color: #ffffff;
   cursor: pointer;
 }

@@ -618,3 +618,15 @@ select:focus {
   color: #ffffff;
   cursor: pointer;
 }
+.error-model {
+  display: none;
+  color: red;
+  padding: 10px;
+  border-radius: 8px;
+  width: 30%;
+}
+
+.error-input {
+  border: 1px solid red;
+  box-shadow: rgba(199, 142, 142, 0.16) 0px 1px 4px;
+}

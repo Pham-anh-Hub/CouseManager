@@ -50,6 +50,7 @@ const courseList = JSON.parse(localStorage.getItem("courseList")) || [];
 
 const courseListContainer = document.querySelector(".tbody");
 const modelAddCourse = document.querySelector(".model-add-course");
+const submitBtn = document.querySelector(".submit-btn");
 const importListCourse = document.querySelector(".import-list");
 function exitModel() {
     modelAddCourse.style.display = "none";
@@ -134,14 +135,51 @@ renderCourseList(courseList);  // Gọi hàm renderCourseList để hiển thị
 // Thêm khóa học
 function addCourseToList() {
     modelAddCourse.style.display = "block";
-    const courseName = document.querySelector("input-course-name").value;
-    const studyObject = document.querySelector("study-object").value;
-    const hoursLesson = document.querySelector("hours-lesson").value;
-    const majorTraining = document.querySelector("major").value;
-    const organizeTraining = document.querySelector("organization").value;
-    // Nếu có bất kì trường nào được nhập thì chuyển btn-submit thành active
-    document.querySelector(".btn-submit").addEventListener("click", function () {
-        console.log(courseName, studyObject, hoursLesson, majorTraining, organizeTraining);
+    document.querySelector(".input-course-name").addEventListener("keyup", () => {
+        submitBtn.classList.replace("submit-btn", "submit-btn-active");
+        if (document.querySelector(".input-course-name").value === "") {
+            submitBtn.classList.replace("submit-btn-active", "submit-btn");
+        }
+    })
+    // Nếu có bất kì trường nào được nhập thì chuyển submit-btn thành submit-btn-active
+    submitBtn.addEventListener("click", function () {
+        const courseName = document.querySelector(".input-course-name").value;
+        const studyObject = document.querySelector(".study-object").value;
+        const hoursLesson = document.querySelector(".hours-learning").value;
+        const majorTraining = document.querySelector(".major").value;
+        const organizeTraining = document.querySelector(".organization").value;
+        const courseDiscript = document.querySelector(".discription").value;
+        const skillInCourse = document.querySelector(".skill-input").value;
+        const courseCost = document.querySelector(".course-cost").value;
+        if (!courseName || !studyObject || !hoursLesson || !majorTraining || !organizeTraining || !courseDiscript || !skillInCourse || !courseCost) {
+            document.querySelector(".error-model").style.display = "block";
+            document.querySelector(".error-model").textContent = `Vui lòng nhập thông tin hợp lệ`;
+            const inputsAndSelects = document.querySelectorAll('.modal-body input, .modal-body select');
+            console.log(inputsAndSelects);
+
+            inputsAndSelects.forEach(element => {
+                if (!element.value.trim()) {
+                    element.classList.toggle('error-input'); // bạn có thể tạo class error để hiển thị viền đỏ chẳng hạn
+                }
+            });
+
+        } else {
+            // console.log("courseName -  ", courseName);
+            // console.log("studyObject -  ", studyObject);
+            // console.log("hoursLesson -  ", hoursLesson);
+            // console.log("majorTraining -  ", majorTraining);
+            // console.log("organizeTraining -  ", organizeTraining);
+            // console.log("courseDiscript -  ", courseDiscript);
+            // console.log("courseKkill -  ", skillInCourse);
+            // console.log("courseCost -  ", courseCost);
+
+        }
+
+
+
+
+
+
 
 
 

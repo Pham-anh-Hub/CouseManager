@@ -362,6 +362,7 @@
           <div class="around-left">
             <p>
               <b>Thông tin chung</b><br />
+
               <span>Cập nhật thông tin cơ bản về khoá học</span>
             </p>
           </div>
@@ -395,14 +396,15 @@
                       <br />
                       <select class="study-object">
                         <option>Mới bắt đầu</option>
-                        <option>Mới bắt đầu</option>
+                        <option>bắt đầu</option>
+                        <option>đã bắt đầu</option>
                       </select>
                     </td>
                     <td>
                       <label>Ước tính giờ học</label>
                       <br />
                       <input
-                        class="hours-lesson"
+                        class="hours-learning"
                         type="text"
                         placeholder="12"
                       />
@@ -432,7 +434,7 @@
                 <div class="course-discript">
                   <label>Mô tả khoá học</label>
                   <input
-                    class="description"
+                    class="discription"
                     type="text"
                     placeholder="Nhập mô tả khóa học của bạn"
                   />
@@ -441,7 +443,14 @@
                 <div class="form-group-skill">
                   <label>Các kỹ năng được học</label>
                   <div class="skill-block">
-                    <input type="text" placeholder="HTML căn bản" />
+                    <div class="list-skill-input">
+                      <input
+                        class="skill-input"
+                        type="text"
+                        placeholder="HTML căn bản"
+                      />
+                    </div>
+
                     <button class="add-skill">
                       <img src="../assest/icon/plus-dark.png" alt="" />
                       <span>Thêm kỹ năng</span>
@@ -452,13 +461,18 @@
                 <div class="form-group">
                   <label>Mức giá</label>
                   <br />
-                  <input type="text" placeholder="Nhập giá tiền khóa học" />
+                  <input
+                    class="course-cost"
+                    type="text"
+                    placeholder="Nhập giá tiền khóa học"
+                  />
                 </div>
               </div>
             </div>
           </div>
         </div>
         <div class="around-footer">
+          <div class="error-model"></div>
           <button onclick="exitModel()" class="cancel-btn">Hủy</button>
           <button class="submit-btn">Tạo khóa học</button>
         </div>

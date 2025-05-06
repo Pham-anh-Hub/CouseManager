@@ -532,13 +532,11 @@ th {
     background-color: #B54115;
 }
 
-/* Style cho các thẻ chuyên ngành */
 .specialization-cell {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     align-items: center;
-    padding: 8px;
 }
 
 .specialization-tag {
@@ -548,7 +546,7 @@ th {
     color: #2D3748;
     white-space: nowrap;
     font-weight: 500;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    border: 1px solid gray;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
@@ -566,7 +564,6 @@ th {
     background-color: #E2E8F0;
 }
 
-/* Màu sắc cụ thể cho từng chuyên ngành (có thể thêm vào nếu muốn ghi đè) */
 .specialization-tag[style*="CNTT"] {
     color: #0369A1;
     border-color: #BAE6FD;
@@ -580,4 +577,17 @@ th {
 .specialization-tag[style*="Design"] {
     color: #7E22CE;
     border-color: #E9D5FF;
+}
+
+.toast {
+    position: fixed;
+    top: 10px;
+    right: 20px;
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
 }

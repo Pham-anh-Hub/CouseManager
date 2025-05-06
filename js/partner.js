@@ -4,6 +4,10 @@ const tableBody = document.getElementById('partnerTableBody');
 const partnerForm = document.getElementById('partnerForm');
 const previewImageElement = document.getElementById('preview-image');
 const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+const toastDelete = new bootstrap.Toast(document.getElementById('toastDelete'));
+const toastSuccess = new bootstrap.Toast(document.getElementById('toastSuccess'));
+
+
 let partnerToDeleteId = null;
 
 // Ánh xạ màu sắc cho các chuyên ngành
@@ -133,6 +137,7 @@ savePartnerButton.addEventListener('click', (e) => {
         const modalElement = document.getElementById('exampleModal');
         const modalInstance = bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement);
         modalInstance.hide();
+        toastSuccess.show();
     }
 });
 
@@ -149,15 +154,12 @@ document.getElementById('confirmDeleteButton').addEventListener('click', functio
         const indexToDelete = rows.findIndex(row => row.cells[1].textContent === partnerToDeleteId);
 
         if (indexToDelete !== -1) {
-            // Xóa hàng
             tableBody.removeChild(rows[indexToDelete]);
-
-            // Cập nhật lại toàn bộ danh sách
             saveToLocalStorage();
         }
-
         partnerToDeleteId = null;
         deleteModal.hide();
+        toastDelete.show();
     }
 });
 

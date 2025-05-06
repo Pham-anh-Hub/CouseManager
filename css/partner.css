@@ -461,29 +461,39 @@ th {
     height: 44px;
 }
 
-td {
+#partnerTableBody td {
     height: 72px;
     border-bottom: 1px solid rgb(203, 203, 203);
     font-size: 14px;
 }
 
 .tablecontent tfoot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 20px;
     background-color: #F9FAFB;
-    border-radius: 0 0 10px 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 3px 3px 0px; 
+}
+
+.tablecontent tfoot tr td {
+    padding: 16px 24px;
+}
+
+.tablecontent tfoot tr td div {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    gap: 16px; 
 }
 
 .tablecontent tfoot button {
     display: flex;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+    gap: 8px;
     padding: 8px 16px;
     font-size: 14px;
     font-weight: 500;
-    color: #344054;
+    color: #667085;
     background-color: #FFFFFF;
     border: 1px solid #D0D5DD;
     border-radius: 8px;
@@ -491,14 +501,93 @@ td {
     transition: all 0.2s ease-in-out;
 }
 
-.tablecontent tfoot button:hover {
+.tablecontent tfoot button:disabled {
+    color: #98A2B3;
+    background-color: #F9FAFB;
+    border: 1px solid #EAECF0;
+    cursor: not-allowed;
+}
+
+.tablecontent tfoot button:hover:not(:disabled) {
     background-color: #F2F4F7;
-    border-color: #B54115;
-    color: #B54115;
+    border-color: #D0D5DD;
 }
 
 .tablecontent tfoot span {
     font-size: 14px;
     font-weight: 500;
     color: #667085;
+}
+
+#deleteModal .modal-content {
+    width: 452px;
+    height: 196px;
+}
+
+#deleteModal .modal-footer {
+    border-top: none;
+}
+
+#confirmDeleteButton {
+    background-color: #B54115;
+}
+
+.specialization-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.specialization-tag {
+    border-radius: 12px;
+    padding: 4px 12px;
+    font-size: 12px;
+    color: #2D3748;
+    white-space: nowrap;
+    font-weight: 500;
+    border: 1px solid gray;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.more-tags {
+    background-color: #EDF2F7;
+    border-radius: 12px;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: #4A5568;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.more-tags:hover {
+    background-color: #E2E8F0;
+}
+
+.specialization-tag[style*="CNTT"] {
+    color: #0369A1;
+    border-color: #BAE6FD;
+}
+
+.specialization-tag[style*="Marketing"] {
+    color: #166534;
+    border-color: #BBF7D0;
+}
+
+.specialization-tag[style*="Design"] {
+    color: #7E22CE;
+    border-color: #E9D5FF;
+}
+
+.toast {
+    position: fixed;
+    top: 10px;
+    right: 20px;
+}
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
 }

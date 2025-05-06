@@ -148,65 +148,26 @@
                                     năng</th>
                             </tr>
                         </thead>
-                        <tbody class="partnerTableBody" border="1">
-                            <tr>
-                                <td><input type="checkbox" style="width: 20px; height: 20px; margin: 5px 0 0 25px;">
-                                </td>
-                                <td><span>TK001</span></td>
-                                <td><span>Rikkei Edu</span></td>
-                                <td></td>
-                                <td><span>24</span></td>
-                                <td><span>175 Thái Hà, Láng Hạ, Đống Đa, Hà Nội</span></td>
-                                <td><span><img src="../assest/icon/Delete.png" alt=""
-                                            style="width: 40px; height: 40px;"></span><span><img
-                                            src="../assest/icon/Edit.png" alt=""
-                                            style="width: 40px; height: 40px;"></span></td>
-                            </tr>
-                            <tr>
-                                <td><input type="checkbox" style="width: 20px; height: 20px; margin: 5px 0 0 25px;">
-                                </td>
-                                <td><span>TK001</span></td>
-                                <td><span>Rikkei Edu</span></td>
-                                <td></td>
-                                <td><span>24</span></td>
-                                <td><span>175 Thái Hà, Láng Hạ, Đống Đa, Hà Nội</span></td>
-                                <td><span><img src="../assest/icon/Delete.png" alt=""
-                                            style="width: 40px; height: 40px;"></span><span><img
-                                            src="../assest/icon/Edit.png" alt=""
-                                            style="width: 40px; height: 40px;"></span></td>
-                            </tr>
-                            <tr>
-                                <td><input type="checkbox" style="width: 20px; height: 20px; margin: 5px 0 0 25px;">
-                                </td>
-                                <td><span>TK001</span></td>
-                                <td><span>Rikkei Edu</span></td>
-                                <td></td>
-                                <td><span>24</span></td>
-                                <td><span>175 Thái Hà, Láng Hạ, Đống Đa, Hà Nội</span></td>
-                                <td><span><img src="../assest/icon/Delete.png" alt=""
-                                            style="width: 40px; height: 40px;"></span><span><img
-                                            src="../assest/icon/Edit.png" alt=""
-                                            style="width: 40px; height: 40px;"></span></td>
-                            </tr>
-                            <tr>
-                                <td><input type="checkbox" style="width: 20px; height: 20px; margin: 5px 0 0 25px;">
-                                </td>
-                                <td><span>TK001</span></td>
-                                <td><span>Rikkei Edu</span></td>
-                                <td></td>
-                                <td><span>24</span></td>
-                                <td><span>175 Thái Hà, Láng Hạ, Đống Đa, Hà Nội</span></td>
-                                <td><span><img src="../assest/icon/Delete.png" alt=""
-                                            style="width: 40px; height: 40px;"></span><span><img
-                                            src="../assest/icon/Edit.png" alt=""
-                                            style="width: 40px; height: 40px;"></span></td>
-                            </tr>
+                        <tbody id="partnerTableBody" border="1">
+
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td><button>Trang trước</button></td>
-                                <td><span>Trang 1 trong 152</span></td>
-                                <td><button>Trang sau</button></td>
+                                <td colspan="7">
+                                    <div>
+                                        <button class="btn-bf" disabled>
+                                            <img src="../assest/icon/chevron-left.png" alt="Trang trước"
+                                                style="width: 16px; height: 16px;">
+                                            Trang trước
+                                        </button>
+                                        <span>Trang 1 trong 152</span>
+                                        <button class="btn-af">
+                                            Trang sau
+                                            <img src="../assest/icon/chevron-right.png" alt="Trang sau"
+                                                style="width: 16px; height: 16px;">
+                                        </button>
+                                    </div>
+                                </td>
                             </tr>
                         </div>
                     </table>
@@ -229,7 +190,7 @@
                         <span class="info-subtitle">Cập nhật thông tin chung về đối tác</span>
                     </div>
 
-                    <form class="form-container">
+                    <form class="form-container" id="partnerForm">
                         <div class="upload-container">
                             <img id="preview-image" class="upload-avatar" src="../assest/icon/Avatar.png" alt="Avatar">
                             <button class="upload-button" type="button"
@@ -273,16 +234,48 @@
 
                         <div class="form-group">
                             <label for="partner-specialization" class="form-label">Chuyên ngành</label>
-                            <input type="number" id="partner-specialization" class="form-input"
-                                placeholder="Nhập mã số thuế">
+                            <input type="text" id="partner-specialization" class="form-input"
+                                placeholder="Nhập chuyên ngành">
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                    <button type="button" class="btn btn-primary">Thêm đối tác</button>
+                    <button type="button" class="btn btn-primary" id="savePartnerButton">Thêm đối tác</button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteModalLabel">Xác nhận</h5>
+                </div>
+                <div class="modal-body">
+                    <p>Bạn có chắc chắn muốn xóa đối tác này không?</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-danger" id="confirmDeleteButton">Xóa đối tác</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" role="alert" aria-live="assertive" aria-atomic="true" id="toastDelete">
+        <div class="toast-body">
+            <span class="toast-content"><img src="../assest/icon/Toast Delete.png" alt=""
+                    style="width: 32px; height: 32px;"><span>Đã xóa đối
+                    tác</span></span>
+        </div>
+    </div>
+
+    <div class="toast" role="alert" aria-live="assertive" aria-atomic="true" id="toastSuccess">
+        <div class="toast-body">
+            <span class="toast-content"><img src="../assest/icon/Toast Success.png" alt=""
+                    style="width: 32px; height: 32px;"><span>Thêm đối tác mới thành công !</span></span>
         </div>
     </div>
 

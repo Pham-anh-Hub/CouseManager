@@ -24,7 +24,6 @@ const specializationColors = {
 
 // Hàm lấy màu sắc cho chuyên ngành
 function getSpecializationColor(specialization) {
-    // Tìm màu phù hợp (không phân biệt hoa thường)
     const foundKey = Object.keys(specializationColors).find(
         key => key.toLowerCase() === specialization.toLowerCase()
     );

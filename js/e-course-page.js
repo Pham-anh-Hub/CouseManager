@@ -1,104 +1,89 @@
 const courses = [
     {
         courseImg: "../assest/img/course1.png",
-        courseCode: "TK002341",
+        courseCode: "TK001001",
         courseName: "Nhập môn lập trình C++",
         link: "../html/update-infor-course.html",
         organization: "FPT Software",
         hours: 24,
-        learningDuration: 2,  // Thời gian học
-        learningMethod: "E-learning", // Phương pháp học
+        learningDuration: 2,
+        learningMethod: "E-learning",
         learnedSkill: [],
-        learnObject: "Mới bắt đầu", // Đối tượng học
-        major: `Công nghệ thông tin`, // Chuyên ngành
-        courseDiscript: "Mô tả khóa học", // Mô tả khóa học
-
+        learnObject: "Mới bắt đầu",
+        major: "Công nghệ thông tin",
+        courseDiscript: "Khóa học giúp bạn làm quen với ngôn ngữ lập trình C++.",
     },
     {
         courseImg: "../assest/img/course1.png",
-        courseCode: "TK002341",
-        courseName: "Nhập môn lập trình C++",
+        courseCode: "TK001002",
+        courseName: "Lập trình Web với HTML, CSS",
         link: "../html/update-infor-course.html",
         organization: "Rikkei Academy",
-        hours: 24,
-        learningDuration: 2,  // Thời gian học
-        learningMethod: "E-learning", // Phương pháp học
+        hours: 30,
+        learningDuration: 3,
+        learningMethod: "E-learning",
         learnedSkill: [],
-        learnObject: "Mới bắt đầu", // Đối tượng học
-        major: `Công nghệ thông tin`, // Chuyên ngành
-        courseDiscript: "Mô tả khóa học", // Mô tả khóa học
+        learnObject: "Mới bắt đầu",
+        major: "Công nghệ thông tin",
+        courseDiscript: "Học cách xây dựng giao diện web cơ bản với HTML và CSS.",
     },
     {
         courseImg: "../assest/img/course1.png",
-        courseCode: "TK002341",
-        courseName: "Nhập môn lập trình C++",
+        courseCode: "TK001003",
+        courseName: "JavaScript cơ bản",
         link: "../html/update-infor-course.html",
-        organization: "FPT",
-        hours: 24,
-        learningDuration: 2,  // Thời gian học
-        learningMethod: "E-learning", // Phương pháp học
+        organization: "CodeGym",
+        hours: 28,
+        learningDuration: 2.5,
+        learningMethod: "E-learning",
         learnedSkill: [],
-        learnObject: "Mới bắt đầu", // Đối tượng học
-        major: `Công nghệ thông tin`, // Chuyên ngành
-        courseDiscript: "Mô tả khóa học", // Mô tả khóa học
+        learnObject: "Người học đã biết HTML/CSS",
+        major: "Công nghệ thông tin",
+        courseDiscript: "Làm quen với ngôn ngữ JavaScript và lập trình phía client.",
     },
     {
         courseImg: "../assest/img/course1.png",
-        courseCode: "TK002341",
-        courseName: "Nhập môn lập trình C++",
+        courseCode: "TK001004",
+        courseName: "Python cho người mới bắt đầu",
         link: "../html/update-infor-course.html",
-        organization: "Rikkei Academy",
-        hours: 24,
-        learningDuration: 2,  // Thời gian học
-        learningMethod: "E-learning", // Phương pháp học
+        organization: "FUNiX",
+        hours: 35,
+        learningDuration: 4,
+        learningMethod: "E-learning",
         learnedSkill: [],
-        learnObject: "Mới bắt đầu", // Đối tượng học
-        major: `Công nghệ thông tin`, // Chuyên ngành
-        courseDiscript: "Mô tả khóa học", // Mô tả khóa học
+        learnObject: "Mới bắt đầu",
+        major: "Khoa học dữ liệu",
+        courseDiscript: "Khóa học giới thiệu cơ bản về ngôn ngữ Python.",
     },
     {
         courseImg: "../assest/img/course1.png",
-        courseCode: "TK002341",
-        courseName: "Nhập môn lập trình C++",
+        courseCode: "TK001005",
+        courseName: "Cơ sở dữ liệu MySQL",
         link: "../html/update-infor-course.html",
-        organization: "FPT Software",
-        hours: 24,
-        learningDuration: 2,  // Thời gian học
-        learningMethod: "E-learning", // Phương pháp học
+        organization: "TechMaster",
+        hours: 32,
+        learningDuration: 3,
+        learningMethod: "E-learning",
         learnedSkill: [],
-        learnObject: "Mới bắt đầu", // Đối tượng học
-        major: `Công nghệ thông tin`, // Chuyên ngành
-        courseDiscript: "Mô tả khóa học", // Mô tả khóa học
+        learnObject: "Đã học lập trình cơ bản",
+        major: "Công nghệ thông tin",
+        courseDiscript: "Học cách sử dụng hệ quản trị cơ sở dữ liệu MySQL.",
     },
     {
         courseImg: "../assest/img/course1.png",
-        courseCode: "TK002341",
-        courseName: "Nhập môn lập trình C++",
+        courseCode: "TK001006",
+        courseName: "Lập trình Java căn bản",
         link: "../html/update-infor-course.html",
-        organization: "Rikkei Academy",
-        hours: 24,
-        learningDuration: 2,  // Thời gian học
-        learningMethod: "E-learning", // Phương pháp học
+        organization: "Aptech",
+        hours: 40,
+        learningDuration: 5,
+        learningMethod: "E-learning",
         learnedSkill: [],
-        learnObject: "Mới bắt đầu", // Đối tượng học
-        major: `Công nghệ thông tin`, // Chuyên ngành
-        courseDiscript: "Mô tả khóa học", // Mô tả khóa học
+        learnObject: "Đã có nền tảng lập trình",
+        major: "Phát triển phần mềm",
+        courseDiscript: "Giới thiệu lập trình hướng đối tượng với Java.",
     },
-    {
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK002341",
-        courseName: "Nhập môn lập trình C++",
-        link: "../html/update-infor-course.html",
-        organization: "FPT Software",
-        hours: 24,
-        learningDuration: 2,  // Thời gian học
-        learningMethod: "E-learning", // Phương pháp học
-        learnedSkill: [],
-        learnObject: "Mới bắt đầu", // Đối tượng học
-        major: `Công nghệ thông tin`, // Chuyên ngành
-        courseDiscript: "Mô tả khóa học", // Mô tả khóa học
-    }
-];
+]
 const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
 // const courseList = localStorage.setItem("courseList", JSON.stringify(courses)); // Lấy danh sách khóa học từ localStorage
 
@@ -107,6 +92,10 @@ const courseListContainer = document.querySelector(".tbody");
 const modelAddCourse = document.querySelector(".model-add-course");
 const submitBtn = document.querySelector(".submit-btn");
 const importListCourse = document.querySelector(".import-list");
+const btnPrevPage = document.querySelector(".prev-btn");
+const btnNextPage = document.querySelector(".next-btn");
+
+
 function exitModel() {
     modelAddCourse.style.display = "none";
     document.querySelector(".error-model").style.display = "none";
@@ -319,60 +308,56 @@ renderPage();
 // Hàm render danh sách phân trang
 function renderPage() {
     // reset lại danh sách nút trang --> không bị lặp lại
-    BtnPageElement.innerHTML = "";
-
     // total record - tổng số lượng project = listProject.length
-    totalPages = Math.ceil(filterProject.length / totalPerPage);
+    totalPages = Math.ceil(courseList.length / totalPerPage);
     for (let i = 1; i <= totalPages; i++) {
-        console.log("Trang số: ", i);
+        console.log("Trang số: ", i)
 
         // Kiểm tra xem trang nào đang được chọn --> thì active cho btn trang đó
+
         if (currentPage === i) {
-            btnPage.classList.add("buttonChild-Active");
+            document.querySelector(".current-pages").textContent = i;
+            document.querySelector(".total-pages").textContent = totalPages;
+            document.querySelector(".current-pages").style.color = "#F24E1E";
+            document.querySelector(".current-pages").style.fontWeight = "600";
         }
-        //Kiểm tra điều kiện cho nút Next và disabled
+        //     //Kiểm tra điều kiện cho nút Next và disabled
         if (currentPage === totalPages) {
             btnNextPage.setAttribute("disabled", true);
         } else {
             btnNextPage.removeAttribute("disabled");
         }
 
-        // Tương tự kiểm tra điều kiện cho nút Prev và disable
+        //     // Tương tự kiểm tra điều kiện cho nút Prev và disable
         if (currentPage === 1) {
             btnPrevPage.setAttribute("disabled", true);
         } else {
             btnPrevPage.removeAttribute("disabled");
         }
 
-        // tạo event click cho button đại diện cho trang
-        btnPage.addEventListener("click", function () {
-            // Khi click vào từng button thì ==> gán lại giá trị cho currentPage  = giá trị mà nút bấm vào
-            currentPage = i;
-            console.log("currentPage: ", currentPage);
-            renderPage(); // render lại số trang
-            renderProjectList(filterProject);
-        });
-        BtnPageElement.appendChild(btnPage);
+
+        start = (currentPage - 1) * totalPerPage;
+        end = currentPage * totalPerPage;
     }
-    // start = (currentPage - 1) * totalPerPage;
-    // end = currentPage * totalPerPage;
 }
 
 // Thêm sự kiện cho các nút chuyển trang
-// btnPrevPage.addEventListener("click", function () {
-//     //Thêm điều kiện kiểm tra, nếu vị trí nút hiện tại phải > 1
-//     if (currentPage > 1) {
-//         currentPage--;
-//         renderPage();
-//         renderProjectList(listProject);
-//     }
-// });
-// btnNextPage.addEventListener("click", function () {
-//     //Thêm điều kiện kiểm tra, nếu vị trí nút hiện tại phải > 1
-//     if (currentPage < totalPages) {
-//         currentPage++;
-//         renderPage();
-//         renderProjectList(listProject);
-//     }
-// });
+btnPrevPage.addEventListener("click", function () {
+    //Thêm điều kiện kiểm tra, nếu vị trí nút hiện tại phải > 1
+    if (currentPage > 1) {
+        currentPage--;
+        console.log("currentPage: ", currentPage);
+        renderPage();
+        renderCourseList(courseList);
+    }
+});
+btnNextPage.addEventListener("click", function () {
+    //Thêm điều kiện kiểm tra, nếu vị trí nút hiện tại phải > 1
+    if (currentPage < totalPages) {
+        currentPage++;
+        console.log("currentPage: ", currentPage);
+        renderPage();
+        renderCourseList(courseList);
+    }
+});
 // Hết phần phân trang

@@ -256,9 +256,15 @@ ul {
   font-size: 14px;
   margin-bottom: 1vh;
 }
-.filter-list .block-active,
+.filter-list .block-active {
+  color: #932f08;
+  background-color: #fff1eb;
+  cursor: pointer;
+}
 .filter-list .block-inactive {
   cursor: pointer;
+  color: #101828;
+  background-color: #ffffff;
 }
 .filter-list ul .block-active span {
   font-size: 12px;
@@ -266,6 +272,7 @@ ul {
   padding: 2px 6px;
   border-radius: 16px;
   background-color: #f7d6c7;
+  color: #932f08;
 }
 .filter-list ul span {
   font-size: 12px;

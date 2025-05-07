@@ -43,7 +43,7 @@
 //         learningMethod: "E-learning",
 //         learnedSkill: [],
 //         learnObject: "Đã bắt đầu",
-//         major: "Công nghệ thông tin",
+//         major: "Thiết kế",
 //         courseCost: 1000000,
 //         courseDiscript: "Làm quen với ngôn ngữ JavaScript và lập trình phía client.",
 //     },
@@ -75,7 +75,7 @@
 //         learningMethod: "E-learning",
 //         learnedSkill: [],
 //         learnObject: "Đã bắt đầu",
-//         major: "Công nghệ thông tin",
+//         major: "Thiết kế",
 //         courseCost: 1000000,
 //         courseDiscript: "Học cách sử dụng hệ quản trị cơ sở dữ liệu MySQL.",
 //     },
@@ -91,7 +91,7 @@
 //         learningMethod: "E-learning",
 //         learnedSkill: [],
 //         learnObject: "Đã bắt đầu",
-//         major: "Công nghệ thông tin",
+//         major: "Marketing",
 //         courseCost: 1000000,
 //         courseDiscript: "Giới thiệu lập trình hướng đối tượng với Java.",
 //     },
@@ -155,7 +155,7 @@
 //         learningMethod: "E-learning",
 //         learnedSkill: [],
 //         learnObject: "Mới bắt đầu",
-//         major: "Công nghệ thông tin",
+//         major: "Marketing",
 //         courseCost: 1000000,
 //         courseDiscript: "Khóa học giới thiệu cơ bản về ngôn ngữ Python.",
 //     },
@@ -171,7 +171,7 @@
 //         learningMethod: "E-learning",
 //         learnedSkill: [],
 //         learnObject: "Đã bắt đầu",
-//         major: "Công nghệ thông tin",
+//         major: "Marketing",
 //         courseCost: 1000000,
 //         courseDiscript: "Học cách sử dụng hệ quản trị cơ sở dữ liệu MySQL.",
 //     },
@@ -187,14 +187,14 @@
 //         learningMethod: "E-learning",
 //         learnedSkill: [],
 //         learnObject: "Đã bắt đầu",
-//         major: "Công nghệ thông tin",
+//         major: "Marketing",
 //         courseCost: 1000000,
 //         courseDiscript: "Giới thiệu lập trình hướng đối tượng với Java.",
 //     }
 // ];
 
 
-
+// 
 const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
 // const courseList = localStorage.setItem("courseList", JSON.stringify(courses)); // Lấy danh sách khóa học từ localStorage
 
@@ -205,114 +205,125 @@ const submitBtn = document.querySelector(".submit-btn");
 const importListCourse = document.querySelector(".import-list");
 const btnPrevPage = document.querySelector(".prev-btn");
 const btnNextPage = document.querySelector(".next-btn");
+let mktCourseQuatity = courseList.filter((course) => course.major === "Marketing");
+let itCourseQuatity = courseList.filter((course) => course.major === "Công nghệ thông tin");
+let designCourseQuatity = courseList.filter((course) => course.major === "Thiết kế");
+document.querySelector("#total-course span").textContent = courseList.length;
+document.querySelector("#IT-course span").textContent = itCourseQuatity.length;
+document.querySelector("#mkt-course span").textContent = mktCourseQuatity.length;
+document.querySelector("#design-course span").textContent = designCourseQuatity.length;
 
 let modelAddStatus = "add";
 
-
-function exitModel() {
-    modelAddCourse.style.display = "none";
-    document.querySelector(".error-model").style.display = "none";
-
-    reFreshModel();
-}
-
-// Hàm clone để mở hộp thoại tải file
-function triggerFileInput() {
-    document.querySelector(".import-clone").click();
-}
-// Xử lý file sau khi chọn
-function importCourse() {
-    // ?. giúp kiểm tra xem phần tử có tồn tại hay không trước khi truy cập thuộc tính files
-    const file = document.querySelector(".import-clone")?.files[0];
-    if (!file) return alert("Vui lòng chọn file hợp lệ.");
-
-    const fileName = file.name.toLowerCase();
-    const reader = new FileReader();
-
-    // Kiểm tra định dạng file
-    if (fileName.endsWith(".csv") || fileName.endsWith(".txt")) {
-        reader.onload = e => {
-            const lines = e.target.result.trim().split("\n");
-            const courseList = lines.map(line => line.split(",").map(item => item.trim()));
-            console.log("CSV/TXT:", courseList);
-        };
-        reader.readAsText(file);
-        console.log(file);
-    } else if (fileName.endsWith(".xlsx") || fileName.endsWith(".xls")) {
-        reader.onload = e => {
-            const data = new Uint8Array(e.target.result);
-            const workbook = XLSX.read(data, { type: "array" });
-            const sheet = workbook.Sheets[workbook.SheetNames[0]];
-            const courseList = XLSX.utils.sheet_to_json(sheet, { header: 1 });
-            console.log("Excel:", courseList);
-        };
-        reader.readAsArrayBuffer(file);
-        console.log(file);
-
-    } else {
-        alert("Định dạng file không được hỗ trợ.");
-    }
-
-
-}
-
-
-
-
-
-// Hàm reFresh model khi đóng lại hoặc cần làm mới
-function reFreshModel() {
-    document.querySelector(".input-course-name").value = "";
-    document.querySelector(".study-object").value = "0";
-    document.querySelector(".hours-learning").value = "";
-    document.querySelector(".major").value = "0";
-    document.querySelector(".organization").value = "0";
-    document.querySelector(".discription").value = "";
-    document.querySelector(".skill-input").value = "";
-    document.querySelector(".course-cost").value = "";
-}
-
-
-
 // Hàm renderPage
-const totalPerPage = 8;
+const totalPerPage = 5;
+let currentPage = 1; // Mặc định trang đầu tiên là 1
 let totalPages;
 let start = 0; // Biến cho vị trí bắt đầu
 let end = 4; // Biến cho vị trí kết thúc
 // Mặc định giá trị bắt đầu vfa kết thúc cho danh sách trang đầu tiên
 
-let currentPage = 1; // Mặc định trang đầu tiên là 1
+
+
+
+
+// lọc và render khóa học theo từng chuyên ngành
+const totalCourse = document.querySelector("#total-course");
+const itCourse = document.querySelector("#IT-course");
+const mktCourse = document.querySelector("#mkt-course");
+const designCourse = document.querySelector("#design-course");
+let filterListCourse = [];
+console.log(filterListCourse);
+renderCourseList(courseList);
+renderPage(courseList);
+changePage(courseList);
+totalCourse.onclick = () => {
+
+    totalCourse.classList.replace("block-inactive", "block-active");
+    itCourse.classList.replace("block-active", "block-inactive");
+    mktCourse.classList.replace("block-active", "block-inactive");
+    designCourse.classList.replace("block-active", "block-inactive");
+    document.querySelector(".block-active span").textContent = courseList.length;
+
+    renderCourseList(courseList);
+    renderPage(courseList);
+    changePage(courseList);
+}
+mktCourse.onclick = () => {
+    filterListCourse = courseList.filter((course) => course.major === "Marketing");
+    console.log(filterListCourse);
+    mktCourse.classList.replace("block-inactive", "block-active");
+    itCourse.classList.replace("block-active", "block-inactive");
+    totalCourse.classList.replace("block-active", "block-inactive");
+    designCourse.classList.replace("block-active", "block-inactive");
+    document.querySelector(".block-active span").textContent = filterListCourse.length;
+
+    renderCourseList(filterListCourse);
+    renderPage(filterListCourse);
+    changePage(filterListCourse);
+}
+itCourse.onclick = () => {
+    filterListCourse = courseList.filter((course) => course.major === "Công nghệ thông tin");
+    console.log(filterListCourse);
+    itCourse.classList.replace("block-inactive", "block-active");
+    mktCourse.classList.replace("block-active", "block-inactive");
+    totalCourse.classList.replace("block-active", "block-inactive");
+    designCourse.classList.replace("block-active", "block-inactive");
+    document.querySelector(".block-active span").textContent = filterListCourse.length;
+
+    renderCourseList(filterListCourse);
+    renderPage(filterListCourse);
+    changePage(filterListCourse);
+}
+designCourse.onclick = () => {
+    filterListCourse = courseList.filter((course) => course.major === "Thiết kế");
+    console.log(filterListCourse);
+    designCourse.classList.replace("block-inactive", "block-active");
+    itCourse.classList.replace("block-active", "block-inactive");
+    totalCourse.classList.replace("block-active", "block-inactive");
+    mktCourse.classList.replace("block-active", "block-inactive");
+    document.querySelector(".block-active span").textContent = filterListCourse.length;
+
+    renderCourseList(filterListCourse);
+    renderPage(filterListCourse);
+    changePage(filterListCourse);
+}
+
+
+
+
 // Hàm render danh sách dự án
-function renderCourseList() {
+function renderCourseList(array) {
+    console.log(array);
+
+
     // const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
-
-
     const courseListContainer = document.querySelector(".tbody");
     courseListContainer.innerHTML = ""; // Xóa nội dung cũ
     start = (currentPage - 1) * totalPerPage;
     end = currentPage * totalPerPage;
 
-    if (end >= courseList.length) {
-        end = courseList.length; // Nếu vị trí kết thúc theo công thức lớn hơn tổng số dự án trong mảng thì gán lại cho end bằng listProject.length luôn
+    if (end >= array.length) {
+        end = array.length; // Nếu vị trí kết thúc theo công thức lớn hơn tổng số dự án trong mảng thì gán lại cho end bằng listProject.length luôn
     }
     for (let i = start; i < end; i++) {
         const courseItem = document.createElement("tr");
         courseItem.classList.add("course-item");
         courseItem.innerHTML = `
             <td><input class="checkbox" type="checkbox" /></td>
-                <td>${courseList[i].courseCode}</td>
+                <td>${array[i].courseCode}</td>
                 <td>
                   <a
                     style="text-decoration: none; color: #101828"
-                    href="${courseList[i].link}"
+                    href="${array[i].link}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >${courseList[i].courseName}</a
+                    >${array[i].courseName}</a
                   >
                 </td>
-                <td>${courseList[i].organization}</td>
-                <td style="color:#667085;">${courseList[i].hours}</td>
-                <td style="color:#667085;">${courseList[i].learningDuration}</td>
+                <td>${array[i].organization}</td>
+                <td style="color:#667085;">${array[i].hours}</td>
+                <td style="color:#667085;">${array[i].learningDuration}</td>
                 <td onclick="deleteCourse(${i})" class="deleteIcon">
                   <img src="../assest/icon/Delete.png" />
                 </td>
@@ -323,10 +334,6 @@ function renderCourseList() {
 
 
 }
-renderCourseList();  // Gọi hàm renderCourseList để hiển thị danh sách khóa học ban đầu
-renderPage(courseList);
-changePage(courseList);
-
 // Hàm render danh sách phân trang
 function renderPage(listCourse) {
     // reset lại danh sách nút trang --> không bị lặp lại
@@ -362,37 +369,28 @@ function renderPage(listCourse) {
         end = currentPage * totalPerPage;
     }
 }
-
 // Thêm sự kiện cho chuyển trang
 function changePage(pages) {
-    btnPrevPage.addEventListener("click", function () {
+    btnPrevPage.onclick = function () {
         //Thêm điều kiện kiểm tra, nếu vị trí nút hiện tại phải > 1
         if (currentPage > 1) {
             currentPage--;
             console.log("currentPage: ", currentPage);
             renderPage(pages);
-            renderCourseList();
+            renderCourseList(pages);
         }
-    });
-    btnNextPage.addEventListener("click", function () {
+    };
+    btnNextPage.onclick = function () {
         //Thêm điều kiện kiểm tra, nếu vị trí nút hiện tại phải > 1
         if (currentPage < totalPages) {
             currentPage++;
             console.log("currentPage: ", currentPage);
             renderPage(pages);
-            renderCourseList();
+            renderCourseList(pages);
         }
-    });
+    };
 }
-
 // Hết phần phân trang
-
-
-// Logout
-const logoutBtn = document.querySelector(".logOut");
-logoutBtn.addEventListener("click", function () {
-    window.location.href = "../html/login.html"; // Chuyển hướng về trang đăng nhập
-});
 
 // Tìm kiếm khóa học
 function searchCourse() {
@@ -409,40 +407,10 @@ function searchCourse() {
         document.querySelector(".result-search").textContent = findedCourse.length;
     }
     // render lại theo danh sách đã tìm thấy
-    const courseFindContainer = document.querySelector(".tbody");
-    courseListContainer.innerHTML = ""; // Xóa nội dung cũ
-    courseFindContainer.innerHTML = ""; // Xóa nội dung cũ
-    start = (currentPage - 1) * totalPerPage;
-    end = currentPage * totalPerPage;
 
-    if (end >= findedCourse.length) {
-        end = findedCourse.length; // Nếu vị trí kết thúc theo công thức lớn hơn tổng số dự án trong mảng thì gán lại cho end bằng listProject.length luôn
-    }
-    for (let i = start; i < end; i++) {
-        const courseItem = document.createElement("tr");
-        courseItem.classList.add("course-item");
-        courseItem.innerHTML = `
-            <td><input class="checkbox" type="checkbox" /></td>
-                <td>${findedCourse[i].courseCode}</td>
-                <td>
-                  <a
-                    style="text-decoration: none; color: #101828"
-                    href="${findedCourse[i].link}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >${findedCourse[i].courseName}</a
-                  >
-                </td>
-                <td>${findedCourse[i].organization}</td>
-                <td style="color:#667085;">${findedCourse[i].hours}</td>
-                <td style="color:#667085;">${findedCourse[i].learningDuration}</td>
-                <td class="deleteIcon">
-                  <img src="../assest/icon/Delete.png" />
-                </td>
-                <td class="editIcon"><img src="../assest/icon/Edit.png" /></td>
-        `;
-        courseFindContainer.appendChild(courseItem);
-    }
+    renderCourseList(findedCourse); // Gọi hàm renderCourseList để hiển thị danh sách khóa học đã tìm thấy
+    renderPage(findedCourse); // Gọi hàm renderPage để hiển thị phân trang sau khi tìm kiếm
+    changePage(findedCourse); // Gọi hàm changePage để thay đổi trang sau khi tìm kiếm
 
     // render trang cho danh sách tìm kiếm
     // document.querySelector(".pagination").style.display = "none"; // Ẩn phân trang    
@@ -603,3 +571,64 @@ function deleteCourse(index) {
     });
 
 }
+function exitModel() {
+    modelAddCourse.style.display = "none";
+    document.querySelector(".error-model").style.display = "none";
+    reFreshModel();
+}
+// Hàm clone để mở hộp thoại tải file
+function triggerFileInput() {
+    document.querySelector(".import-clone").click();
+}
+// Xử lý file sau khi chọn
+function importCourse() {
+    // ?. giúp kiểm tra xem phần tử có tồn tại hay không trước khi truy cập thuộc tính files
+    const file = document.querySelector(".import-clone")?.files[0];
+    if (!file) return alert("Vui lòng chọn file hợp lệ.");
+
+    const fileName = file.name.toLowerCase();
+    const reader = new FileReader();
+
+    // Kiểm tra định dạng file
+    if (fileName.endsWith(".csv") || fileName.endsWith(".txt")) {
+        reader.onload = e => {
+            const lines = e.target.result.trim().split("\n");
+            const courseList = lines.map(line => line.split(",").map(item => item.trim()));
+            console.log("CSV/TXT:", courseList);
+        };
+        reader.readAsText(file);
+        console.log(file);
+    } else if (fileName.endsWith(".xlsx") || fileName.endsWith(".xls")) {
+        reader.onload = e => {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: "array" });
+            const sheet = workbook.Sheets[workbook.SheetNames[0]];
+            const courseList = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+            console.log("Excel:", courseList);
+        };
+        reader.readAsArrayBuffer(file);
+        console.log(file);
+
+    } else {
+        alert("Định dạng file không được hỗ trợ.");
+    }
+
+
+}
+// Hàm reFresh model khi đóng lại hoặc cần làm mới
+function reFreshModel() {
+    document.querySelector(".input-course-name").value = "";
+    document.querySelector(".study-object").value = "0";
+    document.querySelector(".hours-learning").value = "";
+    document.querySelector(".major").value = "0";
+    document.querySelector(".organization").value = "0";
+    document.querySelector(".discription").value = "";
+    document.querySelector(".skill-input").value = "";
+    document.querySelector(".course-cost").value = "";
+}
+
+// Logout
+const logoutBtn = document.querySelector(".logOut");
+logoutBtn.addEventListener("click", function () {
+    window.location.href = "../html/login.html"; // Chuyển hướng về trang đăng nhập
+});

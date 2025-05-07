@@ -179,12 +179,12 @@
                   <option value="">upload file</option>
                   <option value="">tải template</option>
                 </select>
-                <img
+                <!-- <img
                   style="width: 10px; height: 6px"
                   class="chevron-down"
                   src="../assest/icon/chevron-down.png"
                   alt=""
-                />
+                /> -->
               </div>
               <button onclick="addCourseToList()" class="add-course">
                 <img
@@ -199,21 +199,16 @@
           <!-- Khối bộ lọc -->
           <div class="filter-list">
             <ul>
-              <li
-                class="block-active"
-                style="color: #932f08; background-color: #fff1eb"
-              >
+              <li class="block-active" id="total-course">
                 Tất cả
-                <span class="total-course" style="color: #932f08">130</span>
+                <span></span>
               </li>
-              <li class="block-inactive">
-                CNTT <span class="IT-course">32</span>
+              <li class="block-inactive" id="IT-course">CNTT <span></span></li>
+              <li class="block-inactive" id="mkt-course">
+                Marketing <span></span>
               </li>
-              <li class="block-inactive">
-                Marketing <span class="mkt-course">50</span>
-              </li>
-              <li class="block-inactive">
-                Thiết kế <span class="design-dourse">16</span>
+              <li class="block-inactive" id="design-course">
+                Thiết kế <span></span>
               </li>
             </ul>
           </div>
@@ -363,7 +358,7 @@
                     </button>
                     <span
                       >Trang <span class="current-pages">1</span> trong
-                      <span class="total-pages">152</span>
+                      <span class="total-pages"></span>
                     </span>
                     <button class="next-btn">
                       Trang sau

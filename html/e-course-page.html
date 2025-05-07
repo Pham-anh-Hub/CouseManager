@@ -129,7 +129,12 @@
             <div class="NameUser">
               <div class="user-name">Trần Hữu Nam</div>
               <div class="logOut-icon">
-                <img src="../assest/icon/Log-out.png" alt="" />
+                <img
+                  style="cursor: pointer"
+                  class="logOut"
+                  src="../assest/icon/Log-out.png"
+                  alt=""
+                />
               </div>
             </div>
             <span class="user-email">namtran94@phenikaa.com</span>
@@ -144,7 +149,13 @@
             <span class="icon-home"
               ><img src="../assest/icon/_Breadcrumb button base.png"
             /></span>
-            <span style="color: #932f08">Danh sách khóa học</span>
+            <span style="color: #932f08">
+              <a
+                style="text-decoration: none; color: #932f08"
+                href="../html/e-course-page.html"
+                >Danh sách khóa học</a
+              ></span
+            >
           </div>
           <!-- Khối title và các button -->
           <div class="title-block">
@@ -168,12 +179,12 @@
                   <option value="">upload file</option>
                   <option value="">tải template</option>
                 </select>
-                <img
+                <!-- <img
                   style="width: 10px; height: 6px"
                   class="chevron-down"
                   src="../assest/icon/chevron-down.png"
                   alt=""
-                />
+                /> -->
               </div>
               <button onclick="addCourseToList()" class="add-course">
                 <img
@@ -188,15 +199,17 @@
           <!-- Khối bộ lọc -->
           <div class="filter-list">
             <ul>
-              <li
-                class="block-active"
-                style="color: #932f08; background-color: #fff1eb"
-              >
-                Tất cả <span style="color: #932f08">130</span>
+              <li class="block-active" id="total-course">
+                Tất cả
+                <span></span>
               </li>
-              <li>CNTT <span>32</span></li>
-              <li>Marketing <span>50</span></li>
-              <li>Thiết kế <span>16</span></li>
+              <li class="block-inactive" id="IT-course">CNTT <span></span></li>
+              <li class="block-inactive" id="mkt-course">
+                Marketing <span></span>
+              </li>
+              <li class="block-inactive" id="design-course">
+                Thiết kế <span></span>
+              </li>
             </ul>
           </div>
           <!-- Khối lọc và tìm kiếm -->
@@ -205,10 +218,22 @@
               <img src="../assest/icon/Filters-lines.png" /> Bộ lọc
             </button>
             <div class="search-input-main">
-              <input type="text" class="input-block" placeholder="Tìm kiếm" />
+              <input
+                type="text"
+                class="input-search-block"
+                placeholder="Tìm kiếm"
+                onkeyup="searchCourse()"
+              />
               <div class="search-placeholder">
                 <img src="../assest/icon/search.png" />
               </div>
+            </div>
+          </div>
+          <div class="seach-result-block">
+            <div>
+              <span>Tìm thấy: </span>
+              <span class="result-search">2</span>
+              <span>khóa học</span>
             </div>
           </div>
           <!-- Table danh sách khóa học -->
@@ -322,14 +347,18 @@
                   <div class="pagination">
                     <button class="prev-btn">
                       <img
-                        style="width: 8px; height: 12px"
-                        src="../assest/icon/chevron-left.png"
+                        style="
+                          width: 8px;
+                          height: 12px;
+                          transform: rotate(180deg);
+                        "
+                        src="../assest/icon/chevron-right-btn.png"
                         alt=""
                       />Trang trước
                     </button>
                     <span
                       >Trang <span class="current-pages">1</span> trong
-                      <span class="total-pages">152</span>
+                      <span class="total-pages"></span>
                     </span>
                     <button class="next-btn">
                       Trang sau
@@ -398,9 +427,11 @@
                       <label>Đối tượng học</label>
                       <br />
                       <select class="study-object">
+                        <option value="0" selected>Chọn đối tượng học</option>
+                        <option>Chưa có nền tảng</option>
                         <option>Mới bắt đầu</option>
-                        <option>bắt đầu</option>
-                        <option>đã bắt đầu</option>
+                        <option>Bắt đầu</option>
+                        <option>Đã bắt đầu</option>
                       </select>
                     </td>
                     <td>
@@ -418,7 +449,7 @@
                       <label>Ngành nghề</label>
                       <br />
                       <select class="major">
-                        <option selected>Chọn ngành đào tạo</option>
+                        <option value="0" selected>Chọn ngành đào tạo</option>
                         <option>Công nghệ thông tin</option>
                         <option>Quản trị kinh doanh</option>
                         <option>Marketing</option>
@@ -428,9 +459,12 @@
                       <label>Trung tâm</label>
                       <br />
                       <select class="organization">
-                        <option selected>Trung tâm đào tạo</option>
+                        <option value="0" selected>Trung tâm đào tạo</option>
                         <option>Rikkei Academy</option>
-                        <option>Rikkei Academy</option>
+                        <option>CodeGym</option>
+                        <option>FUNiX</option>
+                        <option>TechMaster</option>
+                        <option>FPT Software</option>
                       </select>
                     </td>
                   </tr>
@@ -479,6 +513,26 @@
           <div class="error-model"></div>
           <button onclick="exitModel()" class="cancel-btn">Hủy</button>
           <button class="submit-btn">Tạo khóa học</button>
+        </div>
+      </div>
+    </div>
+    <!-- Model xác nhận xóa -->
+    <div class="model-delete-course">
+      <div class="overlay-model-delete"></div>
+      <div class="around-delete">
+        <div class="around-header-delete">
+          <h2>Xóa khóa học</h2>
+        </div>
+        <div class="around-body-delete">
+          <p>
+            Bạn có chắc chắn muốn xóa
+            <span style="font-style: italic" class="courseDelName"></span> này
+            không?
+          </p>
+        </div>
+        <div class="around-footer-delete">
+          <button class="cancel-delete-btn">Hủy</button>
+          <button class="confirm-delete-btn">Xóa khóa học</button>
         </div>
       </div>
     </div>

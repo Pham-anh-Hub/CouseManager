@@ -71,6 +71,27 @@ ul {
   font-weight: 500;
   font-size: 14px;
 }
+.list-manager li a {
+  position: relative;
+  text-decoration: none;
+  color: black;
+}
+
+.list-manager li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: #000000;
+  transition: transform 0.5s;
+  transform: scaleX(0);
+}
+
+.list-manager li a:hover::after {
+  transform: scaleX(1);
+}
 
 .list-manager :nth-child(3) {
   color: #932f08;
@@ -180,6 +201,7 @@ a:hover::after {
   margin-bottom: 1.5vh;
 }
 .title-list {
+  text-decoration: none;
   font-weight: 500;
   font-size: 30px;
   color: #101828;
@@ -256,12 +278,23 @@ a:hover::after {
   font-size: 14px;
   margin-bottom: 1vh;
 }
-.filter-list ul :first-child span {
+.filter-list .block-active {
+  color: #932f08;
+  background-color: #fff1eb;
+  cursor: pointer;
+}
+.filter-list .block-inactive {
+  cursor: pointer;
+  color: #101828;
+  background-color: #ffffff;
+}
+.filter-list ul .block-active span {
   font-size: 12px;
   border: 1px solid #f7d6c7;
   padding: 2px 6px;
   border-radius: 16px;
   background-color: #f7d6c7;
+  color: #932f08;
 }
 .filter-list ul span {
   font-size: 12px;
@@ -285,7 +318,22 @@ a:hover::after {
 .filter-search {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 2vh;
+  margin-bottom: 1vh;
+}
+.seach-result-block {
+  display: flex;
+  justify-content: end;
+  margin: 8px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #667085;
+}
+.seach-result-block div {
+  display: none;
+}
+.seach-result-block .result-search {
+  margin: 0px 8px;
+  color: #b54115;
 }
 .btn-filter {
   color: #344054;
@@ -307,7 +355,7 @@ a:hover::after {
   position: relative;
   width: 30%;
 }
-.input-block {
+.input-search-block {
   width: 100%;
   color: #344054;
   border: 1px solid #d0d5dd;
@@ -354,7 +402,7 @@ table thead #thead-row {
   border-bottom: 1px solid #e4e7ec;
   border-radius: 8px;
   text-align: left;
-  padding: 14px 10px;
+  padding: 12px 10px;
   height: 30px;
   font-size: 14px;
   font-weight: 500;
@@ -375,19 +423,21 @@ table thead #thead-row {
   height: 15px;
 }
 .deleteIcon img {
-  width: 15px;
-  height: 15px;
+  cursor: pointer;
+  width: 18px;
+  height: 20px;
 }
 .editIcon img {
-  width: 15px;
-  height: 15px;
+  cursor: pointer;
+  width: 18px;
+  height: 20px;
 }
 /* Pagination */
 .pagination {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 5px 15px;
+  padding: 2px 15px;
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
   font-weight: 400;
@@ -399,12 +449,16 @@ table thead #thead-row {
   gap: 8px;
   font-size: 14px;
   font-weight: 500;
-  padding: 8px 14px;
-  border: 1px solid #e4e7ec;
+  padding: 6px 14px;
+  border: 1px solid #d2d4d7;
   border-radius: 8px;
   background-color: #ffffff;
   cursor: pointer;
-  color: #d0d5dd;
+  color: #344054;
+}
+.pagination .prev-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 .pagination .next-btn {
   display: flex;
@@ -412,11 +466,16 @@ table thead #thead-row {
   gap: 8px;
   font-size: 14px;
   font-weight: 500;
-  padding: 8px 14px;
-  border: 1px solid #e4e7ec;
+  padding: 6px 14px;
+  border: 1px solid #d2d4d7;
   border-radius: 8px;
   background-color: #ffffff;
   cursor: pointer;
+  color: #344054;
+}
+.pagination .next-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
 }
 
 .pagination .tfoot-row img {
@@ -439,7 +498,7 @@ table thead #thead-row {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -95%);
+  transform: translate(-50%, -100%);
   width: 80vw;
   height: fit-content;
   display: flex;
@@ -651,6 +710,20 @@ select:focus {
   color: #ffffff;
   cursor: pointer;
 }
+.edit-btn {
+  border: 1px solid #b54115;
+  border-radius: 8px;
+  background-color: #b54115;
+  color: #ffffff;
+  cursor: pointer;
+}
+/* .edit-btn-active {
+  border: 1px solid #b54115;
+  border-radius: 8px;
+  background-color: #b54115;
+  color: #ffffff;
+  cursor: pointer;
+} */
 .error-model {
   display: none;
   color: red;
@@ -662,4 +735,66 @@ select:focus {
 .error-input {
   border: 1px solid red !important     ;
   box-shadow: rgba(199, 142, 142, 0.16) 0px 1px 4px;
+}
+
+/* Model popup xác nhận xóa */
+.model-delete-course {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+.overlay-model-delete {
+  position: fixed;
+  inset: 0;
+  background-color: #101828;
+  opacity: 0.5;
+}
+.around-delete {
+  position: absolute;
+  top: 20%;
+  left: 30%;
+  width: 40vw;
+  height: fit-content;
+  background-color: white;
+  border-radius: 16px;
+  padding: 1vw;
+}
+.around-header-delete {
+  font-weight: 500;
+  font-size: 24px;
+}
+.around-body-delete {
+  font-weight: 450;
+  font-size: 18px;
+  margin: 30px 0px;
+}
+.around-footer-delete {
+  display: flex;
+  justify-content: end;
+  gap: 1vw;
+  padding: 10px 20px;
+  border-top: 1px solid #d0d5dd;
+}
+.around-delete button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.around-delete button:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+.cancel-delete-btn {
+  border: 1px solid #d0d5dd;
+  background-color: #ffffff;
+  color: #344054;
+  font-weight: 500;
+  font-size: 14px;
+}
+.confirm-delete-btn {
+  border: 1px solid #b54115;
+  background-color: #b54115;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 14px;
 }

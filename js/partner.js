@@ -105,8 +105,8 @@ function addPartnerRow(id, name, specialization, address) {
         <td>N/A</td>
         <td>${address}</td>
         <td>
-            <span><img src="../assest/icon/Delete.png" onclick="deletePartner('${id}')" alt="Delete" style="width: 40px; height: 40px; cursor: pointer;"></span>
-            <span><img src="../assest/icon/Edit.png" onclick="editPartner('${id}')" alt="Edit" style="width: 40px; height: 40px; cursor: pointer;"></span>
+            <span><img src="../assest/icon/Delete.png" onclick="deletePartner('${id}')" alt="Delete" style="width: 20px; height: 20px; cursor: pointer;"></span>
+            <span><img src="../assest/icon/Edit.png" onclick="editPartner('${id}')" alt="Edit" style="width: 20px; height: 20px; cursor: pointer;"></span>
         </td>
     `;
     tableBody.appendChild(newRow);

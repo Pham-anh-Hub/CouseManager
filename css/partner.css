@@ -461,6 +461,13 @@ th {
     height: 44px;
 }
 
+/* Đảm bảo khoảng cách giữa các nút Delete và Edit trong ô td thứ 6 */
+#partnerTableBody td:nth-child(7) {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
 #partnerTableBody td {
     height: 72px;
     border-bottom: 1px solid rgb(203, 203, 203);

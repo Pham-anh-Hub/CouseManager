@@ -10,6 +10,10 @@ const toastSuccess = new bootstrap.Toast(document.getElementById('toastSuccess')
 
 let partnerToDeleteId = null;
 
+let listPartner = [
+    { id: 'TK001', name: 'FPT', specialization: 'CNTT, Marketing', address: 'Hà Nội', link: '../html/details-partner.html' },
+];
+
 // Ánh xạ màu sắc cho các chuyên ngành
 const specializationColors = {
     'CNTT': '#E1F5FE',
@@ -21,6 +25,8 @@ const specializationColors = {
     'Ngôn ngữ': '#E8EAF6',
     'Kỹ thuật': '#E0F2F1'
 };
+
+
 
 // Hàm lấy màu sắc cho chuyên ngành
 function getSpecializationColor(specialization) {
@@ -35,21 +41,13 @@ function saveToLocalStorage() {
     const rows = Array.from(document.querySelectorAll('#partnerTableBody tr'));
     const partners = [];
 
-    rows.forEach((row, index) => {
-        const newId = `TK${String(index + 1).padStart(3, '0')}`;
-        row.cells[1].textContent = newId;
-
-        // Cập nhật onclick cho các nút
-        const deleteImg = row.cells[6].querySelector('img[onclick^="deletePartner"]');
-        const editImg = row.cells[6].querySelector('img[onclick^="editPartner"]');
-        deleteImg.setAttribute('onclick', `deletePartner('${newId}')`);
-        editImg.setAttribute('onclick', `editPartner('${newId}')`);
-
+    rows.forEach(row => {
+        const id = row.cells[1].textContent;
         const name = row.cells[2].textContent.trim();
         const specialization = row.querySelector('.specialization-cell').getAttribute('data-full-specialization');
         const address = row.cells[5].textContent.trim();
 
-        partners.push({ id: newId, name, specialization, address });
+        partners.push({ id, name, specialization, address });
     });
 
     localStorage.setItem('partners', JSON.stringify(partners));
@@ -57,9 +55,16 @@ function saveToLocalStorage() {
 
 // Hàm tải danh sách đối tác từ Local Storage
 function loadFromLocalStorage() {
-    const partners = JSON.parse(localStorage.getItem('partners')) || [];
-    tableBody.innerHTML = '';
+    let partners = JSON.parse(localStorage.getItem('partners')) || listPartner;
 
+    // Nếu Local Storage trống, thêm danh sách đối tác mặc định
+    if (partners.length === 0) {
+        partners = [...listPartner];
+        localStorage.setItem('partners', JSON.stringify(partners));
+    }
+
+    // Hiển thị danh sách đối tác
+    tableBody.innerHTML = '';
     partners.forEach((partner, index) => {
         const newId = `TK${String(index + 1).padStart(3, '0')}`;
         addPartnerRow(newId, partner.name, partner.specialization, partner.address);
@@ -69,7 +74,19 @@ function loadFromLocalStorage() {
 // Hàm tạo ID tiếp theo
 function getNextId() {
     const rows = document.querySelectorAll('#partnerTableBody tr');
-    return `TK${String(rows.length + 1).padStart(3, '0')}`;
+    let maxId = 0;
+
+    rows.forEach(row => {
+        const idText = row.cells[1].textContent;
+        if (idText && idText.startsWith('TK')) {
+            const idNum = parseInt(idText.substring(2));
+            if (idNum > maxId) {
+                maxId = idNum;
+            }
+        }
+    });
+
+    return `TK${String(maxId + 1).padStart(3, '0')}`;
 }
 
 // Hàm thêm một hàng đối tác vào bảng
@@ -105,10 +122,21 @@ function addPartnerRow(id, name, specialization, address) {
         <td>N/A</td>
         <td>${address}</td>
         <td>
-            <span><img src="../assest/icon/Delete.png" onclick="deletePartner('${id}')" alt="Delete" style="width: 40px; height: 40px; cursor: pointer;"></span>
-            <span><img src="../assest/icon/Edit.png" onclick="editPartner('${id}')" alt="Edit" style="width: 40px; height: 40px; cursor: pointer;"></span>
+            <span><img src="../assest/icon/Delete.png" onclick="deletePartner('${id}')" alt="Delete" style="width: 20px; height: 20px; cursor: pointer;"></span>
+            <span><img src="../assest/icon/Edit.png" onclick="editPartner('${id}')" alt="Edit" style="width: 20px; height: 20px; cursor: pointer;"></span>
         </td>
     `;
+
+    // Thêm sự kiện chuyển hướng khi bấm vào hàng
+    newRow.style.cursor = 'pointer';
+    newRow.addEventListener('click', function (e) {
+        if (e.target.tagName !== 'IMG' && e.target.tagName !== 'INPUT') {
+            if (name === 'FPT') {
+                window.location.href = '../html/details-partner.html';
+            }
+        }
+    });
+
     tableBody.appendChild(newRow);
 }
 
@@ -116,13 +144,16 @@ function addPartnerRow(id, name, specialization, address) {
 savePartnerButton.addEventListener('click', (e) => {
     e.preventDefault();
 
-    const name = document.getElementById('partner-name').value.trim();
-    const address = document.getElementById('partner-address').value.trim();
-    const specialization = document.getElementById('partner-specialization').value.trim();
-    const email = document.getElementById('partner-email').value.trim();
+    // Kiểm tra form
+    if (validateForm()) {
+        const name = document.getElementById('partner-name').value.trim();
+        const address = document.getElementById('partner-address').value.trim();
+        const website = document.getElementById('partner-website').value.trim();
+        const hotline = document.getElementById('partner-hotline').value.trim();
+        const email = document.getElementById('partner-email').value.trim();
+        const specialization = document.getElementById('partner-specialization').value.trim();
 
-    if (name && address && specialization && email) {
-        const newId = getNextId();
+        const newId = getNextId(); // Lấy ID tiếp theo
         addPartnerRow(newId, name, specialization, address);
 
         // Lưu vào Local Storage
@@ -139,6 +170,67 @@ savePartnerButton.addEventListener('click', (e) => {
         toastSuccess.show();
     }
 });
+
+//Hàm kiểm tra và hiển thị lỗi 
+function validateForm() {
+    let isValid = true;
+
+    const name = document.getElementById('partner-name');
+    const address = document.getElementById('partner-address');
+    const website = document.getElementById('partner-website');
+    const email = document.getElementById('partner-email');
+    const phone = document.getElementById('partner-hotline');
+    const text = document.getElementById('partner-specialization');
+
+    document.querySelectorAll('.error-message').forEach(el => el.remove());
+
+    if (!name.value.trim()) {
+        showError(name, 'Vui lòng nhập tên đối tác');
+        isValid = false;
+    }
+
+    if (!address.value.trim()) {
+        showError(address, 'Vui lòng nhập địa chỉ đối tác');
+        isValid = false;
+    }
+
+    if (!website.value.trim()) {
+        showError(website, 'Vui lòng nhập website đối tác');
+        isValid = false;
+    }
+
+    if (!email.value.trim()) {
+        showError(email, 'Vui lòng nhập email đối tác');
+        isValid = false;
+    }
+
+    if (!phone.value.trim()) {
+        showError(phone, 'Vui lòng nhập số điện thoại đối tác');
+        isValid = false;
+    }
+
+    if (!text.value.trim()) {
+        showError(text, 'Vui lòng nhập chuyên ngành đối tác');
+        isValid = false;
+    }
+
+    return isValid;
+}
+
+// Hàm hiển thị lỗi
+function showError(inputElement, message) {
+    const errorElement = document.createElement('div');
+    errorElement.className = 'error-message';
+    errorElement.style.color = 'red';
+    errorElement.style.fontSize = '12px';
+    errorElement.style.marginTop = '4px';
+    errorElement.innerHTML = `<span style="display: flex; align-items: center; gap: 4px;">
+        <img src="../assest/icon/icon-fail.png" alt="Error" style="width: 16px; height: 16px;"> ${message}
+    </span>`;
+    inputElement.style.border = '1px solid red';
+    inputElement.insertAdjacentElement('afterend', errorElement);
+}
+
 
 // Hàm xử lý xóa đối tác
 function deletePartner(id) {

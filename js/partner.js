@@ -119,7 +119,7 @@ function addPartnerRow(id, name, specialization, address) {
         <td>${id}</td>
         <td>${name}</td>
         <td class="specialization-cell" data-full-specialization="${specialization}">${specializationHTML}</td>
-        <td>N/A</td>
+        <td>19</td>
         <td>${address}</td>
         <td>
             <span><img src="../assest/icon/Delete.png" onclick="deletePartner('${id}')" alt="Delete" style="width: 20px; height: 20px; cursor: pointer;"></span>
@@ -129,6 +129,13 @@ function addPartnerRow(id, name, specialization, address) {
 
     // Thêm sự kiện chuyển hướng khi bấm vào hàng
     newRow.style.cursor = 'pointer';
+    newRow.style.transition = 'background-color 0.3s ease';
+    newRow.addEventListener('mouseover', function () {
+        newRow.style.backgroundColor = '#f0f0f0';
+    });
+    newRow.addEventListener('mouseout', function () {
+        newRow.style.backgroundColor = '';
+    });
     newRow.addEventListener('click', function (e) {
         if (e.target.tagName !== 'IMG' && e.target.tagName !== 'INPUT') {
             if (name === 'FPT') {
@@ -183,6 +190,17 @@ function validateForm() {
     const text = document.getElementById('partner-specialization');
 
     document.querySelectorAll('.error-message').forEach(el => el.remove());
+    // Reset border cho tất cả các input có thể đã bị lỗi trước đó
+    [name, address, website, email, phone, text].forEach(input => {
+        if (input) { // Kiểm tra xem phần tử có tồn tại không
+            input.style.border = ''; // Hoặc bạn có thể đặt lại border mặc định của bạn
+            // Xóa thông báo lỗi cũ nếu có
+            const nextElement = input.nextElementSibling;
+            if (nextElement && nextElement.classList.contains('error-message')) {
+                nextElement.remove();
+            }
+        }
+    });
 
     if (!name.value.trim()) {
         showError(name, 'Vui lòng nhập tên đối tác');
@@ -199,13 +217,21 @@ function validateForm() {
         isValid = false;
     }
 
-    if (!email.value.trim()) {
-        showError(email, 'Vui lòng nhập email đối tác');
+    const emailValue = email.value.trim();
+    if (!emailValue) {
+        showError(email, 'Vui lòng nhập email đối tác.');
+        isValid = false;
+    } else if (!emailValue.includes('@') || !emailValue.endsWith('.com') || !emailValue.endsWith('.vn')) {
+        showError(email, 'Email không hợp lệ. Vui lòng nhập email có dạng example@domain.com.');
         isValid = false;
     }
 
-    if (!phone.value.trim()) {
-        showError(phone, 'Vui lòng nhập số điện thoại đối tác');
+    const phoneValue = phone.value.trim();
+    if (!phoneValue) {
+        showError(phone, 'Vui lòng nhập số điện thoại đối tác.');
+        isValid = false;
+    } else if (phoneValue.length !== 10 || !/^\d{10}$/.test(phoneValue)) {
+        showError(phone, 'Số điện thoại phải là 10 chữ số.');
         isValid = false;
     }
 
@@ -227,8 +253,22 @@ function showError(inputElement, message) {
     errorElement.innerHTML = `<span style="display: flex; align-items: center; gap: 4px;">
         <img src="../assest/icon/icon-fail.png" alt="Error" style="width: 16px; height: 16px;"> ${message}
     </span>`;
+
+    // Xóa thông báo lỗi cũ nếu có trước khi thêm mới
+    const existingError = inputElement.nextElementSibling;
+    if (existingError && existingError.classList.contains('error-message')) {
+        existingError.remove();
+    }
+
     inputElement.style.border = '1px solid red';
     inputElement.insertAdjacentElement('afterend', errorElement);
+
+    // Thêm sự kiện 'input' để xóa lỗi khi người dùng bắt đầu nhập
+    inputElement.addEventListener('input', function clearError() {
+        inputElement.style.border = ''; // Reset border
+        errorElement.remove(); // Xóa thông báo lỗi
+        inputElement.removeEventListener('input', clearError); // Xóa listener sau khi đã xóa lỗi
+    }, { once: true }); // { once: true } để listener tự xóa sau lần chạy đầu tiên
 }
 
 

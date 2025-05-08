@@ -314,67 +314,69 @@ let end = 4; // Biến cho vị trí kết thúc
 
 
 // lọc và render khóa học theo từng chuyên ngành
-const totalCourse = document.querySelector("#total-course");
-const itCourse = document.querySelector("#IT-course");
-const mktCourse = document.querySelector("#mkt-course");
-const designCourse = document.querySelector("#design-course");
-let filterListCourse = [];
-console.log(filterListCourse);
-renderCourseList(courseList);
-renderPage(courseList);
-changePage(courseList);
-totalCourse.onclick = () => {
-
-    totalCourse.classList.replace("block-inactive", "block-active");
-    itCourse.classList.replace("block-active", "block-inactive");
-    mktCourse.classList.replace("block-active", "block-inactive");
-    designCourse.classList.replace("block-active", "block-inactive");
-    document.querySelector(".block-active span").textContent = courseList.length;
-
+function filterCourseType() {
+    const totalCourse = document.querySelector("#total-course");
+    const itCourse = document.querySelector("#IT-course");
+    const mktCourse = document.querySelector("#mkt-course");
+    const designCourse = document.querySelector("#design-course");
+    let filterListCourse = [];
+    console.log(filterListCourse);
     renderCourseList(courseList);
     renderPage(courseList);
     changePage(courseList);
-}
-mktCourse.onclick = () => {
-    filterListCourse = courseList.filter((course) => course.major === "Marketing");
-    console.log(filterListCourse);
-    mktCourse.classList.replace("block-inactive", "block-active");
-    itCourse.classList.replace("block-active", "block-inactive");
-    totalCourse.classList.replace("block-active", "block-inactive");
-    designCourse.classList.replace("block-active", "block-inactive");
-    document.querySelector(".block-active span").textContent = filterListCourse.length;
+    totalCourse.onclick = () => {
 
-    renderCourseList(filterListCourse);
-    renderPage(filterListCourse);
-    changePage(filterListCourse);
-}
-itCourse.onclick = () => {
-    filterListCourse = courseList.filter((course) => course.major === "Công nghệ thông tin");
-    console.log(filterListCourse);
-    itCourse.classList.replace("block-inactive", "block-active");
-    mktCourse.classList.replace("block-active", "block-inactive");
-    totalCourse.classList.replace("block-active", "block-inactive");
-    designCourse.classList.replace("block-active", "block-inactive");
-    document.querySelector(".block-active span").textContent = filterListCourse.length;
+        totalCourse.classList.replace("block-inactive", "block-active");
+        itCourse.classList.replace("block-active", "block-inactive");
+        mktCourse.classList.replace("block-active", "block-inactive");
+        designCourse.classList.replace("block-active", "block-inactive");
+        document.querySelector(".block-active span").textContent = courseList.length;
 
-    renderCourseList(filterListCourse);
-    renderPage(filterListCourse);
-    changePage(filterListCourse);
-}
-designCourse.onclick = () => {
-    filterListCourse = courseList.filter((course) => course.major === "Thiết kế");
-    console.log(filterListCourse);
-    designCourse.classList.replace("block-inactive", "block-active");
-    itCourse.classList.replace("block-active", "block-inactive");
-    totalCourse.classList.replace("block-active", "block-inactive");
-    mktCourse.classList.replace("block-active", "block-inactive");
-    document.querySelector(".block-active span").textContent = filterListCourse.length;
+        renderCourseList(courseList);
+        renderPage(courseList);
+        changePage(courseList);
+    }
+    mktCourse.onclick = () => {
+        filterListCourse = courseList.filter((course) => course.major === "Marketing");
+        console.log(filterListCourse);
+        mktCourse.classList.replace("block-inactive", "block-active");
+        itCourse.classList.replace("block-active", "block-inactive");
+        totalCourse.classList.replace("block-active", "block-inactive");
+        designCourse.classList.replace("block-active", "block-inactive");
+        document.querySelector(".block-active span").textContent = filterListCourse.length;
 
-    renderCourseList(filterListCourse);
-    renderPage(filterListCourse);
-    changePage(filterListCourse);
-}
+        renderCourseList(filterListCourse);
+        renderPage(filterListCourse);
+        changePage(filterListCourse);
+    }
+    itCourse.onclick = () => {
+        filterListCourse = courseList.filter((course) => course.major === "Công nghệ thông tin");
+        console.log(filterListCourse);
+        itCourse.classList.replace("block-inactive", "block-active");
+        mktCourse.classList.replace("block-active", "block-inactive");
+        totalCourse.classList.replace("block-active", "block-inactive");
+        designCourse.classList.replace("block-active", "block-inactive");
+        document.querySelector(".block-active span").textContent = filterListCourse.length;
 
+        renderCourseList(filterListCourse);
+        renderPage(filterListCourse);
+        changePage(filterListCourse);
+    }
+    designCourse.onclick = () => {
+        filterListCourse = courseList.filter((course) => course.major === "Thiết kế");
+        console.log(filterListCourse);
+        designCourse.classList.replace("block-inactive", "block-active");
+        itCourse.classList.replace("block-active", "block-inactive");
+        totalCourse.classList.replace("block-active", "block-inactive");
+        mktCourse.classList.replace("block-active", "block-inactive");
+        document.querySelector(".block-active span").textContent = filterListCourse.length;
+
+        renderCourseList(filterListCourse);
+        renderPage(filterListCourse);
+        changePage(filterListCourse);
+    }
+}
+filterCourseType();
 
 
 
@@ -402,7 +404,6 @@ function renderCourseList(array) {
                   <a
                     style="text-decoration: none; color: #101828"
                     href="${array[i].link}"
-                    target="_blank"
                     rel="noopener noreferrer"
                     >${array[i].courseName}</a
                   >
@@ -410,10 +411,10 @@ function renderCourseList(array) {
                 <td>${array[i].organization}</td>
                 <td style="color:#667085;">${array[i].hours}</td>
                 <td style="color:#667085;">${array[i].learningDuration}</td>
-                <td onclick="deleteCourse(${i})" class="deleteIcon">
+                <td onclick="deleteCourse(${array[i].id})" class="deleteIcon">
                   <img src="../assest/icon/Delete.png" />
                 </td>
-                <td onclick="editCourse(${i})" class="editIcon"><img src="../assest/icon/Edit.png" /></td>
+                <td onclick="editCourse(${array[i].id})" class="editIcon"><img src="../assest/icon/Edit.png" /></td>
         `;
         courseListContainer.appendChild(courseItem);
     }
@@ -506,8 +507,7 @@ function searchCourse() {
 // Thêm khóa học
 function addCourseToList() {
     console.log("Trạng thái thêm khóa học");
-
-
+    filterCourseType();
     modelAddCourse.style.display = "block";
     // Nếu có bất kì trường nào được nhập thì chuyển submit-btn thành submit-btn-active
     document.querySelector(".input-course-name").addEventListener("keyup", () => {
@@ -570,6 +570,7 @@ function addCourseToList() {
                 console.log("courseList sau khi them - ", courseList);
                 renderCourseList(courseList); // Gọi hàm renderCourseList để hiển thị danh sách khóa học sau khi thêm
                 // đóng model
+                filterCourseType();
                 reFreshModel();
                 modelAddCourse.style.display = "none";
                 submitBtn.classList.replace("submit-btn", "submit-btn-active");
@@ -580,7 +581,7 @@ function addCourseToList() {
 }
 
 // Sửa thông tin khóa học
-function editCourse(index) {
+function editCourse(id) {
     modelAddStatus = "edit"; // Đặt trạng thái là sửa
     if (modelAddStatus === "edit") {
         console.log(submitBtn);
@@ -589,8 +590,15 @@ function editCourse(index) {
         const editBtn = document.querySelector(".edit-btn");
         editBtn.textContent = "Sửa khóa học"; // Đổi chữ trên nút sửa
 
-        const courseEdit = courseList.find(course => course.courseCode === courseList[index].courseCode); // Tìm khóa học cần xóa
-        console.log("courseEdit - ", courseEdit);
+        const courseEdit = courseList.find((course) => course.id === id);
+        const editCourseIndex = courseList.findIndex((course) => course.id === id);
+        console.log(editCourse);
+        console.log(editCourseIndex);
+
+
+
+        // const courseEdit = courseList.find(course => course.courseCode === courseList[index].courseCode); // Tìm khóa học cần xóa
+        // console.log("courseEdit - ", courseEdit);
         document.querySelector(".model-add-course").style.display = "block"; // Hiển thị model sửa khóa học
 
         document.querySelector(".input-course-name").value = courseEdit.courseName;
@@ -613,7 +621,7 @@ function editCourse(index) {
             courseEdit.courseCost = document.querySelector(".course-cost").value;
 
             console.log("courseEdit sau khi sua - ", courseEdit);
-            renderCourseList();
+            renderCourseList(courseList);
             renderPage(courseList); // Gọi hàm renderPage để hiển thị phân trang sau khi sửa
             // đóng model sửa
             editBtn.textContent = "Thêm khóa học"; // Đổi chữ trên nút sửa
@@ -621,23 +629,24 @@ function editCourse(index) {
             modelAddStatus = "add"; // Đặt lại trạng thái là thêm khóa học
             document.querySelector(".model-add-course").style.display = "none"; // Hiển thị model sửa khóa học
             reFreshModel(); // Làm mới model
+            filterCourseType();
         }
 
     }
+
 }
 
 // Xóa khóa học
-function deleteCourse(index) {
+function deleteCourse(id) {
     // const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
     console.log("courseList trước khi xoa - ", courseList);
     const confirmDelete = document.querySelector(".confirm-delete-btn");
     const cancelDelete = document.querySelector(".cancel-delete-btn");
-    const courseDel = courseList.find(course => course.courseCode === courseList[index].courseCode); // Tìm khóa học cần xóa
-    const courseDelIndex = courseList.findIndex(course => course.courseCode === courseList[index].courseCode);
 
-    console.log(courseDel);
-    console.log(courseDelIndex);
-
+    const deleteCourse = courseList.find((course) => course.id === id);
+    const deleteCourseIndex = courseList.findIndex((course) => course.id === id);
+    console.log(deleteCourse);
+    console.log(deleteCourseIndex);
     document.querySelector(".courseDelName").textContent = courseDel.courseName; // Hiển thị tên khóa học cần xóa
     document.querySelector(".model-delete-course").style.display = "block";
     // xác nhận xóa hoặc hủy
@@ -655,6 +664,8 @@ function deleteCourse(index) {
     cancelDelete.addEventListener("click", function () {
         document.querySelector(".model-delete-course").style.display = "none";
     });
+    filterCourseType();
+
 
 }
 function exitModel() {

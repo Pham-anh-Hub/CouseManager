@@ -285,8 +285,10 @@ const courseList = [
 // const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
 // const courseList = localStorage.setItem("courseList", JSON.stringify(courses)); // Lấy danh sách khóa học từ localStorage
 
+const loginStatus = JSON.parse(localStorage.getItem("loginStatus")) || ""; // Lấy trạng thái đăng nhập từ localStorage
 
 const courseListContainer = document.querySelector(".tbody");
+const listSkillBlock = document.querySelector(".list-skill-input");
 const modelAddCourse = document.querySelector(".model-add-course");
 const submitBtn = document.querySelector(".submit-btn");
 const importListCourse = document.querySelector(".import-list");
@@ -310,7 +312,31 @@ let start = 0; // Biến cho vị trí bắt đầu
 let end = 4; // Biến cho vị trí kết thúc
 // Mặc định giá trị bắt đầu vfa kết thúc cho danh sách trang đầu tiên
 
+// Kiểm tra trạng thái đăng nhập
+if (loginStatus) {
+    filterCourseType();
+    // Logout
+    const logoutBtn = document.querySelector(".logOut");
+    logoutBtn.addEventListener("click", function () {
+        localStorage.setItem("loginStatus", JSON.stringify(false)); // Đặt trạng thái đăng nhập là false
+        window.location.href = "../html/login.html"; // Chuyển hướng về trang đăng nhập
+    });
+} else {
+    showSessionExpiredModal();
+    // Giả lập hết hạn đăng nhập sau 5 giây (demo)
+    setTimeout(() => {
+        redirectToLogin();
+    }, 3000);
+}
 
+
+function showSessionExpiredModal() {
+    document.getElementById("sessionExpiredModal").style.display = "block";
+}
+
+function redirectToLogin() {
+    window.location.href = "../html/login.html"; // Thay đường dẫn này bằng URL trang đăng nhập của bạn
+}
 
 
 
@@ -377,7 +403,7 @@ function filterCourseType() {
         changePage(filterListCourse);
     }
 }
-filterCourseType();
+
 
 
 
@@ -736,10 +762,18 @@ function reFreshModel() {
             element.classList.remove('error-input');
         }
     });
+    listSkillBlock.innerHTML = `<input
+                        class="skill-input"
+                        type="text"
+                        placeholder="HTML căn bản"
+                      />`
 }
 
-// Logout
-const logoutBtn = document.querySelector(".logOut");
-logoutBtn.addEventListener("click", function () {
-    window.location.href = "../html/login.html"; // Chuyển hướng về trang đăng nhập
-});
+function addSkill() {
+    console.log(listSkillBlock);
+    listSkillBlock.innerHTML += `<input
+                        class="skill-input"
+                        type="text"
+                      />`
+
+}

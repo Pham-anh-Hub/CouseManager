@@ -40,45 +40,41 @@
         <div class="content">
           <h2>Đăng ký</h2>
 
-          <div class="form-floating">
+          <div class="register-input">
+            <label for="username">Tên đăng nhập</label>
             <input
               type="text"
-              class="form-control"
-              id="username"
+              id="username-input"
               placeholder="Tên đăng nhập"
             />
-            <label for="username">Tên đăng nhập</label>
           </div>
-
-          <div class="form-floating">
-            <input
-              type="email"
-              class="form-control"
-              id="email"
-              placeholder="Email"
-            />
+          <!-- Lỗi tên đăng nhập -->
+          <div class="name-error">Vui lòng nhập tên đăng nhập hợp lệ</div>
+          <!--  -->
+          <div class="register-input">
             <label for="email">Email</label>
+            <input type="email" id="email-input" placeholder="Email" />
           </div>
-
-          <div class="form-floating">
-            <input
-              type="password"
-              class="form-control"
-              id="password1"
-              placeholder="Mật khẩu"
-            />
+          <!-- Lỗi email -->
+          <div class="email-error">Vui lòng nhập email hợp lệ</div>
+          <!--  -->
+          <div class="register-input">
             <label for="password1">Mật khẩu</label>
+            <input type="password" id="password-input" placeholder="Mật khẩu" />
           </div>
-
-          <div class="form-floating">
+          <!-- Lỗi mật khẩu -->
+          <div class="pass-error">Vui lòng nhập mật khẩu hợp lệ</div>
+          <!--   -->
+          <div class="register-input">
+            <label for="password2">Nhập lại mật khẩu</label>
             <input
               type="password"
-              class="form-control"
-              id="password2"
+              id="passConfirm"
               placeholder="Nhập lại mật khẩu"
             />
-            <label for="password2">Nhập lại mật khẩu</label>
           </div>
+          <!-- Lỗi chung và  -->
+          <div class="main-error">Vui lòng xác nhận đúng mật khẩu</div>
 
           <button class="btn-register">Đăng ký</button>
 
@@ -88,9 +84,10 @@
           </div>
         </div>
 
-        <div class="foot">© Phenikaa 2025</div>
+        <div class="foot">Phenikaa 2025</div>
       </div>
     </div>
     <script src="../js/register.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </body>
 </html>

@@ -178,7 +178,7 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header" style="border-bottom: none;">
-                    <h5 class="modal-title">Thêm chứng chỉ</h5>
+                    <h5 class="modal-title" id="exampleModalLabel">Thêm chứng chỉ</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body" style="display: flex; gap: 32px;">
@@ -186,20 +186,20 @@
                     <form class="form-container" id="certificateForm">
 
                         <div class="form-group">
-                            <label for="partner-name" class="form-label">Tên chứng chỉ</label>
+                            <label for="certificate-name" class="form-label">Tên chứng chỉ</label>
                             <input type="text" id="certificate-name" class="form-input"
                                 placeholder="Nhập tên chứng chỉ">
                         </div>
 
                         <div class="form-group">
-                            <label for="partner-address" class="form-label">Ngày cấp chứng chỉ</label>
+                            <label for="certificate-address" class="form-label">Ngày cấp chứng chỉ</label>
                             <input type="date" id="certificate-date" class="form-input" placeholder="DD/MM/YYYY"
                                 style="background: url('../assest/icon/calendar.png') no-repeat 10px center; background-size: 20px; padding-left: 40px;">
                         </div>
 
                         <div class="form-group">
                             <label for="certificate-describe" class="form-label">Mô tả chứng chỉ</label>
-                            <textarea name="" id="" class="form-input"
+                            <textarea name="" id="certificate-describe" class="form-input"
                                 placeholder="Nhập mô tả chứng chỉ của bạn"></textarea>
                         </div>
                     </form>

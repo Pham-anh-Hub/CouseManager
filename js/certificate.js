@@ -12,11 +12,11 @@ let currentPage = 1;
 const itemsPerPage = 5;
 
 let listCertificates = [
-    { id: 'TK002341', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-01', description: 'Hà Nội' },
-    { id: 'TK002342', name: 'Chứng chỉ Lập trình cơ bản', examDate: '2025-05-02', description: 'Hồ Chí Minh' },
-    { id: 'TK002343', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-03', description: 'Đà Nẵng' },
-    { id: 'TK002344', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-04', description: 'Cần Thơ' },
-    { id: 'TK002345', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-05', description: 'Hải Phòng' },
+    { id: 'TK000001', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-01', description: 'Hà Nội' },
+    { id: 'TK000002', name: 'Chứng chỉ Lập trình cơ bản', examDate: '2025-05-02', description: 'Hồ Chí Minh' },
+    { id: 'TK000003', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-03', description: 'Đà Nẵng' },
+    { id: 'TK000004', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-04', description: 'Cần Thơ' },
+    { id: 'TK000005', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-05', description: 'Hải Phòng' },
 ];
 
 function updatePagination(totalItems) {

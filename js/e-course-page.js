@@ -533,11 +533,18 @@ function addCourseToList() {
 
                 inputsAndSelects.forEach(element => {
                     if (!element.value.trim()) {
-                        element.classList.toggle('error-input'); // bạn có thể tạo class error để hiển thị viền đỏ chẳng hạn
+                        element.classList.add('error-input'); // bạn có thể tạo class error để hiển thị viền đỏ chẳng hạn
                     }
                 });
 
             } else {
+                const inputsAndSelects = document.querySelectorAll('.modal-body input, .modal-body select');
+                console.log(inputsAndSelects);
+                inputsAndSelects.forEach(element => {
+                    if (!element.value.trim()) {
+                        element.classList.remove('error-input'); // bạn có thể tạo class error để hiển thị viền đỏ chẳng hạn
+                    }
+                });
                 // console.log("courseName -  ", courseName);
                 // console.log("studyObject -  ", studyObject);
                 // console.log("hoursLesson -  ", hoursLesson);
@@ -670,6 +677,7 @@ function deleteCourse(id) {
 function exitModel() {
     modelAddCourse.style.display = "none";
     document.querySelector(".error-model").style.display = "none";
+
     reFreshModel();
 }
 // Hàm clone để mở hộp thoại tải file
@@ -721,6 +729,14 @@ function reFreshModel() {
     document.querySelector(".discription").value = "";
     document.querySelector(".skill-input").value = "";
     document.querySelector(".course-cost").value = "";
+
+    const inputsAndSelects = document.querySelectorAll('.modal-body input, .modal-body select');
+    console.log(inputsAndSelects);
+    inputsAndSelects.forEach(element => {
+        if (!element.value.trim()) {
+            element.classList.remove('error-input');
+        }
+    });
 }
 
 // Logout

@@ -40,7 +40,7 @@
                         <span>Kỳ thi</span>
                     </a>
 
-                    <a href=""><img src="../assest/icon/Certificate.png" alt="" class="img">
+                    <a href="../html/certificate.html"><img src="../assest/icon/Certificate.png" alt="" class="img">
                         <span>Chứng chỉ</span>
                     </a>
 
@@ -62,7 +62,6 @@
                 </div>
             </div>
 
-
             <div class="footer">
                 <div class="infor">
                     <img src="../assest/img/avt.jpg" alt="" class="avt">
@@ -80,13 +79,10 @@
                     </div>
                 </div>
             </div>
-
         </div>
-
 
         <div class="content">
             <div class="frame1">
-
                 <div class="frame2">
                     <div class="page">
                         <a href=""><img src="../assest/icon/_Breadcrumb button base.png" alt=""
@@ -102,31 +98,25 @@
                     <div class="text" style="font-weight: 500; font-size: 30px;">Danh sách đối tác</div>
                     <div class="choose">
                         <button class="btn-1"><img src="../assest/icon/ms_excel.png" alt=""
-                                style="width: 20px; height: 20px;"><span>Tải danh
-                                sách</span></button>
+                                style="width: 20px; height: 20px;"><span>Tải danh sách</span></button>
 
                         <button class="btn-2" onclick="triggerFile()"><span>Nhập từ file</span><img
                                 src="../assest/icon/chevron-down.png" alt="" style="width: 10px; height:6px;"></button>
-                        <input type="file" id="file-input" onchange="handleFile(this)">
+                        <input type="file" id="file-input" onchange="handleFile(this)" accept=".json">
 
                         <button type="button" class="btn btn-primary" data-bs-toggle="modal"
                             data-bs-target="#exampleModal">
-                            <img src="../assest/icon/plus.png" alt="" style="width: 20px; height: 20px;"><span>Thêm
-                                đối
+                            <img src="../assest/icon/plus.png" alt="" style="width: 20px; height: 20px;"><span>Thêm đối
                                 tác</span>
                         </button>
                     </div>
                 </div>
-
             </div>
 
             <div class="frame4">
-
                 <div class="frame5">
                     <button class="btn-4"><img src="../assest/icon/Filters-lines.png" alt=""
-                            style="width: 20px;height: 15px;"><span>Bộ
-                            lọc</span></button>
-
+                            style="width: 20px;height: 15px;"><span>Bộ lọc</span></button>
                     <input type="text" placeholder="Tìm kiếm" class="find">
                 </div>
 
@@ -134,9 +124,8 @@
                     <table class="tablecontent" style="border-collapse: collapse;">
                         <thead>
                             <tr>
-                                <th style="width: 60px; border-top-left-radius: 10px;  "><input type="checkbox"
-                                        style="width: 20px; height: 20px; margin: 5px 0 0 25px;">
-                                </th>
+                                <th style="width: 60px; border-top-left-radius: 10px;"><input type="checkbox"
+                                        style="width: 20px; height: 20px; margin: 5px 0 0 25px;"></th>
                                 <th style="width: 110px; font-size: 12px; color: #667085;">Mã đối tác</th>
                                 <th style="width: 224px; font-size: 12px; color: #667085;">Tên đối tác</th>
                                 <th style="width: 250px; font-size: 12px; color: #667085;">Chuyên ngành</th>
@@ -144,39 +133,36 @@
                                 <th style="width: 250px; font-size: 12px; color: #667085;">Địa chỉ văn phòng</th>
                                 <th
                                     style="width: 108px; border-top-right-radius: 10px; font-size: 12px; color: #667085;">
-                                    Chức
-                                    năng</th>
+                                    Chức năng</th>
                             </tr>
                         </thead>
-                        <tbody id="partnerTableBody" border="1">
-
-                        </tbody>
+                        <tbody id="partnerTableBody" border="1"></tbody>
                         <tfoot>
                             <tr>
                                 <td colspan="7">
                                     <div>
-                                        <button class="btn-bf" disabled>
+                                        <button class="btn-bf" id="prevPageButton">
                                             <img src="../assest/icon/chevron-left.png" alt="Trang trước"
-                                                style="width: 16px; height: 16px;">
+                                                style="width: 10px; height: 14px;">
                                             Trang trước
                                         </button>
-                                        <span>Trang 1 trong 152</span>
-                                        <button class="btn-af">
+                                        <span id="paginationInfo">Trang 1 trong 1</span>
+                                        <button class="btn-af" id="nextPageButton">
                                             Trang sau
-                                            <img src="../assest/icon/chevron-right.png" alt="Trang sau" style="width: 7px; height: 12
-                                                px;">
+                                            <img src="../assest/icon/chevron-right.png" alt="Trang sau"
+                                                style="width: 16    px; height: 16px;">
                                         </button>
                                     </div>
                                 </td>
                             </tr>
+                        </tfoot>
+                    </table>
                 </div>
-                </table>
             </div>
         </div>
     </div>
-    </div>
 
-    <!-- Modal them doi tac-->
+    <!-- Modal thêm đối tác -->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -222,7 +208,7 @@
 
                         <div class="form-group">
                             <label for="partner-hotline" class="form-label">Hotline</label>
-                            <input type="phone" id="partner-hotline" class="form-input" placeholder="Nhập số điện thoại"
+                            <input type="tel" id="partner-hotline" class="form-input" placeholder="Nhập số điện thoại"
                                 style="background: url('../assest/icon/phone.png') no-repeat 10px center; background-size: 20px; padding-left: 40px;">
                         </div>
 
@@ -247,6 +233,7 @@
         </div>
     </div>
 
+    <!-- Modal xác nhận xóa -->
     <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -264,11 +251,11 @@
         </div>
     </div>
 
+    <!-- Toast thông báo -->
     <div class="toast" role="alert" aria-live="assertive" aria-atomic="true" id="toastDelete">
         <div class="toast-body">
             <span class="toast-content"><img src="../assest/icon/Toast Delete.png" alt=""
-                    style="width: 32px; height: 32px;"><span>Đã xóa đối
-                    tác</span></span>
+                    style="width: 32px; height: 32px;"><span>Đã xóa đối tác</span></span>
         </div>
     </div>
 

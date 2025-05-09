@@ -1,0 +1,124 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+}
+.container-register {
+  /* padding: 0px 2vw; */
+  display: flex;
+  justify-content: space-between;
+  width: 100vw;
+  height: 100vh;
+}
+
+.slider-left {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.slides {
+  display: flex;
+  width: 300vw; /* mỗi ảnh 100vw => 3 ảnh là 300vw */
+  transition: transform 0.5s ease-in-out;
+}
+
+.slides img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.log-right {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo_Phe {
+  width: 15vw;
+  position: absolute;
+  top: 1vw;
+  left: 3vw;
+}
+
+.content {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.content h2 {
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 35px;
+}
+.content label {
+  /* border-radius: 8px; */
+  /* width: 100%; */
+  /* height: 50px; */
+  /* padding: 0 20px; */
+  font-weight: 400;
+  font-size: 16px;
+  color: #344054;
+}
+.content input {
+  border-radius: 8px;
+  width: 100%;
+  /* height: 50px; */
+  padding: 0 20px;
+  font-weight: 400;
+  font-size: 16px;
+  color: #344054;
+}
+
+.btn-register {
+  border: 1px solid #b54115;
+  background-color: #b54115;
+  color: #ffffff;
+  padding: 1vw;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.btn-register:hover {
+  transform: scale(1.02);
+  opacity: 0.8;
+}
+
+.exited-account {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.exited-account span {
+  font-weight: 400;
+  font-size: 14px;
+  color: #667085;
+}
+
+.exited-account a {
+  text-decoration: none;
+  color: #932f08;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.foot {
+  position: absolute;
+  bottom: 1vw;
+  left: 3vw;
+  font-size: 14px;
+  color: #888;
+}

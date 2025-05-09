@@ -24,13 +24,28 @@ const accounts = [
         password: "Myp@ssW0rd",
     }
 ]
+const notedAccount = JSON.parse(localStorage.getItem("rememberAccount")) || "";
+const rememberStatus = JSON.parse(localStorage.getItem("rememberStatus")) || "";
+console.log("notedAccount", notedAccount);
+console.log("rememberStatus", rememberStatus);
+
 
 const loginButton = document.querySelector("#btn-login");
 console.log(loginButton);
 
+
+if (rememberStatus) {
+    document.querySelector("#user-email-input").value = notedAccount.userEmail;
+    document.querySelector("#password-input").value = notedAccount.password
+} else {
+    document.querySelector("#user-email-input").value = "";
+    document.querySelector("#password-input").value = "";
+}
+
 loginButton.onclick = function () {
     const inputEmail = document.querySelector("#user-email-input").value;
     const inputPassword = document.querySelector("#password-input").value;
+    const rememberAccount = document.querySelector("#rememberAccount");
     console.log("inputEmail", inputEmail);
     console.log("inputPassword", inputPassword);
 
@@ -49,6 +64,13 @@ loginButton.onclick = function () {
                 document.querySelector("#user-email-input").classList.remove("error");
                 document.querySelector("#password-input").classList.remove("error");
                 if (findACcount.password === inputPassword) {
+                    if (rememberAccount.checked) {
+                        localStorage.setItem("rememberStatus", JSON.stringify(true));
+                        localStorage.setItem("rememberAccount", JSON.stringify(findACcount));
+                    } else {
+                        localStorage.setItem("rememberStatus", JSON.stringify(false));
+                        localStorage.removeItem("rememberAccount");
+                    }
                     Swal.fire({
                         position: "top-center",
                         icon: "success",
@@ -86,8 +108,8 @@ loginButton.onclick = function () {
         document.querySelector(".error-email").style.display = "block";
         document.querySelector("#user-email-input").classList.add("error");
         document.querySelector(".error-email").textContent = "Email không hợp lệ";
-
     }
+
 
 
 
@@ -97,6 +119,7 @@ loginButton.onclick = function () {
 
     // document.querySelector("#user-email-input").value = "";
     // document.querySelector("#password-input").value = "";
+    // document.querySelector("#rememberAccount").value = "";
 }
 
 // 

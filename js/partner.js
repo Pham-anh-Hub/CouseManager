@@ -365,40 +365,6 @@ function triggerFile() {
     if (fileInput) fileInput.click();
 }
 
-function handleFile(input) {
-    const file = input.files[0];
-    if (file && file.type === 'application/json') {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            try {
-                const data = JSON.parse(e.target.result);
-                if (Array.isArray(data)) {
-                    const partners = JSON.parse(localStorage.getItem('partners')) || listPartner;
-                    data.forEach((partner) => {
-                        const newId = getNextId();
-                        partners.push({
-                            id: newId,
-                            name: partner.name,
-                            specialization: partner.specialization,
-                            address: partner.address,
-                        });
-                    });
-                    localStorage.setItem('partners', JSON.stringify(partners));
-                    renderTable(partners);
-                    alert('Import dữ liệu thành công!');
-                } else {
-                    alert('File không đúng định dạng!');
-                }
-            } catch (error) {
-                alert('Lỗi khi đọc file: ' + error.message);
-            }
-        };
-        reader.readAsText(file);
-    } else {
-        alert('Vui lòng chọn file JSON hợp lệ.');
-    }
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     loadFromLocalStorage();
     const uploadInput = document.getElementById('upload-input');

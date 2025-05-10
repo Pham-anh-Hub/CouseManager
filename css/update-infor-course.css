@@ -85,12 +85,12 @@
 
 a {
   position: relative;
-  text-decoration: none; 
-  color: black; 
+  text-decoration: none;
+  color: black;
 }
 
 a::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   bottom: 0;
@@ -99,7 +99,7 @@ a::after {
   background: #000000;
   transition: transform 0.5s;
   transform: scaleX(0);
-}   
+}
 
 a:hover::after {
   transform: scaleX(1);

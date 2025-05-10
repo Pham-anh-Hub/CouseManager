@@ -1,206 +1,11 @@
-const courseList = [
-    {
-        id: 1,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003001",
-        courseName: "Khóa học số 1",
-        link: "../html/details-course.html",
-        organization: "FPT Software",
-        hours: 24,
-        learningDuration: 2,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Mới bắt đầu",
-        major: "Công nghệ thông tin",
-        courseCost: 1000000,
-        courseDiscript: "Khóa học giúp bạn làm quen với ngôn ngữ lập trình C++.",
-    },
-    {
-        id: 2,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003002",
-        courseName: "Khóa học số 2",
-        link: "../html/details-course.html",
-        organization: "Rikkei Academy",
-        hours: 30,
-        learningDuration: 3,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Mới bắt đầu",
-        major: "Công nghệ thông tin",
-        courseCost: 1000000,
-        courseDiscript: "Học cách xây dựng giao diện web cơ bản với HTML và CSS.",
-    },
-    {
-        id: 3,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003003",
-        courseName: "Khóa học số 3",
-        link: "../html/details-course.html",
-        organization: "CodeGym",
-        hours: 28,
-        learningDuration: 2.5,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Đã bắt đầu",
-        major: "Thiết kế",
-        courseCost: 1000000,
-        courseDiscript: "Làm quen với ngôn ngữ JavaScript và lập trình phía client.",
-    },
-    {
-        id: 4,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003004",
-        courseName: "Khóa học số 4",
-        link: "../html/details-course.html",
-        organization: "FUNiX",
-        hours: 35,
-        learningDuration: 4,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Mới bắt đầu",
-        major: "Công nghệ thông tin",
-        courseCost: 1000000,
-        courseDiscript: "Khóa học giới thiệu cơ bản về ngôn ngữ Python.",
-    },
-    {
-        id: 5,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003005",
-        courseName: "Khóa học số 5",
-        link: "../html/details-course.html",
-        organization: "TechMaster",
-        hours: 32,
-        learningDuration: 3,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Đã bắt đầu",
-        major: "Thiết kế",
-        courseCost: 1000000,
-        courseDiscript: "Học cách sử dụng hệ quản trị cơ sở dữ liệu MySQL.",
-    },
-    {
-        id: 6,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003006",
-        courseName: "Khóa học số 6",
-        link: "../html/details-course.html",
-        organization: "Aptech",
-        hours: 40,
-        learningDuration: 5,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Đã bắt đầu",
-        major: "Marketing",
-        courseCost: 1000000,
-        courseDiscript: "Giới thiệu lập trình hướng đối tượng với Java.",
-    },
-    {
-        id: 7,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003007",
-        courseName: "Khóa học số 7",
-        link: "../html/details-course.html",
-        organization: "FPT Software",
-        hours: 24,
-        learningDuration: 2,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Mới bắt đầu",
-        major: "Công nghệ thông tin",
-        courseCost: 1000000,
-        courseDiscript: "Khóa học giúp bạn làm quen với ngôn ngữ lập trình C++.",
-    },
-    {
-        id: 8,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003008",
-        courseName: "Khóa học số 8",
-        link: "../html/details-course.html",
-        organization: "Rikkei Academy",
-        hours: 30,
-        learningDuration: 3,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Mới bắt đầu",
-        major: "Công nghệ thông tin",
-        courseCost: 1000000,
-        courseDiscript: "Học cách xây dựng giao diện web cơ bản với HTML và CSS.",
-    },
-    {
-        id: 9,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003009",
-        courseName: "Khóa học số 9",
-        link: "../html/details-course.html",
-        organization: "CodeGym",
-        hours: 28,
-        learningDuration: 2.5,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Đã bắt đầu",
-        major: "Công nghệ thông tin",
-        courseCost: 1000000,
-        courseDiscript: "Làm quen với ngôn ngữ JavaScript và lập trình phía client.",
-    },
-    {
-        id: 10,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003010",
-        courseName: "Khóa học số 10",
-        link: "../html/details-course.html",
-        organization: "FUNiX",
-        hours: 35,
-        learningDuration: 4,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Mới bắt đầu",
-        major: "Marketing",
-        courseCost: 1000000,
-        courseDiscript: "Khóa học giới thiệu cơ bản về ngôn ngữ Python.",
-    },
-    {
-        id: 11,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003011",
-        courseName: "Khóa học số 11",
-        link: "../html/details-course.html",
-        organization: "TechMaster",
-        hours: 32,
-        learningDuration: 3,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Đã bắt đầu",
-        major: "Marketing",
-        courseCost: 1000000,
-        courseDiscript: "Học cách sử dụng hệ quản trị cơ sở dữ liệu MySQL.",
-    },
-    {
-        id: 12,
-        courseImg: "../assest/img/course1.png",
-        courseCode: "TK003012",
-        courseName: "Khóa học số 12",
-        link: "../html/details-course.html",
-        organization: "Aptech",
-        hours: 40,
-        learningDuration: 5,
-        learningMethod: "E-learning",
-        learnedSkill: [],
-        learnObject: "Đã bắt đầu",
-        major: "Marketing",
-        courseCost: 1000000,
-        courseDiscript: "Giới thiệu lập trình hướng đối tượng với Java.",
-    }
-];
-
-
-
-// const courses = [
+// const courseList = [
 //     {
+//         id: 1,
 //         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK001001",
-//         courseName: "Nhập môn lập trình C++",
-//         link: "../html/update-infor-course.html",
+//         courseCode: "TK003001",
+//         courseCost: 1000000,
+//         courseName: "Nhập môn Lập trình C++",
+//         link: "../html/details-course.html",
 //         organization: "FPT Software",
 //         hours: 24,
 //         learningDuration: 2,
@@ -208,13 +13,15 @@ const courseList = [
 //         learnedSkill: [],
 //         learnObject: "Mới bắt đầu",
 //         major: "Công nghệ thông tin",
-//         courseDiscript: "Khóa học giúp bạn làm quen với ngôn ngữ lập trình C++.",
+//         courseDiscript: "Khóa học cung cấp kiến thức nền tảng về ngôn ngữ lập trình C++, giúp người học làm quen với tư duy lập trình và cấu trúc cơ bản của chương trình."
 //     },
 //     {
+//         id: 2,
 //         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK001002",
-//         courseName: "Lập trình Web với HTML, CSS",
-//         link: "../html/update-infor-course.html",
+//         courseCode: "TK003002",
+//         courseCost: 1000000,
+//         courseName: "Thiết kế giao diện Web với HTML & CSS",
+//         link: "../html/details-course.html",
 //         organization: "Rikkei Academy",
 //         hours: 30,
 //         learningDuration: 3,
@@ -222,70 +29,207 @@ const courseList = [
 //         learnedSkill: [],
 //         learnObject: "Mới bắt đầu",
 //         major: "Công nghệ thông tin",
-//         courseDiscript: "Học cách xây dựng giao diện web cơ bản với HTML và CSS.",
+//         courseDiscript: "Học cách tạo giao diện web thân thiện và chuẩn responsive bằng HTML và CSS, dành cho người mới bắt đầu."
 //     },
 //     {
+//         id: 3,
 //         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK001003",
-//         courseName: "JavaScript cơ bản",
-//         link: "../html/update-infor-course.html",
+//         courseCode: "TK003003",
+//         courseCost: 1000000,
+//         courseName: "JavaScript cơ bản cho Web Developer",
+//         link: "../html/details-course.html",
 //         organization: "CodeGym",
 //         hours: 28,
 //         learningDuration: 2.5,
 //         learningMethod: "E-learning",
 //         learnedSkill: [],
-//         learnObject: "Người học đã biết HTML/CSS",
-//         major: "Công nghệ thông tin",
-//         courseDiscript: "Làm quen với ngôn ngữ JavaScript và lập trình phía client.",
+//         learnObject: "Đã bắt đầu",
+//         major: "Thiết kế",
+//         courseDiscript: "Làm quen với cú pháp JavaScript và cách sử dụng ngôn ngữ này để tương tác với trang web."
 //     },
 //     {
+//         id: 4,
 //         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK001004",
-//         courseName: "Python cho người mới bắt đầu",
-//         link: "../html/update-infor-course.html",
+//         courseCode: "TK003004",
+//         courseCost: 1000000,
+//         courseName: "Lập trình Python cơ bản",
+//         link: "../html/details-course.html",
 //         organization: "FUNiX",
 //         hours: 35,
 //         learningDuration: 4,
 //         learningMethod: "E-learning",
 //         learnedSkill: [],
 //         learnObject: "Mới bắt đầu",
-//         major: "Khoa học dữ liệu",
-//         courseDiscript: "Khóa học giới thiệu cơ bản về ngôn ngữ Python.",
+//         major: "Công nghệ thông tin",
+//         courseDiscript: "Khóa học hướng dẫn lập trình cơ bản với Python, phù hợp với người mới bắt đầu trong lĩnh vực lập trình và phân tích dữ liệu."
 //     },
 //     {
+//         id: 5,
 //         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK001005",
-//         courseName: "Cơ sở dữ liệu MySQL",
-//         link: "../html/update-infor-course.html",
+//         courseCode: "TK003005",
+//         courseCost: 1000000,
+//         courseName: "MySQL cho nhà thiết kế web",
+//         link: "../html/details-course.html",
 //         organization: "TechMaster",
 //         hours: 32,
 //         learningDuration: 3,
 //         learningMethod: "E-learning",
 //         learnedSkill: [],
-//         learnObject: "Đã học lập trình cơ bản",
-//         major: "Công nghệ thông tin",
-//         courseDiscript: "Học cách sử dụng hệ quản trị cơ sở dữ liệu MySQL.",
+//         learnObject: "Đã bắt đầu",
+//         major: "Thiết kế",
+//         courseDiscript: "Học cách sử dụng cơ sở dữ liệu MySQL để hỗ trợ các dự án thiết kế web tương tác."
 //     },
 //     {
+//         id: 6,
 //         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK001006",
-//         courseName: "Lập trình Java căn bản",
-//         link: "../html/update-infor-course.html",
-//         organization: "Aptech",
+//         courseCode: "TK003006",
+//         courseCost: 1000000,
+//         courseName: "Lập trình Java cơ bản cho người mới",
+//         link: "../html/details-course.html",
+//         organization: "FPT",
 //         hours: 40,
 //         learningDuration: 5,
 //         learningMethod: "E-learning",
 //         learnedSkill: [],
-//         learnObject: "Đã có nền tảng lập trình",
-//         major: "Phát triển phần mềm",
-//         courseDiscript: "Giới thiệu lập trình hướng đối tượng với Java.",
+//         learnObject: "Đã bắt đầu",
+//         major: "Marketing",
+//         courseDiscript: "Giới thiệu ngôn ngữ lập trình Java cơ bản và các ứng dụng thực tiễn trong Marketing số."
 //     },
+//     {
+//         id: 7,
+//         courseImg: "../assest/img/course1.png",
+//         courseCode: "TK003007",
+//         courseCost: 1000000,
+//         courseName: "Cấu trúc dữ liệu & Thuật toán với C++",
+//         link: "../html/details-course.html",
+//         organization: "FPT Software",
+//         hours: 24,
+//         learningDuration: 2,
+//         learningMethod: "E-learning",
+//         learnedSkill: [],
+//         learnObject: "Mới bắt đầu",
+//         major: "Công nghệ thông tin",
+//         courseDiscript: "Củng cố nền tảng lập trình bằng việc học về cấu trúc dữ liệu, thuật toán và ứng dụng thực tế trong giải quyết bài toán."
+//     },
+//     {
+//         id: 8,
+//         courseImg: "../assest/img/course1.png",
+//         courseCode: "TK003008",
+//         courseCost: 1000000,
+//         courseName: "HTML & CSS cơ bản cho Web",
+//         link: "../html/details-course.html",
+//         organization: "Rikkei Academy",
+//         hours: 30,
+//         learningDuration: 3,
+//         learningMethod: "E-learning",
+//         learnedSkill: [],
+//         learnObject: "Mới bắt đầu",
+//         major: "Công nghệ thông tin",
+//         courseDiscript: "Cung cấp kỹ năng thiết kế giao diện web cơ bản với HTML và CSS theo tiêu chuẩn hiện đại."
+//     },
+//     {
+//         id: 9,
+//         courseImg: "../assest/img/course1.png",
+//         courseCode: "TK003009",
+//         courseCost: 1000000,
+//         courseName: "JavaScript căn bản và DOM",
+//         link: "../html/details-course.html",
+//         organization: "CodeGym",
+//         hours: 28,
+//         learningDuration: 2.5,
+//         learningMethod: "E-learning",
+//         learnedSkill: [],
+//         learnObject: "Đã bắt đầu",
+//         major: "Công nghệ thông tin",
+//         courseDiscript: "Tập trung vào tương tác với người dùng qua JavaScript và mô hình DOM trong trình duyệt."
+//     },
+//     {
+//         id: 13,
+//         courseImg: "../assest/img/course1.png",
+//         courseCode: "TK00306",
+//         courseCost: 1250000,
+//         courseName: "Tổng hợp kiến thức nền tảng Web",
+//         link: "../html/update-infor-course.html",
+//         hours: 9,
+//         learningDuration: "5",
+//         learningMethod: "E-learning",
+//         learnedSkill: ["js cơ bản ", "html cơ bản "],
+//         learnObject: "Chưa có nền tảng",
+//         major: "Công nghệ thông tin",
+//         courseDiscript: "Khóa học tổng hợp kiến thức cơ bản về HTML và JavaScript cho người mới bắt đầu.",
+//         organization: "FUNiX"
+//     }, {
+//         id: 14,
+//         courseImg: "../assest/img/course1.png",
+//         courseCode: "TK003010",
+//         courseCost: 950000,
+//         courseName: "ReactJS cơ bản",
+//         link: "../html/details-course.html",
+//         organization: "TechMaster",
+//         hours: 36,
+//         learningDuration: 4,
+//         learningMethod: "E-learning",
+//         learnedSkill: ["React", "JSX", "Component", "Props", "State"],
+//         learnObject: "Đã có nền tảng",
+//         major: "Thiết kế",
+//         courseDiscript: "Học cách xây dựng giao diện web hiện đại bằng thư viện ReactJS."
+//     },
+//     {
+//         id: 15,
+//         courseImg: "../assest/img/course1.png",
+//         courseCode: "TK003011",
+//         courseCost: 850000,
+//         courseName: "Thiết kế UX/UI cơ bản",
+//         link: "../html/details-course.html",
+//         organization: "Rikkei Academy",
+//         hours: 20,
+//         learningDuration: 2,
+//         learningMethod: "E-learning",
+//         learnedSkill: ["Figma", "Wireframing", "Prototype"],
+//         learnObject: "Mới bắt đầu",
+//         major: "Thiết kế",
+//         courseDiscript: "Cung cấp kiến thức cơ bản về thiết kế giao diện người dùng và trải nghiệm người dùng."
+//     },
+//     {
+//         id: 16,
+//         courseImg: "../assest/img/course1.png",
+//         courseCode: "TK003012",
+//         courseCost: 1150000,
+//         courseName: "Node.js và Express cho người mới",
+//         link: "../html/details-course.html",
+//         organization: "CodeGym",
+//         hours: 40,
+//         learningDuration: 4,
+//         learningMethod: "E-learning",
+//         learnedSkill: ["Node.js", "Express", "REST API"],
+//         learnObject: "Đã bắt đầu",
+//         major: "Công nghệ thông tin",
+//         courseDiscript: "Khóa học xây dựng backend server với Node.js và Express cho ứng dụng web hiện đại."
+//     },
+//     {
+//         id: 17,
+//         courseImg: "../assest/img/course1.png",
+//         courseCode: "TK003013",
+//         courseCost: 1300000,
+//         courseName: "DevOps cơ bản với Docker",
+//         link: "../html/details-course.html",
+//         organization: "FUNiX",
+//         hours: 25,
+//         learningDuration: 3,
+//         learningMethod: "E-learning",
+//         learnedSkill: ["Docker", "CI/CD", "DevOps"],
+//         learnObject: "Đã bắt đầu",
+//         major: "Công nghệ thông tin",
+//         courseDiscript: "Tìm hiểu quy trình DevOps cơ bản và sử dụng Docker để triển khai ứng dụng."
+//     }
 // ]
 
-// const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
-// const courseList = localStorage.setItem("courseList", JSON.stringify(courses)); // Lấy danh sách khóa học từ localStorage
+const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
+// localStorage.setItem("courseList", JSON.stringify(courseList)); // Lấy danh sách khóa học từ localStorage
 
-const loginStatus = JSON.parse(localStorage.getItem("loginStatus")) || ""; // Lấy trạng thái đăng nhập từ localStorage
+// const courseList = JSON.parse(localStorage.getItem("courseList")) || [];
+
+const loginStatus = JSON.parse(localStorage.getItem("loginStatus")); // Lấy trạng thái đăng nhập từ localStorage
 
 const courseListContainer = document.querySelector(".tbody");
 const listSkillBlock = document.querySelector(".list-skill-input");
@@ -314,24 +258,26 @@ let end = 4; // Biến cho vị trí kết thúc
 
 // Kiểm tra trạng thái đăng nhập
 if (loginStatus) {
+    console.log("Đã đăng nhập");
+    document.getElementById("expiredModal").style.display = "none";
+
     filterCourseType();
     // Logout
     const logoutBtn = document.querySelector(".logOut");
-    logoutBtn.addEventListener("click", function () {
+    logoutBtn.onclick = function () {
         localStorage.setItem("loginStatus", JSON.stringify(false)); // Đặt trạng thái đăng nhập là false
         window.location.href = "../html/login.html"; // Chuyển hướng về trang đăng nhập
-    });
+    };
 } else {
-    showSessionExpiredModal();
     // Giả lập hết hạn đăng nhập sau 5 giây (demo)
     setTimeout(() => {
-        redirectToLogin();
-    }, 3000);
+        showExpiredModal();
+    }, 100);
 }
 
 
-function showSessionExpiredModal() {
-    document.getElementById("sessionExpiredModal").style.display = "block";
+function showExpiredModal() {
+    document.getElementById("expiredModal").style.display = "block";
 }
 
 function redirectToLogin() {
@@ -358,7 +304,7 @@ function filterCourseType() {
         mktCourse.classList.replace("block-active", "block-inactive");
         designCourse.classList.replace("block-active", "block-inactive");
         document.querySelector(".block-active span").textContent = courseList.length;
-
+        currentPage = 1;
         renderCourseList(courseList);
         renderPage(courseList);
         changePage(courseList);
@@ -371,7 +317,7 @@ function filterCourseType() {
         totalCourse.classList.replace("block-active", "block-inactive");
         designCourse.classList.replace("block-active", "block-inactive");
         document.querySelector(".block-active span").textContent = filterListCourse.length;
-
+        currentPage = 1;
         renderCourseList(filterListCourse);
         renderPage(filterListCourse);
         changePage(filterListCourse);
@@ -384,7 +330,7 @@ function filterCourseType() {
         totalCourse.classList.replace("block-active", "block-inactive");
         designCourse.classList.replace("block-active", "block-inactive");
         document.querySelector(".block-active span").textContent = filterListCourse.length;
-
+        currentPage = 1;
         renderCourseList(filterListCourse);
         renderPage(filterListCourse);
         changePage(filterListCourse);
@@ -397,15 +343,12 @@ function filterCourseType() {
         totalCourse.classList.replace("block-active", "block-inactive");
         mktCourse.classList.replace("block-active", "block-inactive");
         document.querySelector(".block-active span").textContent = filterListCourse.length;
-
+        currentPage = 1;
         renderCourseList(filterListCourse);
         renderPage(filterListCourse);
         changePage(filterListCourse);
     }
 }
-
-
-
 
 // Hàm render danh sách dự án
 function renderCourseList(array) {
@@ -425,13 +368,8 @@ function renderCourseList(array) {
         courseItem.innerHTML = `
             <td><input class="checkbox" type="checkbox" /></td>
                 <td>${array[i].courseCode}</td>
-                <td>
-                  <a
-                    style="text-decoration: none; color: #101828"
-                    href="${array[i].link}"
-                    rel="noopener noreferrer"
-                    >${array[i].courseName}</a
-                  >
+                <td style="cursor: pointer" onclick="showCourse(${array[i].id})">
+                  ${array[i].courseName}
                 </td>
                 <td>${array[i].organization}</td>
                 <td style="color:#667085;">${array[i].hours}</td>
@@ -531,6 +469,7 @@ function searchCourse() {
 
 // Thêm khóa học
 function addCourseToList() {
+
     console.log("Trạng thái thêm khóa học");
     filterCourseType();
     modelAddCourse.style.display = "block";
@@ -543,15 +482,23 @@ function addCourseToList() {
     })
     if (modelAddStatus === "add") {
         submitBtn.onclick = function () {
+            const listSkillInput = document.querySelectorAll(".list-skill-input input");
+            console.log(listSkillInput);
+            const listSkillValue = [];
             const courseName = document.querySelector(".input-course-name").value;
             const studyObject = document.querySelector(".study-object").value;
             const hoursLesson = document.querySelector(".hours-learning").value;
             const majorTraining = document.querySelector(".major").value;
             const organizeTraining = document.querySelector(".organization").value;
             const courseDiscript = document.querySelector(".discription").value;
-            const skillInCourse = document.querySelector(".skill-input").value;
+
+            for (let i = 0; i < listSkillInput.length; i++) {
+                console.log(listSkillInput[i].value);
+                listSkillValue.unshift(listSkillInput[i].value)
+                // document.querySelector(".skill-input").value;
+            }
             const courseCost = document.querySelector(".course-cost").value;
-            if (!courseName || !studyObject || !hoursLesson || !majorTraining || !organizeTraining || !courseDiscript || !skillInCourse || !courseCost) {
+            if (!courseName || !studyObject || !hoursLesson || !majorTraining || !organizeTraining || !courseDiscript || !courseCost) {
                 document.querySelector(".error-model").style.display = "block";
                 document.querySelector(".error-model").textContent = `Vui lòng nhập thông tin hợp lệ`;
                 const inputsAndSelects = document.querySelectorAll('.modal-body input, .modal-body select');
@@ -566,6 +513,7 @@ function addCourseToList() {
             } else {
                 const inputsAndSelects = document.querySelectorAll('.modal-body input, .modal-body select');
                 console.log(inputsAndSelects);
+                // Sẽ nhận những ô input còn trống thì sẽ add class error
                 inputsAndSelects.forEach(element => {
                     if (!element.value.trim()) {
                         element.classList.remove('error-input'); // bạn có thể tạo class error để hiển thị viền đỏ chẳng hạn
@@ -591,15 +539,18 @@ function addCourseToList() {
                     hours: Math.round(Math.random() * 20), // Số giờ học
                     learningDuration: hoursLesson,  // Thời gian học
                     learningMethod: "E-learning", // Phương pháp học
-                    learnedSkill: [skillInCourse, skillInCourse], // Kỹ năng đã học
+                    learnedSkill: listSkillValue, // Kỹ năng đã học
                     learnObject: studyObject, // Đối tượng học
                     major: majorTraining, // Chuyên ngành
                     courseDiscript: courseDiscript, // Mô tả khóa học
                     organization: organizeTraining,// Tổ chức đào tạo
                 }
-                courseList.push(newCourse); // Thêm khóa học mới vào danh sách khóa học
+                console.log("newCourse", newCourse);
+
+                courseList.unshift(newCourse); // Thêm khóa học mới vào danh sách khóa học
                 // In danh sách khóa học sau khi thêm
                 console.log("courseList sau khi them - ", courseList);
+                localStorage.setItem("courseList", JSON.stringify(courseList));
                 renderCourseList(courseList); // Gọi hàm renderCourseList để hiển thị danh sách khóa học sau khi thêm
                 // đóng model
                 filterCourseType();
@@ -615,31 +566,53 @@ function addCourseToList() {
 // Sửa thông tin khóa học
 function editCourse(id) {
     modelAddStatus = "edit"; // Đặt trạng thái là sửa
+
     if (modelAddStatus === "edit") {
-        console.log(submitBtn);
 
         submitBtn.classList.replace("submit-btn", "edit-btn"); // Đổi nút submit thành nút sửa
+        submitBtn.classList.replace("submit-btn-active", "edit-btn"); // Đổi nút submit thành nút sửa
+        console.log(submitBtn);
         const editBtn = document.querySelector(".edit-btn");
         editBtn.textContent = "Sửa khóa học"; // Đổi chữ trên nút sửa
 
         const courseEdit = courseList.find((course) => course.id === id);
         const editCourseIndex = courseList.findIndex((course) => course.id === id);
-        console.log(editCourse);
+        console.log(courseEdit);
         console.log(editCourseIndex);
 
-
-
-        // const courseEdit = courseList.find(course => course.courseCode === courseList[index].courseCode); // Tìm khóa học cần xóa
-        // console.log("courseEdit - ", courseEdit);
+        // Lấy ra mảng danh sách các kĩ năng được học trong khóa học
+        const listSkillInput = courseEdit.learnedSkill;
+        console.log(listSkillInput);
         document.querySelector(".model-add-course").style.display = "block"; // Hiển thị model sửa khóa học
-
         document.querySelector(".input-course-name").value = courseEdit.courseName;
         document.querySelector(".study-object").value = courseEdit.learnObject;
         document.querySelector(".hours-learning").value = courseEdit.learningDuration;
         document.querySelector(".major").value = courseEdit.major;
         document.querySelector(".organization").value = courseEdit.organization;
         document.querySelector(".discription").value = courseEdit.courseDiscript;
-        document.querySelector(".skill-input").value = courseEdit.learnedSkill[0];
+        // render list kĩ năng được học
+
+        if (listSkillInput.length <= 0) {
+            listSkillBlock.innerHTML = ` <input
+                        class="skill-input"
+                        type="text"
+                        placeholder="HTML căn bản"
+                      />`
+            document.querySelector(".skill-input").value = "";
+        } else {
+            console.log(listSkillInput);
+            for (let i = 0; i < listSkillInput.length; i++) {
+                listSkillBlock.innerHTML += `<input
+                        class="skill-input"
+                        type="text"
+                      />`
+            }
+            for (let i = 0; i < listSkillInput.length; i++) {
+                const skillInputBlock = document.querySelectorAll(".list-skill-input input");
+                skillInputBlock[i].value = listSkillInput[i];
+
+            }
+        }
         document.querySelector(".course-cost").value = courseEdit.courseCost;
         // 
         document.querySelector(".edit-btn").onclick = function () {
@@ -649,7 +622,14 @@ function editCourse(id) {
             courseEdit.major = document.querySelector(".major").value;
             courseEdit.organization = document.querySelector(".organization").value;
             courseEdit.courseDiscript = document.querySelector(".discription").value;
-            courseEdit.learnedSkill[0] = document.querySelector(".skill-input").value;
+            // 
+            const skillInputBlock = document.querySelectorAll(".list-skill-input input");
+            courseEdit.learnedSkill = [];
+            for (let i = 0; i < skillInputBlock.length; i++) {
+                if (skillInputBlock[i].value) {
+                    courseEdit.learnedSkill.unshift(skillInputBlock[i].value);
+                }
+            }
             courseEdit.courseCost = document.querySelector(".course-cost").value;
 
             console.log("courseEdit sau khi sua - ", courseEdit);
@@ -690,6 +670,7 @@ function deleteCourse(id) {
         // localStorage.setItem("courseList", JSON.stringify(courseList)); // Cập nhật danh sách khóa học vào localStorage
         renderCourseList(courseList); // Gọi hàm renderCourseList để hiển thị danh sách khóa học sau khi xóa
         renderPage(courseList); // Gọi hàm renderPage để hiển thị phân trang sau khi xóa
+        localStorage.setItem()
         document.querySelector(".model-delete-course").style.display = "none";
     }
     // Hủy xóa khóa học
@@ -769,11 +750,23 @@ function reFreshModel() {
                       />`
 }
 
+console.log(listSkillBlock);
 function addSkill() {
-    console.log(listSkillBlock);
-    listSkillBlock.innerHTML += `<input
-                        class="skill-input"
-                        type="text"
-                      />`
+    const input = document.createElement("input");
+    input.className = "skill-input";
+    input.type = "text";
+    input.placeholder = "Nhập kỹ năng";
 
+    listSkillBlock.appendChild(input);
+    console.log(document.querySelectorAll(".list-skill-input input"));
+
+}
+
+function showCourse(id) {
+    console.log(id);
+    const courseToShow = courseList.find((item) => item.id === id);
+    console.log("courseToShow", courseToShow);
+    const courseShowIndex = courseList.findIndex((item) => item.id === id)
+    console.log(courseShowIndex);
+    window.location.href = `details-course.html?course=${courseShowIndex}`
 }

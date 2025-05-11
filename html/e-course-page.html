@@ -471,6 +471,7 @@
                         <option>FUNiX</option>
                         <option>TechMaster</option>
                         <option>FPT Software</option>
+                        <option>FPT</option>
                       </select>
                     </td>
                   </tr>
@@ -487,13 +488,7 @@
                 <div class="form-group-skill">
                   <label>Các kỹ năng được học</label>
                   <div class="skill-block">
-                    <div class="list-skill-input">
-                      <input
-                        class="skill-input"
-                        type="text"
-                        placeholder="HTML căn bản"
-                      />
-                    </div>
+                    <div class="list-skill-input"></div>
 
                     <button onclick="addSkill()" class="add-skill">
                       <img src="../assest/icon/plus-dark.png" alt="" />
@@ -543,13 +538,13 @@
       </div>
     </div>
     <!-- Modal HTML -->
-    <!-- <div id="sessionExpiredModal" class="modal">
-      <div class="modal-content">
+    <div id="expiredModal" class="modal-expire">
+      <div class="modal-expire-content">
         <h2>Phiên đăng nhập đã hết hạn</h2>
         <p>Vui lòng đăng nhập lại để tiếp tục sử dụng dịch vụ.</p>
         <button onclick="redirectToLogin()">Đăng nhập lại</button>
       </div>
-    </div> -->
+    </div>
     <script src="../js/e-course-page.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>

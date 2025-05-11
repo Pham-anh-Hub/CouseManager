@@ -122,7 +122,7 @@
           <div class="infor-account">
             <div class="NameUser">
               <div class="user-name">Trần Hữu Nam</div>
-              <div class="logOut-icon">
+              <div class="logOut-icon" onclick="logOut()">
                 <img src="../assest/icon/Log-out.png" alt="" />
               </div>
             </div>
@@ -155,13 +155,13 @@
         <div class="title-buttons">
           <span class="course-name">Nhập môn lập trình C++</span>
           <span>
-            <button>
+            <button class="duplicate-course">
               <img src="../assest/icon/double-course.png" alt="double" /> Nhân
               bản khóa học
             </button>
-            <button>
+            <button onclick="updateCourse()" class="update-course">
               <img src="../assest/icon/paper-edit.png" alt="update-course" />
-              <a href="../html/update-infor-course.html">Cập nhật thông tin</a>
+              <span>Cập nhật thông tin</span>
             </button>
           </span>
         </div>
@@ -184,11 +184,11 @@
             <tr>
               <td>
                 <label for="">Đối tượng học</label>
-                <div class="learned-object">Mới bắt đầu</div>
+                <div class="learned-object">--</div>
               </td>
               <td>
                 <label for="">Mức giá</label>
-                <div><span class="course-cost">1.200.000</span> vnđ</div>
+                <div><span class="course-cost">--</span> vnđ</div>
               </td>
             </tr>
             <tr>
@@ -217,6 +217,13 @@
             <ul class="list-skill">
               <li></li>
               <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
             </ul>
           </div>
         </div>
@@ -231,5 +238,6 @@
       </div>
     </div>
     <script src="../js/detail-course.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </body>
 </html>

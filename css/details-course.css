@@ -222,6 +222,10 @@ ul {
   align-items: center;
   gap: 1vw;
 }
+.title-buttons button:nth-child(1):hover {
+  background-color: #e5e9eda5;
+  transform: scale(1.05);
+}
 .title-buttons button:nth-child(2) {
   border: 1px solid #b54115;
   border-radius: 8px;
@@ -232,6 +236,10 @@ ul {
   display: flex;
   align-items: center;
   gap: 1vw;
+}
+.title-buttons button:nth-child(2):hover {
+  opacity: 0.8;
+  transform: scale(1.02);
 }
 .title-buttons button:nth-child(2) a {
   text-decoration: none;

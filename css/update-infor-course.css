@@ -121,6 +121,15 @@ a:hover::after {
   border-radius: 8px;
   margin-bottom: 25px;
 }
+.body-page input:focus {
+  outline: none;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+.body-page select:focus {
+  outline: none;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
 .present-img {
   position: relative;
 }

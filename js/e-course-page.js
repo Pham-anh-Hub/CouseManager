@@ -266,7 +266,7 @@ if (loginStatus) {
     const logoutBtn = document.querySelector(".logOut");
     logoutBtn.onclick = function () {
         localStorage.setItem("loginStatus", JSON.stringify(false)); // Đặt trạng thái đăng nhập là false
-        window.location.href = "../html/login.html"; // Chuyển hướng về trang đăng nhập
+        window.location.href = "../html/Home-page.html"; // Chuyển hướng về trang đăng nhập
     };
 } else {
     // Giả lập hết hạn đăng nhập sau 5 giây (demo)
@@ -769,4 +769,5 @@ function showCourse(id) {
     const courseShowIndex = courseList.findIndex((item) => item.id === id)
     console.log(courseShowIndex);
     window.location.href = `details-course.html?course=${courseShowIndex}`
+    localStorage.setItem("targetCourse", JSON.stringify(courseToShow));
 }

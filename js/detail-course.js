@@ -1,5 +1,6 @@
 const loginStatus = JSON.parse(localStorage.getItem("loginStatus")) || "";
 const courseList = JSON.parse(localStorage.getItem("courseList"));
+const duplicateBtn = document.querySelector(".duplicate-course");
 
 const indexCourse = window.location.href.split("?course=");
 console.log("khóa học cần mở - ", courseList[indexCourse[1]]);
@@ -26,52 +27,28 @@ if (loginStatus) {
 
     if (skillInCourse.length) {
         for (let i = 0; i < skillInCourse.length; i++) {
-            listSkillBlock[i].textContent = `👉  ${skillInCourse[i]}`;
+            listSkillBlock[i].textContent = ` 👉  ${skillInCourse[i]}`;
         }
-
 
     } else {
         document.querySelector(".list-skill").textContent = "Danh sách kĩ năng trống."
         document.querySelector(".list-skill").style.color = "#b54115";
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    // Nhân đôi khóa học
+    duplicateBtn.onclick = () => {
+        const newCourse = targetCourse;
+        courseList.unshift(newCourse);
+        Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: "Nhân bản khóa học thành công!",
+            showConfirmButton: false,
+            timer: 1500
+        });
+        setTimeout(() => {
+            localStorage.setItem("courseList", JSON.stringify(courseList));
+        })
+    }
 
 
 
@@ -86,9 +63,16 @@ if (loginStatus) {
 
 function showExpiredModal() {
     document.getElementById("expiredModal").style.display = "block";
-
 }
-
 function redirectToLogin() {
     window.location.href = "../html/login.html"; // Thay đường dẫn này bằng URL trang đăng nhập của bạn
+}
+
+function logOut() {
+    localStorage.setItem("loginStatus", JSON.parse(false));
+    window.location.href = "../html/Home-page.html"; // Thay đường dẫn này bằng URL trang đăng nhập của bạn
+}
+function updateCourse() {
+    localStorage.setItem("targetCourse", JSON.stringify(targetCourse));
+    window.location.href = "../html/update-infor-course.html"
 }

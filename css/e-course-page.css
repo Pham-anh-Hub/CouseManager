@@ -126,7 +126,8 @@ ul {
 .NameUser {
   display: flex;
   flex-direction: row;
-  padding: 0px 10px;
+  gap: 8px;
+  /* padding: 0px 10px; */
   justify-content: space-between;
 }
 .user-name {

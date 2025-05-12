@@ -1,4 +1,4 @@
-// const courseList = [
+// const courses = [
 //     {
 //         id: 1,
 //         courseImg: "../assest/img/course1.png",
@@ -223,10 +223,9 @@
 //         courseDiscript: "Tìm hiểu quy trình DevOps cơ bản và sử dụng Docker để triển khai ứng dụng."
 //     }
 // ]
-
+// localStorage.setItem("courseList", JSON.stringify(courses));
 const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
-// localStorage.setItem("courseList", JSON.stringify(courseList)); // Lấy danh sách khóa học từ localStorage
-
+const loggingAccount = JSON.parse(localStorage.getItem("loggingAccount"));
 // const courseList = JSON.parse(localStorage.getItem("courseList")) || [];
 
 const loginStatus = JSON.parse(localStorage.getItem("loginStatus")); // Lấy trạng thái đăng nhập từ localStorage
@@ -260,6 +259,12 @@ let end = 4; // Biến cho vị trí kết thúc
 if (loginStatus) {
     console.log("Đã đăng nhập");
     document.getElementById("expiredModal").style.display = "none";
+
+    // set tài khoản người dùng
+    document.querySelector(".user-name").textContent = `${loggingAccount.username}`
+    document.querySelector(".user-email").textContent = `${loggingAccount.userEmail}`
+
+
 
     filterCourseType();
     // Logout
@@ -635,6 +640,7 @@ function editCourse(id) {
             console.log("courseEdit sau khi sua - ", courseEdit);
             renderCourseList(courseList);
             renderPage(courseList); // Gọi hàm renderPage để hiển thị phân trang sau khi sửa
+            localStorage.setItem("courseList", JSON.stringify(courseList));
             // đóng model sửa
             editBtn.textContent = "Thêm khóa học"; // Đổi chữ trên nút sửa
             editBtn.classList.replace("edit-btn", "submit-btn"); // Đổi lại nút sửa thành nút submit
@@ -670,7 +676,7 @@ function deleteCourse(id) {
         // localStorage.setItem("courseList", JSON.stringify(courseList)); // Cập nhật danh sách khóa học vào localStorage
         renderCourseList(courseList); // Gọi hàm renderCourseList để hiển thị danh sách khóa học sau khi xóa
         renderPage(courseList); // Gọi hàm renderPage để hiển thị phân trang sau khi xóa
-        localStorage.setItem()
+        localStorage.setItem("courseList", JSON.stringify(courseList));
         document.querySelector(".model-delete-course").style.display = "none";
     }
     // Hủy xóa khóa học

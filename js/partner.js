@@ -7,6 +7,7 @@ const toastDelete = new bootstrap.Toast(document.getElementById('toastDelete'));
 const toastSuccess = new bootstrap.Toast(document.getElementById('toastSuccess'));
 const prevPageButton = document.getElementById('prevPageButton');
 const nextPageButton = document.getElementById('nextPageButton');
+const searchInput = document.getElementById('searchInput');
 
 let partnerToDeleteId = null;
 let currentPage = 1;
@@ -365,6 +366,21 @@ function triggerFile() {
     if (fileInput) fileInput.click();
 }
 
+function searchPartners() {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    const partners = JSON.parse(localStorage.getItem('partners')) || listPartner;
+
+    const filteredPartners = partners.filter(partner =>
+        partner.id.toLowerCase().includes(searchTerm) ||
+        partner.name.toLowerCase().includes(searchTerm) ||
+        partner.specialization.toLowerCase().includes(searchTerm) ||
+        partner.address.toLowerCase().includes(searchTerm)
+    );
+
+    currentPage = 1;
+    renderTable(filteredPartners);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     loadFromLocalStorage();
     const uploadInput = document.getElementById('upload-input');
@@ -392,4 +408,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+    if (searchInput) {
+        searchInput.addEventListener('input', searchPartners);
+    }
 });
+
+function logOut() {
+    window.location.href = "Home-page.html";
+    localStorage.setItem("loginStatus", JSON.stringify(false));
+}

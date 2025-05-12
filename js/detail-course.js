@@ -1,4 +1,4 @@
-const loginStatus = JSON.parse(localStorage.getItem("loginStatus")) || "";
+const loginStatus = "" || JSON.parse(localStorage.getItem("loginStatus"));
 const courseList = JSON.parse(localStorage.getItem("courseList"));
 const duplicateBtn = document.querySelector(".duplicate-course");
 
@@ -38,6 +38,8 @@ if (loginStatus) {
     duplicateBtn.onclick = () => {
         const newCourse = targetCourse;
         courseList.unshift(newCourse);
+        localStorage.setItem("courseList", JSON.stringify(courseList));
+
         Swal.fire({
             position: "top-end",
             icon: "success",
@@ -45,18 +47,15 @@ if (loginStatus) {
             showConfirmButton: false,
             timer: 1500
         });
-        setTimeout(() => {
-            localStorage.setItem("courseList", JSON.stringify(courseList));
-        })
+
     }
 
 
 
 } else {
-    showExpiredModal();
     // Giả lập hết hạn đăng nhập sau 5 giây (demo)
     setTimeout(() => {
-        redirectToLogin();
+        showExpiredModal();
     }, 3000);
 }
 

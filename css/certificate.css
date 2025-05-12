@@ -569,3 +569,61 @@ th {
 .form-input.error {
   border: 1px solid red;
 }
+
+.modal-expire-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); /* Đổ bóng mạnh hơn */
+  z-index: 1050;
+  pointer-events: auto; /* Cho phép tương tác với modal */
+}
+
+.modal-expire-content h2 {
+  margin-top: 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: #1d2939;
+}
+
+.modal-expire-content p {
+  font-size: 16px;
+  margin: 16px 0;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.modal-expire-content button {
+  background-color: #2e89e9;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.modal-expire-content button:hover {
+  background-color: #0056b3;
+}
+
+/* Làm mờ nền phía sau modal */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1040;
+  pointer-events: none;
+}

@@ -12,10 +12,9 @@
 }
 /* Thanh menu */
 .menu-bar {
-  flex: 1;
   display: flex;
+  justify-content: space-between;
   flex-direction: column;
-  height: fit-content;
   height: 100vh;
   border-right: 1px solid #e4e7ec;
 }
@@ -112,7 +111,6 @@ ul {
   border-top: 1px solid #e4e7ec;
   margin: 0px 10px;
   height: fit-content;
-  margin-bottom: auto;
 }
 .avt-present img {
   width: 35px;

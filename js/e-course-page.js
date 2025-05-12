@@ -256,13 +256,13 @@ let end = 4; // Biến cho vị trí kết thúc
 // Mặc định giá trị bắt đầu vfa kết thúc cho danh sách trang đầu tiên
 
 // Kiểm tra trạng thái đăng nhập
-if (loginStatus) {
+if (loginStatus) {  
     console.log("Đã đăng nhập");
     document.getElementById("expiredModal").style.display = "none";
 
-    // set tài khoản người dùng
-    document.querySelector(".user-name").textContent = `${loggingAccount.username}`
-    document.querySelector(".user-email").textContent = `${loggingAccount.userEmail}`
+    // // set tài khoản người dùng
+    // document.querySelector(".user-name").textContent = `${loggingAccount.username}`
+    // document.querySelector(".user-email").textContent = `${loggingAccount.userEmail}`
 
 
 

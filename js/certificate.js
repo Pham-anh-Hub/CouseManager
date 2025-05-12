@@ -6,17 +6,19 @@ const toastDelete = new bootstrap.Toast(document.getElementById('toastDelete'));
 const toastSuccess = new bootstrap.Toast(document.getElementById('toastSuccess'));
 const prevPageButton = document.getElementById('prevPageButton');
 const nextPageButton = document.getElementById('nextPageButton');
+const loginStatus = JSON.parse(localStorage.getItem("loginStatus")) || ""; // Lấy trạng thái đăng nhập từ localStorage
+
 
 let certificateToDeleteId = null;
 let currentPage = 1;
 const itemsPerPage = 5;
 
 let listCertificates = [
-    { id: 'TK000001', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-01', description: 'Hà Nội' },
-    { id: 'TK000002', name: 'Chứng chỉ Lập trình cơ bản', examDate: '2025-05-02', description: 'Hồ Chí Minh' },
-    { id: 'TK000003', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-03', description: 'Đà Nẵng' },
-    { id: 'TK000004', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-04', description: 'Cần Thơ' },
-    { id: 'TK000005', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-05', description: 'Hải Phòng' },
+    { id: 'TK000001', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-01', description: 'Đã cấp' },
+    { id: 'TK000002', name: 'Chứng chỉ Lập trình cơ bản', examDate: '2025-05-02', description: 'Đã cấp' },
+    { id: 'TK000003', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-03', description: 'Đã cấp' },
+    { id: 'TK000004', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-04', description: 'Đã cấp' },
+    { id: 'TK000005', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-05', description: 'Đã cấp' },
 ];
 
 function updatePagination(totalItems) {
@@ -269,3 +271,40 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+function logOut() {
+    window.location.href = "Home-page.html";
+    localStorage.setItem("loginStatus", JSON.stringify(false));
+}
+
+if (loginStatus) {
+    console.log("Đã đăng nhập");
+    document.getElementById("expiredModal").style.display = "none";
+
+    // // set tài khoản người dùng
+    // document.querySelector(".user-name").textContent = `${loggingAccount.username}`
+    // document.querySelector(".user-email").textContent = `${loggingAccount.userEmail}`
+
+
+
+    filterCourseType();
+    // Logout
+    const logoutBtn = document.querySelector(".logOut");
+    logoutBtn.onclick = function () {
+        localStorage.setItem("loginStatus", JSON.stringify(false)); // Đặt trạng thái đăng nhập là false
+        window.location.href = "../html/Home-page.html"; // Chuyển hướng về trang đăng nhập
+    };
+} else {
+    // Giả lập hết hạn đăng nhập sau 5 giây (demo)
+    setTimeout(() => {
+        showExpiredModal();
+    }, 100);
+}
+
+function showExpiredModal() {
+    document.getElementById("expiredModal").style.display = "block";
+}
+
+function redirectToLogin() {
+    window.location.href = "../html/login.html"; // Thay đường dẫn này bằng URL trang đăng nhập của bạn
+}

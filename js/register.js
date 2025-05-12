@@ -49,7 +49,7 @@ btnRegister.onclick = function () {
                             password: inputPassword,
                         };
                         accounts.push(newAccount);
-                        localStorage.setItem('accounts', JSON.stringify(accounts));
+                        localStorage.setItem('accountList', JSON.stringify(accounts));
                         Swal.fire({
                             position: "top-center",
                             icon: "success",

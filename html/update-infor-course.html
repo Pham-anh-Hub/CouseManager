@@ -38,6 +38,7 @@
           <span class="title-update">Cập nhật thông tin khóa học</span>
           <div class="button-page">
             <button
+              class="cancel-update-btn"
               style="
                 border: 1px solid #d0d5dd;
                 border-radius: 8px;
@@ -114,37 +115,42 @@
           </div>
           <div class="name-course">
             <label for="Tên khóa học">Tên khóa học</label>
-            <input type="text" value="Nhập môn lập trình C++" id="" />
+            <input class="courseName" type="text" id="" />
           </div>
           <div class="learner-course">
             <label for="">Đối tượng học</label>
-            <select name="" id="">
-              <option value="">Mới bắt đầu</option>
-              <option value="">Mới bắt đầu</option>
-              <option value="">Mới bắt đầu</option>
+            <select class="learned-object">
+              <option>Chưa có nền tảng</option>
+              <option>Mới bắt đầu</option>
+              <option>Bắt đầu</option>
+              <option>Đã bắt đầu</option>
             </select>
           </div>
           <div class="major-traningCenter">
             <div class="major">
               <label for="">Ngành nghề</label>
-              <select name="" id="">
-                <option value="">Công nghệ thông tin</option>
-                <option value="">Công nghệ thông tin</option>
-                <option value="">Công nghệ thông tin</option>
+              <select class="courseMajor">
+                <option>Công nghệ thông tin</option>
+                <option>Quản trị kinh doanh</option>
+                <option>Marketing</option>
+                <option>Thiết kế</option>
               </select>
             </div>
             <div class="training-center">
               <label for="">Trung tâm đào tạo</label>
-              <select name="" id="">
-                <option value="">Rikkei Academy</option>
-                <option value="">Rikkei Academy</option>
-                <option value="">Rikkei Academy</option>
+              <select class="training-organize">
+                <option>Rikkei Academy</option>
+                <option>CodeGym</option>
+                <option>FUNiX</option>
+                <option>TechMaster</option>
+                <option>FPT Software</option>
+                <option>FPT</option>
               </select>
             </div>
           </div>
           <div class="course-discript">
             <label for="">Mô tả khóa học</label>
-            <textarea id="">
+            <textarea class="discription-course" id="">
 Chương trình Đào tạo Kỹ sư Công nghệ thông tin là sự kết hợp giữa nhà trường và doanh nghiệp, giữa nền tảng chuyên môn và thực tế thị trường. Từ đó, giúp sinh viên vững vàng về kiến thức, nắm bắt xu hướng, trở thành thế hệ tân kỹ sư Công nghệ thông tin trong thời đại số</textarea
             >
           </div>
@@ -189,10 +195,11 @@ Chương trình Đào tạo Kỹ sư Công nghệ thông tin là sự kết hợ
           </div>
           <div class="cost-course">
             <label for="">Mức giá</label>
-            <input type="text" value="1.200.000" id="" />
+            <input class="courseCost" type="text" id="" />
           </div>
         </div>
       </div>
     </div>
+    <script src="../js/update-infor-cousre.js"></script>
   </body>
 </html>

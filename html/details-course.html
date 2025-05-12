@@ -122,7 +122,7 @@
           <div class="infor-account">
             <div class="NameUser">
               <div class="user-name">Trần Hữu Nam</div>
-              <div class="logOut-icon">
+              <div class="logOut-icon" onclick="logOut()">
                 <img src="../assest/icon/Log-out.png" alt="" />
               </div>
             </div>
@@ -155,13 +155,13 @@
         <div class="title-buttons">
           <span class="course-name">Nhập môn lập trình C++</span>
           <span>
-            <button>
+            <button class="duplicate-course">
               <img src="../assest/icon/double-course.png" alt="double" /> Nhân
               bản khóa học
             </button>
-            <button>
+            <button onclick="updateCourse()" class="update-course">
               <img src="../assest/icon/paper-edit.png" alt="update-course" />
-              <a href="../html/update-infor-course.html">Cập nhật thông tin</a>
+              <span>Cập nhật thông tin</span>
             </button>
           </span>
         </div>
@@ -174,37 +174,37 @@
             <tr>
               <td>
                 <label for="">Mã khóa học</label>
-                <div>KH002341</div>
+                <div class="course-code">KH002341</div>
               </td>
               <td>
                 <label for="">Hình thức học</label>
-                <div>E-Learning</div>
+                <div class="learning-method">E-Learning</div>
               </td>
             </tr>
             <tr>
               <td>
                 <label for="">Đối tượng học</label>
-                <div>Mới bắt đầu</div>
+                <div class="learned-object">--</div>
               </td>
               <td>
                 <label for="">Mức giá</label>
-                <div>1.200.000 vnđ</div>
+                <div><span class="course-cost">--</span> vnđ</div>
               </td>
             </tr>
             <tr>
               <td>
                 <label for="">Ngành học</label>
-                <div>Công nghệ thông tin</div>
+                <div class="major">Công nghệ thông tin</div>
               </td>
               <td>
                 <label for="">Trung tâm</label>
-                <div>Rikkei Academy</div>
+                <div class="training-center">Rikkei Academy</div>
               </td>
             </tr>
           </table>
           <div class="discription-course">
             <label for="">Mô tả khóa học</label>
-            <p>
+            <p class="course-discript">
               Chương trình Đào tạo Kỹ sư Công nghệ thông tin là sự kết hợp giữa
               nhà trường và doanh nghiệp, giữa nền tảng chuyên môn và thực tế
               thị trường. Từ đó, giúp sinh viên vững vàng về kiến thức, nắm bắt
@@ -215,18 +215,29 @@
           <div class="learned-skill">
             <label for="">Các kĩ năng được học</label>
             <ul class="list-skill">
-              <li>
-                Use Figma like a pro and get a job in User Interface Design,
-                User Experience Design (UX/UI), Web Design or Mobile App Design
-              </li>
-              <li>
-                Use Figma like a pro and get a job in User Interface Design,
-                User Experience Design (UX/UI), Web Design or Mobile App Design
-              </li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
             </ul>
           </div>
         </div>
       </div>
     </div>
+    <!-- Modal HTML -->
+    <div id="expiredModal" class="modal-expire">
+      <div class="modal-expire-content">
+        <h2>Phiên đăng nhập đã hết hạn</h2>
+        <p>Vui lòng đăng nhập lại để tiếp tục sử dụng dịch vụ.</p>
+        <button onclick="redirectToLogin()">Đăng nhập lại</button>
+      </div>
+    </div>
+    <script src="../js/detail-course.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </body>
 </html>

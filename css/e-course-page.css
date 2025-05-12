@@ -822,7 +822,9 @@ select:focus {
 
 /* Modal box */
 .modal-expire-content {
-  margin: 10vw 33%;
+  top: 30%;
+  position: relative;
+  margin: auto;
   background-color: #fff;
   padding: 30px 20px;
   border-radius: 10px;

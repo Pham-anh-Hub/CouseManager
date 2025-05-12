@@ -133,5 +133,3 @@ function reFresh() {
     document.querySelector("#password-input").classList.remove("error-inform");
     document.querySelector("#passConfirm").classList.remove("error-inform");
 }
-
-document

@@ -95,10 +95,6 @@ btnRegister.onclick = function () {
 
 }
 
-
-
-
-
 let currentIndex = 0;
 const slides = document.querySelector('.slides');
 const totalImages = document.querySelectorAll('.slides img').length;

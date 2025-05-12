@@ -32,7 +32,7 @@ btnRegister.onclick = function () {
         document.querySelector("#passConfirm").classList.remove("error-inform");
         // Kiểm tra định dạng tên người dùng
 
-        if (emailRegex.test(inputEmail)) {
+        if (emailRegex.test(inputEmail) && inputEmail.endsWith(".com")) {
             // EMail hơp lệ -> Kiểm tra định dạng mật khẩu
             if (passwordRegex.test(inputPassword)) {
                 // Mật khẩu hợp lệ
@@ -49,7 +49,8 @@ btnRegister.onclick = function () {
                             password: inputPassword,
                         };
                         accounts.push(newAccount);
-                        localStorage.setItem('accounts', JSON.stringify(accounts));
+                        localStorage.setItem('accountList', JSON.stringify(accounts));
+                        reFresh();
                         Swal.fire({
                             position: "top-center",
                             icon: "success",
@@ -58,7 +59,7 @@ btnRegister.onclick = function () {
                             timer: 1500
                         });
                         setTimeout(() => {
-                            window.location.href = "login.html";
+                            window.location.href = "index.html";
                         }, 1500);
 
 
@@ -71,17 +72,20 @@ btnRegister.onclick = function () {
                         document.querySelector("#passConfirm").classList.add("error-inform");
                     }
                 } else {
-                    document.querySelector(".main-error").style.display = "block";
+                    document.querySelector(".main-error").style.display = "block"
+                    document.querySelector(".main-error").textContent = "Mật khẩu xác nhận không đúng";
                     document.querySelector("#passConfirm").classList.add("error-inform");
                 }
 
             } else {
                 document.querySelector(".pass-error").style.display = "block";
+                document.querySelector(".pass-error").textContent = "Tối thiểu 8 ký tự, gồm chữ thường, chữ hoa, số, và ký tự đặc biệt.";
                 document.querySelector("#password-input").classList.add("error-inform");
             }
 
         } else {
-            document.querySelector(".email-error").style.display = "block";
+            document.querySelector(".email-error").style.display = "block"
+            document.querySelector(".email-error").textContent = "Email không hợp lệ";
             document.querySelector("#email-input").classList.add("error-inform");
         }
 
@@ -104,8 +108,22 @@ setInterval(() => {
     slides.style.transform = `translateX(-${currentIndex * 100}%)`;
 }, 3000); // đổi ảnh mỗi 3 giây
 
+const inputList = document.querySelectorAll(".register-input input");
+
 document.querySelector(".register-input input").onfocus = function () {
     document.querySelector(".main-error").textContent = "";
+    document.querySelector(".main-error").textContent = "";
+    document.querySelector(".email-error").textContent = "";
+    document.querySelector(".pass-error").textContent = "";
+    reFresh();
+
+    document.querySelector("#username-input").classList.remove("error-inform");
+    document.querySelector("#email-input").classList.remove("error-inform");
+    document.querySelector("#password-input").classList.remove("error-inform");
+    document.querySelector("#passConfirm").classList.remove("error-inform");
+}
+function reFresh() {
+    document.querySelector(".main-error").style.display = "none";
     document.querySelector(".main-error").style.display = "none";
     document.querySelector(".email-error").style.display = "none";
     document.querySelector(".pass-error").style.display = "none";
@@ -115,3 +133,5 @@ document.querySelector(".register-input input").onfocus = function () {
     document.querySelector("#password-input").classList.remove("error-inform");
     document.querySelector("#passConfirm").classList.remove("error-inform");
 }
+
+document

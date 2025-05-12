@@ -130,6 +130,7 @@ body {
   background-color: #b54115;
   color: #ffffff;
   padding: 1vw;
+  margin-top: 30px;
   border-radius: 8px;
   transition: 0.3s ease;
 }

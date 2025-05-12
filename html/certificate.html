@@ -71,7 +71,8 @@
                         <div class="nameandemail">
                             <div class="name">
                                 <span>Vũ Đình Kiên</span>
-                                <a href="../html/Home-page.html"><span><img src="../assest/icon/Log-out.png" alt=""
+                                <a href="../html/Home-page.html" onclick="logOut()"><span><img
+                                            src="../assest/icon/Log-out.png" alt=""
                                             style="width: 20px; height: 20px;"></span></a>
                             </div>
                             <div class="email">
@@ -240,6 +241,16 @@
         <div class="toast-body">
             <span class="toast-content"><img src="../assest/icon/Toast Success.png" alt=""
                     style="width: 32px; height: 32px;"><span>Thêm chứng chỉ mới thành công !</span></span>
+        </div>
+    </div>
+
+    <!-- Modal HTML -->
+    <div id="expiredModal" class="modal-expire">
+        <div class="modal-backdrop"></div>
+        <div class="modal-expire-content">
+            <h2>Phiên đăng nhập đã hết hạn</h2>
+            <p>Vui lòng đăng nhập lại để tiếp tục sử dụng dịch vụ.</p>
+            <button onclick="redirectToLogin()">Đăng nhập lại</button>
         </div>
     </div>
 

@@ -1,7 +1,7 @@
 
 const loginStatus = JSON.parse(localStorage.getItem("loginStatus"));
 console.log("loginStatus", loginStatus);
-
+const courseList = JSON.parse(localStorage.getItem("courseList"));
 
 const targetCourse = JSON.parse(localStorage.getItem("targetCourse"));
 console.log("targetCourse", targetCourse);
@@ -11,15 +11,7 @@ let skillValues = targetCourse.learnedSkill;
 if (loginStatus) {
     document.getElementById("expiredModal").style.display = "none";
     renderInforCourse();
-
-
     renderListSkill();
-
-
-
-
-
-
     document.querySelector(".cancel-update-btn").onclick = () => {
         window.history.back();
     };
@@ -31,6 +23,7 @@ if (loginStatus) {
 }
 
 function renderInforCourse() {
+    const targetCourse = JSON.parse(localStorage.getItem("targetCourse"));
     document.querySelector(".courseName").value = targetCourse.courseName
     document.querySelector(".learned-object").value = targetCourse.learnObject
     document.querySelector(".courseMajor").value = targetCourse.major
@@ -52,21 +45,16 @@ function renderListSkill() {
     console.log(skillBlock);
     if (targetCourse.learnedSkill.length <= 0) {
         // document.querySelector("#error-skill").textContent = "Danh sách kĩ năng trống";
-        document.querySelector(".btn-add-skill").style.display = "none";
+        document.querySelector(".btn-add-skill").style.display = "block";
 
         console.log("KHÔNG CÓ DỮ LIỆU");
         document.querySelector(".skill-block").innerHTML = "";
-
-
-
     } else {
         // document.querySelector("#error-skill").textContent = "";
 
         document.querySelector(".skill-block").innerHTML = "";
         console.log(document.querySelector("#error-skill"));
-
         document.querySelector(".btn-add-skill").style.display = "block";
-
         for (let i = 0; i < skillValues.length; i++) {
             document.querySelector(".skill-block").innerHTML += `<div id="skill${i}" class="skill-item">
             <img
@@ -110,7 +98,7 @@ function addSkill() {
         .insertAdjacentHTML("beforeend", `
     <div id="skill${index}" class="skill-item">
       <img style="width: 8px; height: 16px" src="../assest/icon/list-skill.png" alt="" />
-      <input type="text" class="inputSkill" />
+      <input type="text" placeholder="Enter để lưu" class="inputSkill" />
       <img onclick="deleteSkill(${index})" style="width: 17px; height: 17px" src="../assest/icon/delete-skill.png" alt="" />
     </div>
   `);
@@ -119,19 +107,30 @@ function addSkill() {
     const newInput = inputs[inputs.length - 1]; // lấy input mới nhất vừa thêm
     newInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
-            skillValues = [];
+            targetCourse.learnedSkill = [];
             inputs.forEach((input, i) => {
-                skillValues.push(input.value);
+                targetCourse.learnedSkill.push(input.value);
                 console.log(`${i}, ${input.value}`);
             });
-            console.log(skillValues);
+            console.log(targetCourse.learnedSkill);
+            localStorage.setItem("targetCourse", JSON.stringify(targetCourse));
+            const targetCourseIndex = courseList.find((course) => course.id === targetCourse.id);
+            courseList.splice(targetCourseIndex, 1, targetCourse);
+            localStorage.setItem("courseList", JSON.stringify(courseList));
+            console.log(targetCourse);
         }
     });
 
     index++;
+
+
 }
 
 function setUpdate() {
+    // Tạo bản sao của targetCourse ->> để tránh thay đổi reference
+    const updatedCourse = JSON.parse(JSON.stringify(targetCourse));
+
+    // Lấy dữ liệu mới từ input
     const newCourseName = document.querySelector(".courseName").value;
     const newLearnerCourse = document.querySelector(".learned-object").value;
     const newCourseMajor = document.querySelector(".courseMajor").value;
@@ -139,20 +138,45 @@ function setUpdate() {
     const newDiscription = document.querySelector(".discription-course").value;
     const newCourseCost = document.querySelector(".courseCost").value.split(".").join("");
 
-    console.log("update - ", newCourseName);
-    console.log("update - ", newLearnerCourse);
-    console.log("update - ", newCourseMajor);
-    console.log("update - ", newTrainingCourse);
-    console.log("update - ", newDiscription);
-    console.log("update - ", skillValues);
-    console.log("update - ", newCourseCost);
+    // Cập nhật dữ liệu cho bản sao
+    updatedCourse.courseName = newCourseName;
+    updatedCourse.learnObject = newLearnerCourse;
+    updatedCourse.major = newCourseMajor;
+    updatedCourse.organization = newTrainingCourse;
+    updatedCourse.courseDiscript = newDiscription;
+    updatedCourse.courseCost = Number(newCourseCost).toLocaleString("vi-VN");
+
+    // Cập nhật localStorage
+
+    Swal.fire({
+        title: "Xác nhận cập nhật khóa học!",
+        icon: "success",
+        confirmButtonText: "Xác nhận",
+        allowOutsideClick: false, // không cho click ra ngoài để đóng
+        allowEscapeKey: false,    // không cho nhấn ESC để đóng
+        didOpen: () => {
+            // Cho phép kéo modal nếu bạn dùng thư viện ngoài để hỗ trợ draggable
+            // SweetAlert2 không hỗ trợ draggable mặc định
+        }
+    }).then((result) => {
+        if (result.isConfirmed) {
+            // Thực hiện xác nhận ở đây
+            console.log("Người dùng đã ấn OK");
+            localStorage.setItem("targetCourse", JSON.stringify(updatedCourse));
+            // Cập nhật courseList
+            const targetCourseIndex = courseList.findIndex((course) => course.id === updatedCourse.id);
+            if (targetCourseIndex !== -1) {
+                courseList.splice(targetCourseIndex, 1, updatedCourse);
+                localStorage.setItem("courseList", JSON.stringify(courseList));
+            }
+
+            // Hiển thị lại thông tin đã cập nhật
+            renderInforCourse();
+            window.location.href = "e-course-page.html";
+        }
+    });
 
 
-    targetCourse.courseName = document.querySelector(".courseName").value
-    targetCourse.learnObject = document.querySelector(".learned-object").value
-    targetCourse.major = document.querySelector(".courseMajor").value
-    targetCourse.organization = document.querySelector(".training-organize").value
-    targetCourse.courseDiscript = document.querySelector(".discription-course").value
-    targetCourse.courseCost = Number(newCourseCost).toLocaleString("vi-VN")
-    renderInforCourse();
+
 }
+

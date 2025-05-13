@@ -59,7 +59,7 @@ btnRegister.onclick = function () {
                             timer: 1500
                         });
                         setTimeout(() => {
-                            window.location.href = "index.html";
+                            window.location.href = "login.html";
                         }, 1500);
 
 

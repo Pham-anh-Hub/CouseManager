@@ -30,12 +30,12 @@ function getDefaultStudents() {
         '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png',
         '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png'
     ];
-    return Array.from({ length: 15 }).map((_, i) => ({
-        id: 'TK' + (23531 + (i % 2)) + (i + 1),
+    return Array.from({length: 15}).map((_, i) => ({
+        id: 'TK' + (23531 + (i%2)) + (i+1),
         name: names[i],
         email: emails[i],
         avatar: avatars[i],
-        joined: i < 2
+        joined: i < 2 // 2 người đầu mặc định đã tham gia
     }));
 }
 
@@ -107,10 +107,7 @@ function renderStudentTable() {
     const endIdx = startIdx + itemsPerPage;
     const pageStudents = students.slice(startIdx, endIdx);
     tableBody.innerHTML = pageStudents.map((s, idx) => `
-        <tr style="height:72px;background:${(startIdx + idx) % 2 === 0 ? '#fff' : '#F8FAFC'};">
-            <td style="text-align:center;padding:0 0 0 16px;">
-                <input type="checkbox" class="student-checkbox student-join-checkbox" data-idx="${startIdx + idx}" ${s.joined ? 'checked' : ''}>
-            </td>
+        <tr style="height:72px;background:${(startIdx+idx)%2===0?'#fff':'#F8FAFC'};">
             <td class="student-name">${s.id}</td>
             <td>
                 <div style="display:flex;align-items:center;gap:12px;">
@@ -120,7 +117,7 @@ function renderStudentTable() {
             </td>
             <td><div class="student-email">${s.email}</div></td>
             <td style="text-align:center;">
-                <input type="checkbox" class="student-checkbox" ${s.joined ? 'checked' : ''} disabled>
+                <input type="checkbox" class="student-join-checkbox" data-idx="${startIdx+idx}" ${s.joined ? 'checked' : ''}>
             </td>
         </tr>
     `).join('');
@@ -128,7 +125,7 @@ function renderStudentTable() {
     paginationInfo.textContent = `Trang ${currentPage} trong ${totalPages}`;
     // Sự kiện checkbox (chỉ cho cột đầu)
     document.querySelectorAll('.student-join-checkbox:not([disabled])').forEach(cb => {
-        cb.addEventListener('change', function () {
+        cb.addEventListener('change', function() {
             const idx = +this.dataset.idx;
             students[idx].joined = this.checked;
             // Lưu lại vào localStorage
@@ -145,20 +142,20 @@ function renderStudentTable() {
     document.getElementById('nextPageBtn').disabled = currentPage === totalPages;
 }
 
-document.getElementById('prevPageBtn').onclick = function () {
+document.getElementById('prevPageBtn').onclick = function() {
     if (currentPage > 1) {
         currentPage--;
         renderStudentTable();
     }
 };
-document.getElementById('nextPageBtn').onclick = function () {
+document.getElementById('nextPageBtn').onclick = function() {
     if (currentPage < totalPages) {
         currentPage++;
         renderStudentTable();
     }
 };
 
-document.getElementById('downloadStudentExcel').onclick = function () {
+document.getElementById('downloadStudentExcel').onclick = function() {
     // Tải danh sách học viên ra excel
     const excelData = students.map(s => ({
         'Mã học viên': s.id,

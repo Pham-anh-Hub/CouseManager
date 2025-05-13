@@ -134,28 +134,42 @@ document.addEventListener('DOMContentLoaded', function() {
         else partner = 'FPT';
         const today = new Date().toISOString().slice(0,10);
         const status = date >= today ? 'Đang diễn ra' : 'Hoàn thành';
-        if (!course || !name || !date) {
-            alert('Vui lòng nhập đủ thông tin!');
+
+        // Validate chi tiết
+        const errors = [];
+        if (!course) errors.push('Vui lòng chọn khóa học!');
+        if (!name) errors.push('Tên kỳ thi không được để trống!');
+        if (!date) errors.push('Ngày thi không được để trống!');
+        if (!description) errors.push('Mô tả kỳ thi không được để trống!');
+        if (date && date < today) errors.push('Ngày thi phải lớn hơn hoặc bằng ngày hiện tại!');
+
+        // Kiểm tra trùng lặp tên kỳ thi
+        if (name && exams.some(exam => exam.name === name && exam.id !== editExamId)) {
+            errors.push('Tên kỳ thi đã tồn tại trong hệ thống!');
+        }
+
+        if (errors.length > 0) {
+            showToast('error', errors.map(e => `• ${e}`).join('<br>'));
             return;
         }
+
+        // Nếu không có lỗi, tiến hành cập nhật/thêm mới
         if (editExamId) {
             const idx = exams.findIndex(e => e.id === editExamId);
             if (idx !== -1) {
                 exams[idx] = { ...exams[idx], course, name, date, description, partner, status };
                 saveExams();
-                searchExams(searchInput.value); // Cập nhật lại kết quả tìm kiếm
+                searchExams(searchInput.value);
                 closeModal();
                 showToast('success', 'Cập nhật kỳ thi thành công!');
-                return;
             }
         } else {
             const newId = generateExamId();
             exams.push({ id: newId, course, name, date, description, partner, status });
             saveExams();
-            searchExams(searchInput.value); // Cập nhật lại kết quả tìm kiếm
+            searchExams(searchInput.value);
             closeModal();
             showToast('success', 'Tạo kỳ thi thành công!');
-            return;
         }
     };
 
@@ -236,7 +250,7 @@ document.addEventListener('DOMContentLoaded', function() {
             padding: 16px 32px;
             border-radius: 10px;
             box-shadow: 0 2px 16px rgba(0,0,0,0.15);
-            z-index: 9999;
+            z-index: 999999;
             min-width: 320px;
             max-width: 90vw;
             display: flex;
@@ -339,7 +353,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 };
                             }).filter(Boolean);
                             if (errors.length > 0) {
-                                showToast('error', errors.join('<br>'));
+                                showToast('error', errors.map(e => `• ${e}`).join('<br>'));
                                 return;
                             }
                             exams = [...exams, ...newExams];

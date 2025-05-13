@@ -36,17 +36,44 @@ if (loginStatus) {
     }
     // Nhân đôi khóa học
     duplicateBtn.onclick = () => {
-        const newCourse = targetCourse;
-        courseList.unshift(newCourse);
-        localStorage.setItem("courseList", JSON.stringify(courseList));
+        const newCourse = {
+            id: courseList.length + 1, // Tạo id tự động tăng dần
+            courseImg: targetCourse.courseImg, // Hình ảnh khóa học
+            courseCode: `PK00${Math.round(Math.random() * 100)}`, // Mã khóa học
+            courseName: targetCourse.courseName, // Tên khóa học
+            link: targetCourse.link, // Đường dẫn đến trang cập nhật thông tin khóa học
+            hours: targetCourse.hours, // Số giờ học
+            learningDuration: targetCourse.learningDuration,  // Thời gian học
+            learningMethod: targetCourse.learningMethod, // Phương pháp học
+            learnedSkill: targetCourse.learnedSkill, // Kỹ năng đã học
+            learnObject: targetCourse.learnObject, // Đối tượng học
+            major: targetCourse.major, // Chuyên ngành
+            courseDiscript: targetCourse.courseDiscript, // Mô tả khóa học
+            organization: targetCourse.organization,// Tổ chức đào tạo
 
+        };
         Swal.fire({
-            position: "top-end",
+            title: "Xác nhận nhân bản khóa học!",
             icon: "success",
-            title: "Nhân bản khóa học thành công!",
-            showConfirmButton: false,
-            timer: 1500
+            confirmButtonText: "Xác nhận",
+            allowOutsideClick: false, // không cho click ra ngoài để đóng
+            allowEscapeKey: false,    // không cho nhấn ESC để đóng
+            didOpen: () => {
+                // Cho phép kéo modal nếu bạn dùng thư viện ngoài để hỗ trợ draggable
+                // SweetAlert2 không hỗ trợ draggable mặc định
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Thực hiện xác nhận ở đây
+                console.log("Người dùng đã ấn OK");
+                courseList.unshift(newCourse);
+                localStorage.setItem("courseList", JSON.stringify(courseList));
+            }
         });
+
+
+
+
 
     }
 

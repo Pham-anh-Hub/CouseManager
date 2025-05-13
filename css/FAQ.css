@@ -304,6 +304,12 @@
   height: 44px;
   padding-left: 14px;
 }
+/* .body .block-right .describe textarea {
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  height: 44px;
+  padding-left: 14px;
+} */
 
 .block-right .describe {
   display: flex;
@@ -318,11 +324,11 @@
   margin-bottom: 6px;
 }
 
-.block-right .describe input {
+.block-right .describe textarea {
   border: 1px solid #d0d5dd;
   border-radius: 8px;
   height: 20vh;
-  padding-left: 10px;
+  padding: 10px;
   margin-bottom: 18px;
 }
 

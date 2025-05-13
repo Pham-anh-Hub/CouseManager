@@ -79,29 +79,12 @@ if (fileInput && avatarPreview) {
     fileInput.addEventListener('change', async (event) => {
         const file = event.target.files[0];
         if (file) {
-            try {
-                // Kiểm tra định dạng file
-                if (!['image/png', 'image/jpeg', 'image/gif', 'image/svg+xml'].includes(file.type)) {
-                    showToast('error', 'Định dạng ảnh không hợp lệ! Chỉ hỗ trợ PNG, JPEG, GIF, SVG.');
-                    return;
-                }
-                // Kiểm tra kích thước file
-                if (file.size > 2 * 1024 * 1024) {
-                    showToast('error', 'Ảnh quá lớn! Kích thước tối đa là 2MB.');
-                    return;
-                }
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    if (avatarPreview) {
-                        avatarPreview.innerHTML = `<img src="${e.target.result}" alt="Avatar Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
-                        console.log('Avatar preview updated.');
-                    }
-                };
-                reader.readAsDataURL(file);
-            } catch (error) {
-                console.error('Error reading file:', error);
-                showToast('error', 'Lỗi khi đọc file ảnh!');
-            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                avatarPreview.innerHTML = `<img src="${e.target.result}" alt="Avatar Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`; // Added border-radius
+                 console.log('Avatar preview updated.');
+            };
+            reader.readAsDataURL(file);
         }
     });
 }
@@ -115,6 +98,11 @@ const toggleStudentInfo = () => {
         const isStudent = selectedValue === 'Sinh viên';
         studentInfoSectionContainer.classList.toggle('hidden', !isStudent);
         console.log(`Student section container hidden: ${!isStudent}`);
+    } else {
+         console.error('Required elements for toggleStudentInfo not found:', {
+            accountTypeSelectExists: !!accountTypeSelect,
+            studentInfoSectionContainerExists: !!studentInfoSectionContainer
+        });
     }
 };
 
@@ -277,4 +265,9 @@ function showToast(type, message) {
         toast.style.opacity = '0';
         setTimeout(() => toast.remove(), 300);
     }, 3000);
+}
+
+function logOut() {
+    window.location.href = "Home-page.html";
+    localStorage.setItem("loginStatus", JSON.stringify(false));
 }

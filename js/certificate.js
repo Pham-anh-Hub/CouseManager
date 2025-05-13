@@ -106,9 +106,9 @@ function validateForm() {
     let isValid = true;
 
     const fields = [
-        { id: 'certificate-name', message: 'Vui lòng nhập tên kỳ thi' },
-        { id: 'certificate-date', message: 'Vui lòng nhập ngày thi' },
-        { id: 'certificate-describe', message: 'Vui lòng nhập mô tả kỳ thi' },
+        { id: 'certificate-name', message: 'Vui lòng nhập tên chứng chỉ' },
+        { id: 'certificate-date', message: 'Vui lòng nhập ngày cấp bằng' },
+        { id: 'certificate-describe', message: 'Vui lòng nhập mô tả chứng chỉ' },
     ];
 
     document.querySelectorAll('.error-message').forEach((el) => el.remove());

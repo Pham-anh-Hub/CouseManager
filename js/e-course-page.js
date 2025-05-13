@@ -225,7 +225,7 @@
 // ]
 // localStorage.setItem("courseList", JSON.stringify(courses));
 const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
-const loggingAccount = JSON.parse(localStorage.getItem("loggingAccount"));
+const logingAccount = JSON.parse(localStorage.getItem("logingAccount"));
 // const courseList = JSON.parse(localStorage.getItem("courseList")) || [];
 
 const loginStatus = JSON.parse(localStorage.getItem("loginStatus")); // Lấy trạng thái đăng nhập từ localStorage
@@ -256,13 +256,13 @@ let end = 4; // Biến cho vị trí kết thúc
 // Mặc định giá trị bắt đầu vfa kết thúc cho danh sách trang đầu tiên
 
 // Kiểm tra trạng thái đăng nhập
-if (loginStatus) {  
+if (loginStatus) {
     console.log("Đã đăng nhập");
     document.getElementById("expiredModal").style.display = "none";
 
     // // set tài khoản người dùng
-    // document.querySelector(".user-name").textContent = `${loggingAccount.username}`
-    // document.querySelector(".user-email").textContent = `${loggingAccount.userEmail}`
+    document.querySelector(".user-name").textContent = `${logingAccount.username}`
+    document.querySelector(".user-email").textContent = `${logingAccount.userEmail}`
 
 
 
@@ -538,7 +538,7 @@ function addCourseToList() {
                 const newCourse = {
                     id: courseList.length + 1, // Tạo id tự động tăng dần
                     courseImg: "../assest/img/course1.png", // Hình ảnh khóa học
-                    courseCode: `TK00${Math.round(Math.random() * 1000)}`, // Mã khóa học
+                    courseCode: `TK00${Math.round(Math.random() * 100)}`, // Mã khóa học
                     courseName: courseName, // Tên khóa học
                     link: "../html/update-infor-course.html", // Đường dẫn đến trang cập nhật thông tin khóa học
                     hours: Math.round(Math.random() * 20), // Số giờ học
@@ -549,6 +549,8 @@ function addCourseToList() {
                     major: majorTraining, // Chuyên ngành
                     courseDiscript: courseDiscript, // Mô tả khóa học
                     organization: organizeTraining,// Tổ chức đào tạo
+                    courseCost: courseCost,
+                    courseStudent: [],
                 }
                 console.log("newCourse", newCourse);
 

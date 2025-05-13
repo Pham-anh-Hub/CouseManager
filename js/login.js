@@ -87,6 +87,9 @@ if (loginStatus) {
                         setTimeout(() => {
                             window.location.href = "index.html";
                             localStorage.setItem("loginStatus", JSON.stringify(true));
+                            // set logingAccount = tài khoản tìm thấy
+                            localStorage.setItem("logingAccount", JSON.stringify(findACcount));
+
                             document.querySelector("#user-email-input").value = "";
                             document.querySelector("#password-input").value = "";
                         }, 900);

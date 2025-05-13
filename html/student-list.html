@@ -46,6 +46,7 @@
             </button>
 
             <button
+              class="set-update-student"
               style="
                 width: 120;
                 height: 40;
@@ -62,16 +63,13 @@
       </div>
       <div class="main-page">
         <div class="menu-bar">
-          <a href="../html/update-infor-course.html" 
-            >Thông tin chung</a
-          >
+          <a href="../html/update-infor-course.html">Thông tin chung</a>
           <a href="../html/learning-program.html"
             >Chương trình học<span>5</span></a
           >
-          <a href="../html/FAQ.html" ">FAQ<span>3</span></a>
+          <a href="../html/FAQ.html">FAQ<span>3</span></a>
           <a
             href="../html/student-list.html"
-          
             style="background-color: #fff1eb; color: #932f08"
             >Học viên<span
               style="
@@ -116,7 +114,7 @@
               <th colspan="2"></th>
             </thead>
             <tbody class="tbody">
-              <tr>
+              <!-- <tr>
                 <td><input class="checkbox" type="checkbox" /></td>
                 <td>TK002341</td>
                 <td style="display: flex; align-items: center; gap: 12px">
@@ -200,7 +198,7 @@
                   <img src="../assest/icon/Delete.png" />
                 </td>
                 <td class="editIcon"><img src="../assest/icon/Edit.png" /></td>
-              </tr>
+              </tr> -->
             </tbody>
             <tfoot>
               <tr>
@@ -213,7 +211,10 @@
                         alt=""
                       />Trang trước
                     </button>
-                    <span>Trang 1 trong 152</span>
+                    <span
+                      >Trang <span class="current-pages">1</span> trong
+                      <span class="total-pages"></span>
+                    </span>
                     <button class="next-btn">
                       Trang sau
                       <img
@@ -230,5 +231,6 @@
         </div>
       </div>
     </div>
+    <script src="../js/student-list.js"></script>
   </body>
 </html>

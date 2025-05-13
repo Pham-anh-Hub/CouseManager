@@ -69,6 +69,7 @@
               </span>
             </button>
             <button
+              onclick="setUpdate()"
               style="
                 width: 120;
                 height: 40;
@@ -184,11 +185,12 @@ Chương trình Đào tạo Kỹ sư Công nghệ thông tin là sự kết hợ
                 />
               </div> -->
 
-              <!-- <div style="font-size: 14px; color: #932f08" id="error-skill">
-                Danh sách kĩ năng trống
-              </div> -->
+              <div
+                style="font-size: 14px; color: #932f08"
+                id="error-skill"
+              ></div>
             </div>
-            <button class="btn-add-skill">
+            <button onclick="addSkill()" class="btn-add-skill">
               <img
                 style="width: 12px; height: 12px"
                 src="../assest/icon/plus-dark.png"
@@ -212,5 +214,6 @@ Chương trình Đào tạo Kỹ sư Công nghệ thông tin là sự kết hợ
       </div>
     </div>
     <script src="../js/update-infor-cousre.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </body>
 </html>

@@ -471,3 +471,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Khởi tạo
     renderTable();
 }); 
+function logOut() {
+    window.location.href = "Home-page.html";
+    localStorage.setItem("loginStatus", JSON.stringify(false));
+}

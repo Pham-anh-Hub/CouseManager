@@ -32,7 +32,7 @@ function renderStudentList(array) {
                 <td style="display: flex; align-items: center; gap: 12px">
                   <img
                     style="width: 35px; height: 35px; border-radious: 50%"
-                    src="../assest/img/Avatar-learner${Math.round(Math.random() * 10)}.png"
+                    src="../assest/img/Avatar-learner${Math.round(Math.random() * 8)}.png"
                     alt=""
                   />
                   <span>${array[i].learnerName}</span>

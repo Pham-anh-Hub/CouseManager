@@ -13,7 +13,8 @@
 //         learnedSkill: [],
 //         learnObject: "Mới bắt đầu",
 //         major: "Công nghệ thông tin",
-//         courseDiscript: "Khóa học cung cấp kiến thức nền tảng về ngôn ngữ lập trình C++, giúp người học làm quen với tư duy lập trình và cấu trúc cơ bản của chương trình."
+//         courseDiscript: "Khóa học cung cấp kiến thức nền tảng về ngôn ngữ lập trình C++, giúp người học làm quen với tư duy lập trình và cấu trúc cơ bản của chương trình.",
+//         learnerCourse: [],
 //     },
 //     {
 //         id: 2,
@@ -29,7 +30,8 @@
 //         learnedSkill: [],
 //         learnObject: "Mới bắt đầu",
 //         major: "Công nghệ thông tin",
-//         courseDiscript: "Học cách tạo giao diện web thân thiện và chuẩn responsive bằng HTML và CSS, dành cho người mới bắt đầu."
+//         courseDiscript: "Học cách tạo giao diện web thân thiện và chuẩn responsive bằng HTML và CSS, dành cho người mới bắt đầu.",
+//         learnerCourse: [],
 //     },
 //     {
 //         id: 3,
@@ -45,7 +47,8 @@
 //         learnedSkill: [],
 //         learnObject: "Đã bắt đầu",
 //         major: "Thiết kế",
-//         courseDiscript: "Làm quen với cú pháp JavaScript và cách sử dụng ngôn ngữ này để tương tác với trang web."
+//         courseDiscript: "Làm quen với cú pháp JavaScript và cách sử dụng ngôn ngữ này để tương tác với trang web.",
+//         learnerCourse: [],
 //     },
 //     {
 //         id: 4,
@@ -61,12 +64,14 @@
 //         learnedSkill: [],
 //         learnObject: "Mới bắt đầu",
 //         major: "Công nghệ thông tin",
-//         courseDiscript: "Khóa học hướng dẫn lập trình cơ bản với Python, phù hợp với người mới bắt đầu trong lĩnh vực lập trình và phân tích dữ liệu."
+//         courseDiscript: "Khóa học hướng dẫn lập trình cơ bản với Python, phù hợp với người mới bắt đầu trong lĩnh vực lập trình và phân tích dữ liệu.",
+//         learnerCourse: [],
 //     },
-//     {
-//         id: 5,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003005",
+// ]
+// {
+//     id: 5,
+//     courseImg: "../assest/img/course1.png",
+//     courseCode: "TK003005",
 //         courseCost: 1000000,
 //         courseName: "MySQL cho nhà thiết kế web",
 //         link: "../html/details-course.html",
@@ -77,8 +82,9 @@
 //         learnedSkill: [],
 //         learnObject: "Đã bắt đầu",
 //         major: "Thiết kế",
-//         courseDiscript: "Học cách sử dụng cơ sở dữ liệu MySQL để hỗ trợ các dự án thiết kế web tương tác."
-//     },
+//         courseDiscript: "Học cách sử dụng cơ sở dữ liệu MySQL để hỗ trợ các dự án thiết kế web tương t,ác."
+//  learnerCourse: [],    
+// },
 //     {
 //         id: 6,
 //         courseImg: "../assest/img/course1.png",

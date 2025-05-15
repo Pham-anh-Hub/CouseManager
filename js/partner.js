@@ -18,11 +18,11 @@ let listPartner = [
 ];
 
 const specializationColors = {
-    CNTT: '#E1F5FE',
-    Marketing: '#E8F5E9',
-    Design: '#F3E5F5',
-    Automative: '#FFF3E0',
-    QTKD: '#E0F7FA',
+    'CNTT': '#E1F5FE',
+    'Marketing': '#E8F5E9',
+    'Design': '#F3E5F5',
+    'Automative': '#FFF3E0',
+    'QTKD': '#E0F7FA',
     'Kinh tế': '#FFEBEE',
     'Ngôn ngữ': '#E8EAF6',
     'Kỹ thuật': '#E0F2F1',

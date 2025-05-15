@@ -152,6 +152,7 @@ iframe {
 .foot-3 {
   border: 1px solid rgb(196, 196, 196);
   margin: 16px 80px 24px;
+  border-radius: 8px;
 }
 
 .foot-inf-1 {
@@ -159,6 +160,7 @@ iframe {
   font-weight: 600;
   font-size: 18px;
   color: #475467;
+  margin: 24px 24px 32px;
 }
 
 .check {
@@ -171,8 +173,17 @@ iframe {
   gap: 12px;
 }
 
-.foot-content-1 {
+.foot-content-1,
+.foot-content-2 {
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.foot-inf-2 {
+  display: flex;
+  gap: 20px;
+  flex-direction: row;
+  justify-content: space-between;
+  margin: 0 24px 24px;
 }

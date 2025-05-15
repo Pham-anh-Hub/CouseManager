@@ -1,6 +1,8 @@
-const loginStatus = "" || JSON.parse(localStorage.getItem("loginStatus"));
+const loginStatus = JSON.parse(localStorage.getItem("loginStatus")) || "";
 const courseList = JSON.parse(localStorage.getItem("courseList"));
 const duplicateBtn = document.querySelector(".duplicate-course");
+const logingAccount = JSON.parse(localStorage.getItem("logingAccount"));
+
 
 const indexCourse = window.location.href.split("?course=");
 console.log("khóa học cần mở - ", courseList[indexCourse[1]]);
@@ -15,8 +17,14 @@ console.log(listSkillBlock);
 
 
 if (loginStatus) {
-    document.getElementById("expiredModal").style.display = "none";
 
+    // // set tài khoản người dùng
+    document.querySelector(".user-name").textContent = `${logingAccount.username}`
+    document.querySelector(".user-email").textContent = `${logingAccount.userEmail}`
+
+    // set số lượng cho các thông tin khóa học
+
+    document.getElementById("expiredModal").style.display = "none";
     document.querySelector(".course-name").textContent = targetCourse.courseName;
     document.querySelector(".course-code").textContent = targetCourse.courseCode;
     document.querySelector(".learning-method").textContent = targetCourse.learningMethod;
@@ -57,7 +65,7 @@ if (loginStatus) {
             title: "Xác nhận nhân bản khóa học!",
             icon: "success",
             confirmButtonText: "Xác nhận",
-            allowOutsideClick: false, // không cho click ra ngoài để đóng
+            // allowOutsideClick: false, // không cho click ra ngoài để đóng
             allowEscapeKey: false,    // không cho nhấn ESC để đóng
             didOpen: () => {
             }
@@ -99,5 +107,6 @@ function logOut() {
 }
 function updateCourse() {
     localStorage.setItem("targetCourse", JSON.stringify(targetCourse));
-    window.location.href = "../html/update-infor-course.html"
+    window.location.href = `../html/update-infor-course.html?course=${indexCourse[1]}`
 }
+

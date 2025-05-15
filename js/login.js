@@ -147,7 +147,6 @@ if (loginStatus) {
     logoPhen.onclick = () => {
         window.location.href = "../html/Home-page.html";
     }
-    // window.location.href = "../html/login.html"; // Thay đường dẫn này bằng URL trang đăng nhập của bạn
 }
 
 

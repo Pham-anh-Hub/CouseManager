@@ -86,16 +86,20 @@
       </div>
       <div class="main-page">
         <div class="menu-bar">
-          <a
-            href="../html/update-infor-course.html"
-            style="background-color: #fff1eb; color: #932f08; font-weight: 500"
-            >Thông tin chung</a
+          <span
+            style="background-color: #fff1eb; color: #932f08"
+            onclick="toUpdateInfor(indexCourse)"
+            >Thông tin chung</span
           >
-          <a href="../html/learning-program.html"
-            >Chương trình học<span>5</span></a
+          <span onclick="tolearningProgram(indexCourse)"
+            >Chương trình học<span>5</span></span
           >
-          <a href="../html/FAQ.html">FAQ<span>3</span></a>
-          <a href="../html/student-list.html">Học viên<span>25</span></a>
+          <span onclick="toFAQ(indexCourse)"
+            >FAQ<span class="number-question">3</span></span
+          >
+          <span onclick="tostudent(indexCourse)"
+            >Học viên<span class="quatity-learner">25</span></span
+          >
         </div>
         <div class="body-page">
           <div style="font-weight: 500; font-size: 18px">Thông tin chung</div>

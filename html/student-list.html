@@ -10,13 +10,13 @@
       type="image/x-icon"
     />
     <link rel="stylesheet" href="../css/student-list.css" />
-    <link
+    <!-- <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
       integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA=="
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
-    />
+    /> -->
   </head>
   <body>
     <div class="container">
@@ -27,7 +27,13 @@
             src="../assest/icon/_Breadcrumb button base.png"
             alt="HomePage"
           />
-          <span style="color: #667085">Danh sách khóa học</span>
+          <span style="color: #667085">
+            <a
+              style="text-decoration: none; color: #667085"
+              href="../html/e-course-page.html"
+              >Danh sách khóa học</a
+            ></span
+          >
           <img
             class="iconNav"
             src="../assest/icon/chevron-right.png"
@@ -70,27 +76,32 @@
       </div>
       <div class="main-page">
         <div class="menu-bar">
-          <a href="../html/update-infor-course.html">Thông tin chung</a>
-          <a href="../html/learning-program.html"
-            >Chương trình học<span>5</span></a
+          <span onclick="toUpdateInfor(indexCourse)">Thông tin chung</span>
+          <span onclick="tolearningProgram(indexCourse)"
+            >Chương trình học<span>5</span></span
           >
-          <a href="../html/FAQ.html">FAQ<span>3</span></a>
-          <a
-            href="../html/student-list.html"
+          <span onclick="toFAQ(indexCourse)"
+            >FAQ<span class="number-question">3</span></span
+          >
+          <span
+            onclick="tostudent(indexCourse)"
             style="background-color: #fff1eb; color: #932f08"
             >Học viên<span
+              class="quatity-learner"
               style="
                 background-color: #ffd3c0;
                 color: #932f08;
                 border: 1px solid #ffd3c0;
               "
               >25</span
-            ></a
+            ></span
           >
         </div>
         <div class="body-page">
           <div class="header-list">
-            <span class="learner-number">Học viên <span>18</span></span>
+            <span class="learner-number"
+              >Học viên <span id="quatity-learner">18</span></span
+            >
             <div class="add-learner-block">
               <button style="background-color: #ffffff; border-color: #d0d5dd">
                 <img
@@ -101,6 +112,7 @@
                 <span>Tải danh sách excel</span>
               </button>
               <button
+                onclick="addLearner()"
                 style="background-color: #eff8ff; border-color: transparent"
               >
                 <img
@@ -239,186 +251,87 @@
       </div>
     </div>
     <!-- Modal thêm học viên -->
-    <div id="addAccountModal" class="modal-overlay hidden">
-      <div class="modal-content">
-        <!-- Tiêu đề Modal -->
-        <div class="modal__header">
-          <h2 class="modal__title">Thêm tài khoản</h2>
-          <button id="closeModalButton" class="modal__close-button">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-          </button>
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2>Thêm học viên</h2>
+          <span
+            ><img
+              onclick="exitModel()"
+              class="exit-model"
+              src="../assest/icon/x.png"
+              alt="X"
+          /></span>
         </div>
-        <!-- Nội dung Modal -->
-        <div class="modal__body">
-          <form id="addAccountForm">
-            <!-- Phần 1: Thông tin chung -->
-            <div class="form-section-with-description">
-              <!-- Bên trái: Mô tả -->
-              <div class="modal__description modal__description--fixed-width">
-                <h3>Thông tin chung</h3>
-                <p>Cập nhật thông tin chung về tài khoản</p>
-              </div>
-              <!-- Bên phải: Các trường biểu mẫu -->
-              <div class="modal__form-section">
-                <!-- Các trường thông tin chung -->
-                <div class="form-group">
-                  <div class="avatar-upload">
-                    <span class="avatar-upload__preview">
-                      <!-- Biểu tượng mặc định -->
-                      <span class="avatar-upload__placeholder-icon">
-                        <svg fill="currentColor" viewBox="0 0 24 24">
-                          <path
-                            d="M24ta 20.993V24H0v-2.996A14.977 14.977 0 0112.004 15c4.904 0 9.26 2.354 11.996 5.993zM16.002 8.999a4 4 0 11-8 0 4 4 0 018 0z"
-                          />
-                        </svg>
-                      </span>
-                      <!-- Xem trước ảnh sẽ được xử lý bởi JS -->
-                    </span>
-                    <div class="avatar-upload__dropzone">
-                      <div class="avatar-upload__dropzone-content">
-                        <span class="avatar-upload__dropzone-icon">
-                          <img src="../images/upload-cloud.png" alt="upload" />
-                        </span>
-                        <div class="avatar-upload__text">
-                          <label
-                            for="file-upload"
-                            class="avatar-upload__upload-label"
-                          >
-                            <span>Click to upload</span>
-                          </label>
-                          <span>or drag and drop</span>
-                          <input
-                            id="file-upload"
-                            name="file-upload"
-                            type="file"
-                            class="avatar-upload__file-input"
-                            accept="image/svg+xml, image/png, image/jpeg, image/gif"
-                          />
-                        </div>
-                        <p class="avatar-upload__hint">
-                          SVG, PNG, JPG or GIF (max. 400x400px)
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label for="fullName" class="form__label">Họ và tên</label>
-                  <input
-                    type="text"
-                    name="fullName"
-                    id="fullName"
-                    placeholder="Nhập tên của bạn"
-                    class="form__input"
-                  />
-                </div>
-                <div class="form-group form-group--grid">
-                  <div>
-                    <label for="dob" class="form__label">Ngày sinh</label>
-                    <div
-                      class="form__input-container form__input-container--with-icon"
-                    >
-                      <img
-                        src="../images/calendar.svg"
-                        alt="calendar"
-                        class="form__input-icon"
-                      />
-                      <input
-                        name="dob"
-                        id="dob"
-                        class="form__input form__input--with-icon"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label for="phone" class="form__label">Số điện thoại</label>
-                    <div
-                      class="form__input-container form__input-container--with-icon"
-                    >
-                      <img
-                        src="../images/phone.svg"
-                        alt="phone"
-                        class="form__input-icon"
-                      />
-                      <input
-                        type="tel"
-                        name="phone"
-                        id="phone"
-                        placeholder="Nhập số điện thoại"
-                        class="form__input form__input--with-icon"
-                      />
-                    </div>
-                  </div>
-                </div>
-                <div class="form-group form-group--grid">
-                  <div>
-                    <label for="email" class="form__label">Email</label>
-                    <div
-                      class="form__input-container form__input-container--with-icon"
-                    >
-                      <span class="form__input-icon">
-                        <i class="far fa-envelope"></i>
-                      </span>
-                      <input
-                        type="email"
-                        name="email"
-                        id="email"
-                        placeholder="Nhập email của bạn"
-                        class="form__input form__input--with-icon"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label for="address" class="form__label">Quê quán</label>
-                    <div
-                      class="form__input-container form__input-container--with-icon"
-                    >
-                      <img
-                        src="../images/MapPin.svg"
-                        alt="map-marker"
-                        class="form__input-icon"
-                      />
-                      <input
-                        type="text"
-                        name="address"
-                        id="address"
-                        placeholder="Nhập quê quán"
-                        class="form__input form__input--with-icon"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!-- Chân trang Modal (đặt trong form) -->
-            <div class="modal__footer">
-              <button
-                id="cancelModalButton"
-                class="button modal__footer-button modal__footer-button--cancel"
-              >
-                Hủy
-              </button>
-              <button
-                type="submit"
-                class="button modal__footer-button modal__footer-button--submit"
-              >
-                Thêm tài khoản
-              </button>
-            </div>
-          </form>
+
+        <div class="upload-box">
+          <img class="img-upload" src="../assest/icon/Featured icon.png" />
+          <p
+            id="fileName"
+            style="
+              font-style: italic;
+              font-size: 13px;
+              margin-top: 5px;
+              color: #666;
+            "
+          >
+            Chưa chọn ảnh
+          </p>
+          <p>
+            <span class="click-upload" onclick="triggerFileInput()"
+              >Click to upload banner</span
+            >
+            or drag & drop<br />
+            SVG, PNG, JPG or GIF (max. 1200x800px) on
+          </p>
+          <!-- Input file ẩn -->
+          <input
+            type="file"
+            id="avatarInput"
+            class="import-clone"
+            accept="image/png, image/jpeg, image/gif"
+            style="display: none"
+            onchange="previewImage(event)"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="fullname">Họ và tên</label>
+          <input type="text" id="fullname" placeholder="Nhập tên học viên" />
+        </div>
+        <div
+          style="color: #932f08; font-weight: 500; font-size: 16px"
+          class="error-fullname"
+        ></div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email-learner" placeholder="Nhập email" />
+        </div>
+        <div
+          style="color: #932f08; font-weight: 500; font-size: 16px"
+          class="error-email"
+        ></div>
+
+        <div class="form-group">
+          <label for="dob">Ngày sinh</label>
+          <input type="date" id="dob-learner" />
+        </div>
+        <div
+          style="color: #932f08; font-weight: 500; font-size: 16px"
+          class="error-dob"
+        ></div>
+
+        <div class="modal-actions">
+          <button onclick="exitModel()" id="cancel-btn" class="btn btn-cancel">
+            Hủy
+          </button>
+          <button id="add-btn" class="btn btn-submit">Thêm</button>
         </div>
       </div>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="../js/student-list.js"></script>
   </body>
 </html>

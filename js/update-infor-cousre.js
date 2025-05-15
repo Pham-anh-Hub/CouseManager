@@ -3,15 +3,24 @@ const loginStatus = JSON.parse(localStorage.getItem("loginStatus"));
 console.log("loginStatus", loginStatus);
 const courseList = JSON.parse(localStorage.getItem("courseList"));
 
-const targetCourse = JSON.parse(localStorage.getItem("targetCourse"));
-console.log("targetCourse", targetCourse);
+const indexCourse = window.location.href.split("?course=");
+console.log("khóa học cần mở - ", courseList[indexCourse[1]]);
+const targetCourse = courseList[indexCourse[1]]; // Khóa học cần mở
+const listLearner = targetCourse.courseStudent || [];
+
+const quantityLearner = document.querySelector(".quatity-learner");
+quantityLearner.textContent = listLearner.length;
+let listFAQ = targetCourse.courseFAQ || [];
+
+
 let skillValues = targetCourse.learnedSkill;
 // const setUpdateBtn = document.querySelector(".setUpdate");
 
-if (loginStatus) {
+if (loginStatus === true) {
     document.getElementById("expiredModal").style.display = "none";
     renderInforCourse();
     renderListSkill();
+    resetShow();
     document.querySelector(".cancel-update-btn").onclick = () => {
         window.history.back();
     };
@@ -33,7 +42,7 @@ function renderInforCourse() {
 }
 
 function showExpiredModal() {
-    document.getElementById("expiredModal").style.display = "flex";
+    document.getElementById("expiredModal").style.display = "block";
 }
 function redirectToLogin() {
     window.location.href = "../html/Home-page.html";
@@ -152,12 +161,7 @@ function setUpdate() {
         title: "Xác nhận cập nhật khóa học!",
         icon: "success",
         confirmButtonText: "Xác nhận",
-        allowOutsideClick: false, // không cho click ra ngoài để đóng
         allowEscapeKey: false,    // không cho nhấn ESC để đóng
-        didOpen: () => {
-            // Cho phép kéo modal nếu bạn dùng thư viện ngoài để hỗ trợ draggable
-            // SweetAlert2 không hỗ trợ draggable mặc định
-        }
     }).then((result) => {
         if (result.isConfirmed) {
             // Thực hiện xác nhận ở đây
@@ -175,8 +179,28 @@ function setUpdate() {
             window.location.href = "e-course-page.html";
         }
     });
-
-
-
 }
 
+function resetShow() {
+    console.log(listFAQ);
+
+    if (listFAQ.length <= 0) {
+        document.querySelector(".number-question").textContent = "0";
+    } else {
+        document.querySelector(".number-question").textContent = `${listFAQ.length}`;
+    }
+}
+
+
+function toUpdateInfor(indexCourse) {
+    window.location.href = `update-infor-course.html?course=${indexCourse[1]}`
+}
+function tolearningProgram(indexCourse) {
+    window.location.href = `learning-program.html?course=${indexCourse[1]}`
+}
+function toFAQ(indexCourse) {
+    window.location.href = `FAQ.html?course=${indexCourse[1]}`
+}
+function tostudent(indexCourse) {
+    window.location.href = `student-list.html?course=${indexCourse[1]}`
+}

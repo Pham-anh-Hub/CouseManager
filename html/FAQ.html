@@ -80,7 +80,13 @@
               src="../assest/icon/_Breadcrumb button base.png"
               alt=""
             />
-            Danh sách khóa học
+            <span style="color: #667085">
+              <a
+                style="text-decoration: none; color: #667085"
+                href="../html/e-course-page.html"
+                >Danh sách khóa học</a
+              ></span
+            >
           </p>
           <img
             style="width: 6px; height: 12px"
@@ -113,40 +119,57 @@
                 /><span>&#160;&#160;Xem trước giao diện</span>
               </span>
             </button>
-            <button class="btn-save">Lưu cập nhật</button>
+            <button class="btn-save-update">Lưu cập nhật</button>
           </div>
         </div>
         <div class="diven"></div>
       </div>
       <div class="main">
         <div class="menu-bar">
-          <a href="../html/update-infor-course.html">Thông tin chung</a>
-          <div class="block-link">
-            <a href="../html/learning-program.html">Chương trình học </a>
-            <div>5</div>
-          </div>
-          <div class="block-link-active">
-            <a href="../html/FAQ.html">FAQ </a>
-            <div>3</div>
-          </div>
-          <div class="block-link">
-            <a href="../html/student-list.html">Học viên </a>
-            <div>25</div>
-          </div>
+          <span onclick="toUpdateInfor(indexCourse)">Thông tin chung</span>
+          <span onclick="tolearningProgram(indexCourse)"
+            >Chương trình học<span>5</span></span
+          >
+          <span
+            style="background-color: #fff1eb; color: #932f08"
+            onclick="toFAQ(indexCourse)"
+            >FAQ<span
+              class="question-quatity"
+              style="
+                background-color: #ffd3c0;
+                color: #932f08;
+                border: 1px solid #ffd3c0;
+              "
+              >3</span
+            ></span
+          >
+          <span onclick="tostudent(indexCourse)"
+            >Học viên<span class="quatity-learner">25</span></span
+          >
         </div>
         <div class="main-content">
           <div class="head">
             <div class="head-left">
               <p>Đầu vào</p>
-              <div class="number-programme">5</div>
+              <div class="number-question">5</div>
             </div>
-            <button class="btn-add">
+            <button onclick="addQuestion()" class="btn-add">
               <img src="../assest/icon/blue-plus-Icon.png" alt="" /> Thêm câu
               hỏi
             </button>
           </div>
           <div class="body">
-            <div class="block-info">
+            <div
+              class="empty-question"
+              style="
+                color: #932f08;
+                font-size: 25px;
+                font-weight: 500;
+                text-align: center;
+                margin-top: 3vw;
+              "
+            ></div>
+            <!-- <div class="block-info">
               <div class="block-left">
                 <img src="../assest/icon/list-skill.png" alt="" />
               </div>
@@ -157,17 +180,15 @@
                 </div>
                 <div class="describe">
                   <label for="">Trả lời</label>
-                  <textarea name="" id="">
-Các kiến thức nền tảng, nguyên lý cơ bản của thuật toán và giải thuật nhằm xây dựng tư duy phân tích, giải quyết và triển khai vấn đề                    </textarea
-                  >
+                  <textarea name="" id=""></textarea>
                 </div>
                 <button class="btn-delete">
                   <img src="../assest/icon/delete-item.png" alt="" /> Xóa câu
                   hỏi
                 </button>
               </div>
-            </div>
-            <div class="block-info">
+            </div> -->
+            <!-- <div class="block-info">
               <div class="block-left">
                 <img src="../assest/icon/list-skill.png" alt="" />
               </div>
@@ -187,7 +208,7 @@ Các kiến thức nền tảng, nguyên lý cơ bản của thuật toán và g
                   hỏi
                 </button>
               </div>
-            </div>
+            </div> -->
             <!-- <div class="block-info">
               <div class="block-left">
                 <img src="../assest/icon/list-skill.png" alt="" />
@@ -263,5 +284,7 @@ Các kiến thức nền tảng, nguyên lý cơ bản của thuật toán và g
       <span><img src="../assest/icon/icon-fail.png" alt="" /></span> Tệp vượt
       quá dung lượng cho phép tải
     </div>
+    <script src="../js/FAQ.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </body>
 </html>

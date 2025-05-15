@@ -73,12 +73,16 @@ btnRegister.onclick = function () {
                     }
                 } else {
                     document.querySelector(".main-error").style.display = "block"
+                    document.querySelector(".pass-error").style.display = "none";
+                    document.querySelector(".email-error").style.display = "none"
                     document.querySelector(".main-error").textContent = "Mật khẩu xác nhận không đúng";
                     document.querySelector("#passConfirm").classList.add("error-inform");
                 }
 
             } else {
                 document.querySelector(".pass-error").style.display = "block";
+                document.querySelector(".email-error").style.display = "none"
+
                 document.querySelector(".pass-error").textContent = "Tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số, và ký tự đặc biệt.";
                 document.querySelector("#password-input").classList.add("error-inform");
             }

@@ -71,7 +71,7 @@
   gap: 10px;
   padding-right: 2vw;
 }
-.menu-bar a {
+.menu-bar span {
   text-decoration: none;
   font-weight: 500;
   font-size: 14px;
@@ -81,31 +81,13 @@
   padding: 8px 13px;
   display: flex;
   gap: 20px;
+  cursor: pointer;
 }
-
-a {
-  position: relative;
-  text-decoration: none;
-  color: black;
+.menu-bar span:hover {
+  background-color: #fce7df;
+  border: 1px solid #ffd3c0;
 }
-
-a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 2px;
-  background: #000000;
-  transition: transform 0.5s;
-  transform: scaleX(0);
-}
-
-a:hover::after {
-  transform: scaleX(1);
-}
-
-.menu-bar a span {
+.menu-bar span span {
   background-color: #f2f4f7;
   border: 1px solid #e4e7ec;
   padding: 2px 8px;
@@ -224,6 +206,10 @@ a:hover::after {
 }
 
 /* Modal box */
+#expiredModal {
+  display: none;
+}
+
 .modal-expire-content {
   margin: 10vw 33%;
   background-color: #fff;

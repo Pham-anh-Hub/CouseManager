@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+.header-page {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #eaeaea;
+  height: 51px;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.header-text {
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.header-btn {
+  width: 72px;
+  height: 30px;
+}

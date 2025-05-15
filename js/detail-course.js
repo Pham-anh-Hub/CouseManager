@@ -50,6 +50,7 @@ if (loginStatus) {
             major: targetCourse.major, // Chuyên ngành
             courseDiscript: targetCourse.courseDiscript, // Mô tả khóa học
             organization: targetCourse.organization,// Tổ chức đào tạo
+            learnerCourse: targetCourse.learnerCourse,
 
         };
         Swal.fire({
@@ -59,12 +60,10 @@ if (loginStatus) {
             allowOutsideClick: false, // không cho click ra ngoài để đóng
             allowEscapeKey: false,    // không cho nhấn ESC để đóng
             didOpen: () => {
-                // Cho phép kéo modal nếu bạn dùng thư viện ngoài để hỗ trợ draggable
-                // SweetAlert2 không hỗ trợ draggable mặc định
             }
         }).then((result) => {
             if (result.isConfirmed) {
-                // Thực hiện xác nhận ở đây
+                // Tiến hành nhân bản khóa học sau khi xác nhận 
                 console.log("Người dùng đã ấn OK");
                 courseList.unshift(newCourse);
                 localStorage.setItem("courseList", JSON.stringify(courseList));

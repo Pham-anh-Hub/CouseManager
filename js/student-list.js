@@ -25,7 +25,6 @@ function renderStudentList(array) {
 
     quantityLearner.textContent = array.length;
     learnerQuantity.textContent = array.length;
-
     console.log(array);
     // const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
     const listStudentTable = document.querySelector(".tbody");
@@ -59,8 +58,6 @@ function renderStudentList(array) {
         `;
         listStudentTable.appendChild(learnerItem);
     }
-
-
 }
 
 renderStudentList(listLearner);
@@ -168,7 +165,7 @@ function addLearner() {
                     if (avatarFile) {
                         const reader = new FileReader();
                         reader.onload = function () {
-                            learner.avatarData = reader.result;
+                            // learner.avatarData = reader.result;
                             listLearner.unshift(learner);
                             localStorage.setItem("courseList", JSON.stringify(courseList));
                             console.log("Danh sách học viên:", listLearner);
@@ -378,7 +375,7 @@ function ValidateInfor(email, dob) {
     }
     const year = new Date(dob).getFullYear();
     if (year > 2007) {
-        document.querySelector(".error-dob").textContent = "Năm sinh phải nhỏ hơn hoặc bằng 2007";
+        document.querySelector(".error-dob").textContent = "Năm sinh không hợp lệ";
         return false;
     }
     return true;
@@ -393,4 +390,16 @@ function resetValidate() {
     document.querySelector("#dob-learner").classList.remove("error");
     document.querySelector("#email-learner").classList.remove("error");
 
+}
+
+function resetShow() {
+    let listFAQ = targetCourse.courseFAQ || [];
+    if (listFAQ.length <= 0) {
+        // document.querySelector(".empty-question").display = "block";
+        document.querySelector(".number-question").textContent = "0";
+
+    } else {
+        // document.querySelector(".empty-question").display = "none";
+        document.querySelector(".number-question").textContent = `${listFAQ.length}`;
+    }
 }

@@ -550,6 +550,15 @@
   font-size: 14px;
   color: #667085;
 }
+.class-status-on {
+  border: 1px solid #eff8ff;
+  background-color: #eff8ff;
+  border-radius: 16px;
+  padding: 2px 10px;
+  font-weight: 500;
+  font-size: 11px;
+  color: #175cd3;
+}
 .class-status-off {
   border: 1px solid #fff1eb;
   background-color: #fff1eb;
@@ -559,6 +568,7 @@
   font-size: 13px;
   color: #932f08;
 }
+
 /* phần footer */
 /* CSS phần footer */
 .footer {

@@ -430,6 +430,7 @@ function addCourseToList() {
                     courseCost: courseCost,
                     courseStudent: [], // Danh sách học viên của khóa học
                     courseFAQ: [], // Danh sách câu hỏi thường gặp của khóa học
+                    learningProgram: [],
                 }
                 console.log("newCourse", newCourse);
 

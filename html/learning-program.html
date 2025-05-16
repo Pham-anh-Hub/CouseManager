@@ -91,7 +91,7 @@
                   trước giao diện</span>
               </span>
             </button>
-            <button onclick="saveAll()" class="btn-save">Lưu cập nhật</button>
+            <button class="btn-save">Lưu cập nhật</button>
           </div>
         </div>
         <!-- Đường kẻ ngăn 2 phần -->
@@ -119,12 +119,12 @@
             </button>
           </div>
           <div class="bodyLearningCourse">
-            <div style="text-align: center; color: #932f08; font-size: 30px; font-weight: 500;" class="empty-inform">Danh sách đầu mục trống</div>
-            <!-- <div class="block-infor">
+            <div style="text-align: center; color: #932f08; font-size: 30px; font-weight: 500;" id="empty-inform">Danh sách đầu mục trống</div>
+            <div class="block-infor">
               <div class="block-left">
                 <img src="../assest/icon/list-skill.png" alt="" />
               </div>
-              <div class="block-right">
+              <!-- <div class="block-right">
                 <div class="input-infor">
                   <label for="">Tên đầu mục</label>
                   <input type="text" placeholder="Kiến thức chuyên ngành" />
@@ -139,16 +139,16 @@
                   <label for="">Hình thức học</label>
                   <select id="">
                     <option value="">Video bài giảng</option>
-                    <option value="">Đọc bài viết / Bài tập về nhà</option>
-                    <option value="">Video bài giảng</option>
+                    <option style="cursor: default;" value="">Đọc bài viết / Bài tập về nhà</option>
+                    <option style="cursor: default;" value="">Video bài giảng</option>
                   </select>
                 </div>
                 <button class="btn-delete">
                   <img src="../assest/icon/delete-item.png" alt="" /> Xóa đầu
                   mục
                 </button>
-              </div>
-            </div> -->
+              </div> -->
+            </div>
             <!-- Đường kẻ ngăn 2 phần -->
             <!-- <div class="block-infor">
               <div class="block-left">
@@ -389,7 +389,5 @@
   </div>
   <script src="../js/learning-program.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
 </body>
-
 </html>

@@ -48,6 +48,11 @@ function renderFAQList(array) {
     }
 
 }
+
+
+
+
+
 btnSaveUpdate.onclick = function () {
     Swal.fire({
         title: "Xác nhận cập nhật thay đổi ",

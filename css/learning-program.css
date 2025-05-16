@@ -303,10 +303,11 @@
   gap: 12px;
 }
 /* Dạng bài học qua video */
-.bodyLearningCourse .block-right .form-learning .form-learning-present {
+.form-learning-present {
   border: 1px solid #e4e7ec;
   border-radius: 8px;
   display: flex;
+  flex-direction: row;
   gap: 1%;
   padding: 1%;
 }

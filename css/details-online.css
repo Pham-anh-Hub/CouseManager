@@ -13,15 +13,23 @@ body {
 .main-page {
   display: flex;
   justify-content: space-between;
+  overflow-y: auto;
+  margin-right: 27%;
+  margin-top: 51px;
 }
 
 .header-page {
+  width: 100%;
   display: flex;
   justify-content: space-between;
   border-bottom: 1px solid #eaeaea;
   height: 51px;
   align-items: center;
   padding: 0 24px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: white;
 }
 
 .header-text {
@@ -32,6 +40,10 @@ body {
 .header-btn {
   width: 72px;
   height: 30px;
+  border-radius: 8px;
+  border-color: #989eaa;
+  background-color: white;
+  color: black;
 }
 
 .main-video {
@@ -50,9 +62,11 @@ iframe {
 }
 
 .side-list {
-  width: 410px;
+  width: 27%;
   border-left: 1px solid #cbcbcb;
   height: 100vh;
+  position: fixed;
+  margin-left: 73%;
 }
 
 .head-list {
@@ -70,6 +84,7 @@ iframe {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  width: 100%;
 }
 
 .list-item-1 {

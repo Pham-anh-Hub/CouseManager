@@ -13,7 +13,8 @@
 //         learnedSkill: [],
 //         learnObject: "Mới bắt đầu",
 //         major: "Công nghệ thông tin",
-//         courseDiscript: "Khóa học cung cấp kiến thức nền tảng về ngôn ngữ lập trình C++, giúp người học làm quen với tư duy lập trình và cấu trúc cơ bản của chương trình."
+//         courseDiscript: "Khóa học cung cấp kiến thức nền tảng về ngôn ngữ lập trình C++, giúp người học làm quen với tư duy lập trình và cấu trúc cơ bản của chương trình.",
+//         learnerCourse: [],
 //     },
 //     {
 //         id: 2,
@@ -29,7 +30,8 @@
 //         learnedSkill: [],
 //         learnObject: "Mới bắt đầu",
 //         major: "Công nghệ thông tin",
-//         courseDiscript: "Học cách tạo giao diện web thân thiện và chuẩn responsive bằng HTML và CSS, dành cho người mới bắt đầu."
+//         courseDiscript: "Học cách tạo giao diện web thân thiện và chuẩn responsive bằng HTML và CSS, dành cho người mới bắt đầu.",
+//         learnerCourse: [],
 //     },
 //     {
 //         id: 3,
@@ -45,7 +47,8 @@
 //         learnedSkill: [],
 //         learnObject: "Đã bắt đầu",
 //         major: "Thiết kế",
-//         courseDiscript: "Làm quen với cú pháp JavaScript và cách sử dụng ngôn ngữ này để tương tác với trang web."
+//         courseDiscript: "Làm quen với cú pháp JavaScript và cách sử dụng ngôn ngữ này để tương tác với trang web.",
+//         learnerCourse: [],
 //     },
 //     {
 //         id: 4,
@@ -61,12 +64,14 @@
 //         learnedSkill: [],
 //         learnObject: "Mới bắt đầu",
 //         major: "Công nghệ thông tin",
-//         courseDiscript: "Khóa học hướng dẫn lập trình cơ bản với Python, phù hợp với người mới bắt đầu trong lĩnh vực lập trình và phân tích dữ liệu."
+//         courseDiscript: "Khóa học hướng dẫn lập trình cơ bản với Python, phù hợp với người mới bắt đầu trong lĩnh vực lập trình và phân tích dữ liệu.",
+//         learnerCourse: [],
 //     },
-//     {
-//         id: 5,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003005",
+// ]
+// {
+//     id: 5,
+//     courseImg: "../assest/img/course1.png",
+//     courseCode: "TK003005",
 //         courseCost: 1000000,
 //         courseName: "MySQL cho nhà thiết kế web",
 //         link: "../html/details-course.html",
@@ -77,8 +82,9 @@
 //         learnedSkill: [],
 //         learnObject: "Đã bắt đầu",
 //         major: "Thiết kế",
-//         courseDiscript: "Học cách sử dụng cơ sở dữ liệu MySQL để hỗ trợ các dự án thiết kế web tương tác."
-//     },
+//         courseDiscript: "Học cách sử dụng cơ sở dữ liệu MySQL để hỗ trợ các dự án thiết kế web tương t,ác."
+//  learnerCourse: [],    
+// },
 //     {
 //         id: 6,
 //         courseImg: "../assest/img/course1.png",
@@ -95,133 +101,6 @@
 //         major: "Marketing",
 //         courseDiscript: "Giới thiệu ngôn ngữ lập trình Java cơ bản và các ứng dụng thực tiễn trong Marketing số."
 //     },
-//     {
-//         id: 7,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003007",
-//         courseCost: 1000000,
-//         courseName: "Cấu trúc dữ liệu & Thuật toán với C++",
-//         link: "../html/details-course.html",
-//         organization: "FPT Software",
-//         hours: 24,
-//         learningDuration: 2,
-//         learningMethod: "E-learning",
-//         learnedSkill: [],
-//         learnObject: "Mới bắt đầu",
-//         major: "Công nghệ thông tin",
-//         courseDiscript: "Củng cố nền tảng lập trình bằng việc học về cấu trúc dữ liệu, thuật toán và ứng dụng thực tế trong giải quyết bài toán."
-//     },
-//     {
-//         id: 8,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003008",
-//         courseCost: 1000000,
-//         courseName: "HTML & CSS cơ bản cho Web",
-//         link: "../html/details-course.html",
-//         organization: "Rikkei Academy",
-//         hours: 30,
-//         learningDuration: 3,
-//         learningMethod: "E-learning",
-//         learnedSkill: [],
-//         learnObject: "Mới bắt đầu",
-//         major: "Công nghệ thông tin",
-//         courseDiscript: "Cung cấp kỹ năng thiết kế giao diện web cơ bản với HTML và CSS theo tiêu chuẩn hiện đại."
-//     },
-//     {
-//         id: 9,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003009",
-//         courseCost: 1000000,
-//         courseName: "JavaScript căn bản và DOM",
-//         link: "../html/details-course.html",
-//         organization: "CodeGym",
-//         hours: 28,
-//         learningDuration: 2.5,
-//         learningMethod: "E-learning",
-//         learnedSkill: [],
-//         learnObject: "Đã bắt đầu",
-//         major: "Công nghệ thông tin",
-//         courseDiscript: "Tập trung vào tương tác với người dùng qua JavaScript và mô hình DOM trong trình duyệt."
-//     },
-//     {
-//         id: 13,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK00306",
-//         courseCost: 1250000,
-//         courseName: "Tổng hợp kiến thức nền tảng Web",
-//         link: "../html/update-infor-course.html",
-//         hours: 9,
-//         learningDuration: "5",
-//         learningMethod: "E-learning",
-//         learnedSkill: ["js cơ bản ", "html cơ bản "],
-//         learnObject: "Chưa có nền tảng",
-//         major: "Công nghệ thông tin",
-//         courseDiscript: "Khóa học tổng hợp kiến thức cơ bản về HTML và JavaScript cho người mới bắt đầu.",
-//         organization: "FUNiX"
-//     }, {
-//         id: 14,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003010",
-//         courseCost: 950000,
-//         courseName: "ReactJS cơ bản",
-//         link: "../html/details-course.html",
-//         organization: "TechMaster",
-//         hours: 36,
-//         learningDuration: 4,
-//         learningMethod: "E-learning",
-//         learnedSkill: ["React", "JSX", "Component", "Props", "State"],
-//         learnObject: "Đã có nền tảng",
-//         major: "Thiết kế",
-//         courseDiscript: "Học cách xây dựng giao diện web hiện đại bằng thư viện ReactJS."
-//     },
-//     {
-//         id: 15,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003011",
-//         courseCost: 850000,
-//         courseName: "Thiết kế UX/UI cơ bản",
-//         link: "../html/details-course.html",
-//         organization: "Rikkei Academy",
-//         hours: 20,
-//         learningDuration: 2,
-//         learningMethod: "E-learning",
-//         learnedSkill: ["Figma", "Wireframing", "Prototype"],
-//         learnObject: "Mới bắt đầu",
-//         major: "Thiết kế",
-//         courseDiscript: "Cung cấp kiến thức cơ bản về thiết kế giao diện người dùng và trải nghiệm người dùng."
-//     },
-//     {
-//         id: 16,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003012",
-//         courseCost: 1150000,
-//         courseName: "Node.js và Express cho người mới",
-//         link: "../html/details-course.html",
-//         organization: "CodeGym",
-//         hours: 40,
-//         learningDuration: 4,
-//         learningMethod: "E-learning",
-//         learnedSkill: ["Node.js", "Express", "REST API"],
-//         learnObject: "Đã bắt đầu",
-//         major: "Công nghệ thông tin",
-//         courseDiscript: "Khóa học xây dựng backend server với Node.js và Express cho ứng dụng web hiện đại."
-//     },
-//     {
-//         id: 17,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003013",
-//         courseCost: 1300000,
-//         courseName: "DevOps cơ bản với Docker",
-//         link: "../html/details-course.html",
-//         organization: "FUNiX",
-//         hours: 25,
-//         learningDuration: 3,
-//         learningMethod: "E-learning",
-//         learnedSkill: ["Docker", "CI/CD", "DevOps"],
-//         learnObject: "Đã bắt đầu",
-//         major: "Công nghệ thông tin",
-//         courseDiscript: "Tìm hiểu quy trình DevOps cơ bản và sử dụng Docker để triển khai ứng dụng."
-//     }
 // ]
 // localStorage.setItem("courseList", JSON.stringify(courses));
 const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
@@ -284,7 +163,6 @@ if (loginStatus) {
 function showExpiredModal() {
     document.getElementById("expiredModal").style.display = "block";
 }
-
 function redirectToLogin() {
     window.location.href = "../html/login.html"; // Thay đường dẫn này bằng URL trang đăng nhập của bạn
 }
@@ -550,7 +428,8 @@ function addCourseToList() {
                     courseDiscript: courseDiscript, // Mô tả khóa học
                     organization: organizeTraining,// Tổ chức đào tạo
                     courseCost: courseCost,
-                    courseStudent: [],
+                    courseStudent: [], // Danh sách học viên của khóa học
+                    courseFAQ: [], // Danh sách câu hỏi thường gặp của khóa học
                 }
                 console.log("newCourse", newCourse);
 

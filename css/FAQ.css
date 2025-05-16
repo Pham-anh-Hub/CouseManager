@@ -123,7 +123,7 @@
   background-color: rgb(194, 194, 194);
 }
 
-.head-update .btn-save {
+.head-update .btn-save-update {
   background-color: #039855;
   color: white;
   border: 1px solid transparent;
@@ -133,7 +133,7 @@
   cursor: pointer;
 }
 
-.btn-save:hover {
+.btn-save-update:hover {
   background-color: #07693d;
 }
 
@@ -159,48 +159,28 @@
   flex: 5;
 }
 
-.menu-bar a {
-  color: #667085;
+.menu-bar span {
   text-decoration: none;
-  height: 38px;
-  padding: 8px 0px 8px 12px;
-}
-
-.menu-bar .block-link div {
-  border-radius: 16px;
-  background-color: #f2f4f7;
-  border: 1px solid transparent;
-  padding: 2px 8px;
-  text-align: center;
-}
-
-.main .menu-bar .block-link-active {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background-color: #fff1eb;
-  color: #932f08;
   font-weight: 500;
   font-size: 14px;
-  border-radius: 8px;
-}
-
-.main .menu-bar .block-link-active a {
-  color: #932f08;
-}
-.main .menu-bar .block-link-active div {
-  color: #932f08;
-  border-radius: 16px;
-  background-color: #ffd0bb;
+  color: #667085;
   border: 1px solid transparent;
-  padding: 2px 8px;
-  text-align: center;
-}
-.menu-bar .block-link {
+  border-radius: 6px;
+  padding: 8px 13px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #344054;
+  gap: 20px;
+  cursor: pointer;
+}
+.menu-bar span:hover {
+  background-color: #fce7df;
+  border: 1px solid #ffd3c0;
+}
+.menu-bar span span {
+  background-color: #f2f4f7;
+  border: 1px solid #e4e7ec;
+  padding: 2px 8px;
+  border-radius: 16px;
 }
 
 .main-content {

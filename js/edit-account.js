@@ -399,3 +399,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 });
+function logOut() {
+    window.location.href = "Home-page.html";
+    localStorage.setItem("loginStatus", JSON.stringify(false));
+}

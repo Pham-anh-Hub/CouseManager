@@ -15,11 +15,10 @@ let currentPage = 1;
 const itemsPerPage = 5;
 
 let listCertificates = [
-    { id: 'TK000001', name: 'Chứng chỉ Khóa học lập trình Fullstack', examDate: '2025-05-01', description: 'Học frontend, backend, database để xây dựng ứng dụng web hoàn chỉnh từ A-Z.' },
-    { id: 'TK000002', name: 'Chứng chỉ Lập trình cơ bản', examDate: '2025-05-02', description: 'Dạy nền tảng code, logic và ngôn ngữ đơn giản cho người mới bắt đầu.' },
-    { id: 'TK000003', name: 'Chứng chỉ Khóa học lập trình Front End', examDate: '2025-05-03', description: 'Học HTML, CSS, JavaScript để thiết kế giao diện web đẹp và tương tác.' },
-    { id: 'TK000004', name: 'Chứng chỉ Khóa học lập trình C', examDate: '2025-05-04', description: 'Dạy căn bản C, thuật toán, lập trình hệ thống cho người mới.' },
-    { id: 'TK000005', name: 'Chứng chỉ Khóa học lập trình Scratch', examDate: '2025-05-05', description: 'Học lập trình cơ bản qua kéo thả khối lệnh, sáng tạo game và hoạt hình dễ hiểu.' },
+    { id: 'TK000001', name: 'Chứng chỉ Khóa học lập trình C++', examDate: '2025-05-01', description: 'Khóa học lập trình C++ giúp người học nắm vững cú pháp, tư duy lập trình và kỹ năng phát triển phần mềm cơ bản.' },
+    {
+        id: 'TK000002', name: 'Chứng chỉ Khóa học lập trình Python', examDate: '2025-05-02', description: 'Khóa học lập trình Python trang bị kiến thức cơ bản về cú pháp, cấu trúc dữ liệu và ứng dụng thực tế trong lập trình.'
+    },
 ];
 
 function updatePagination(totalItems) {
@@ -298,6 +297,23 @@ document.addEventListener('DOMContentLoaded', () => {
         searchInput.addEventListener('input', searchCertificate);
     }
 });
+
+const logingAccount = JSON.parse(localStorage.getItem('logingAccount'));
+console.log(logingAccount);
+if (logingAccount) {
+    // Tên
+    const nameLog = document.querySelector('.name-1');
+    if (nameLog) {
+        nameLog.textContent = logingAccount.username;
+    }
+    // Email
+    const emailLog = document.querySelector('.email');
+    if (emailLog) {
+        emailLog.textContent = logingAccount.userEmail;
+        emailLog.style.color = '#667085';
+        emailLog.style.fontSize = '14px';
+    }
+}
 
 function logOut() {
     Swal.fire({

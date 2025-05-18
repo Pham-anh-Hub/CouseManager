@@ -141,12 +141,12 @@ function getAllQuestions() {
     resetShow();
 }
 function resetShow() {
+    document.querySelector(".number-item").textContent = targetCourse.learningProgram.length
     if (listFAQ.length <= 0) {
         document.querySelector(".empty-question").display = "block";
         document.querySelector(".empty-question").textContent = "Danh sách câu hỏi trống";
         document.querySelector(".number-question").textContent = "0";
         document.querySelector(".question-quatity").textContent = "0";
-
     } else {
         document.querySelector(".empty-question").display = "none";
         document.querySelector(".number-question").textContent = `${listFAQ.length}`;
@@ -154,6 +154,10 @@ function resetShow() {
     }
 }
 
+
+function cancelUpdate() {
+    window.location.href = `details-course.html?course=${indexCourse[1]}`
+}
 
 
 

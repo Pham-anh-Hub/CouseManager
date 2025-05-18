@@ -34,16 +34,20 @@ body {
 
 .header-text {
   font-weight: 500;
-  font-size: 18px;
+  font-size: 25px;
 }
 
 .header-btn {
-  width: 72px;
-  height: 30px;
   border-radius: 8px;
-  border-color: #989eaa;
+  border: 1px solid #989eaa;
   background-color: white;
+  padding: 12px 20px;
+  cursor: pointer;
   color: black;
+}
+.header-btn:hover {
+  background-color: rgb(236, 234, 234);
+  transform: scale(1.05);
 }
 
 .main-video {
@@ -102,6 +106,9 @@ iframe {
   gap: 8px;
   color: gray;
 }
+.list-item-2 img:hover {
+  transform: scale(1.2);
+}
 
 .foot-1 {
   height: 68px;
@@ -112,9 +119,22 @@ iframe {
   border-bottom: 1px solid rgb(201, 201, 201);
 }
 
+.foot-1 button:hover {
+  border-bottom: 3px solid #fbe9d5;
+}
+
 .btn-1,
 .btn-2,
 .btn-3 {
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-1:hover,
+.btn-2:hover,
+.btn-3:hover {
   height: 36px;
   border: none;
   border-radius: 8px;
@@ -200,5 +220,6 @@ iframe {
   gap: 20px;
   flex-direction: row;
   justify-content: space-between;
+  flex-wrap: wrap;
   margin: 0 24px 24px;
 }

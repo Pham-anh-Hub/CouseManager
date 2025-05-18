@@ -106,6 +106,9 @@
 const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
 const logingAccount = JSON.parse(localStorage.getItem("logingAccount"));
 // const courseList = JSON.parse(localStorage.getItem("courseList")) || [];
+const partnerList = JSON.parse(localStorage.getItem("partners"))
+console.log(partnerList);
+
 
 const loginStatus = JSON.parse(localStorage.getItem("loginStatus")); // Lấy trạng thái đăng nhập từ localStorage
 

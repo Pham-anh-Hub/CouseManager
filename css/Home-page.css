@@ -6,7 +6,6 @@
   font-family: "Inter", sans-serif;
 }
 .container {
-  border: 1px solid black;
 }
 .header-promo-banner {
   background-color: #d75726;
@@ -59,7 +58,7 @@
 }
 /* Phần khối select */
 .site-header .site-header-left .select-block {
-  width: 15vw;
+  width: 12vw;
   position: relative;
   display: flex;
   align-items: center;
@@ -116,7 +115,7 @@
 }
 .site-header .site-header-left .icon-search {
   position: absolute;
-  top: 16px;
+  top: 22px;
   left: 16px;
   width: 15px;
   height: 15px;
@@ -125,6 +124,7 @@
 .site-header .search-block input {
   padding: 5px 5px 5px 25px;
   width: 25vw;
+  height: 40px;
   border: 1px solid #d0d5dd;
   border-radius: 6px;
   color: #101828;

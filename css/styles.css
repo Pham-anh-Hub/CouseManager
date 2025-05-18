@@ -76,11 +76,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid var(--color-table-border);
+  /* border-bottom: 1px solid var(--color-table-border); */
 }
 
 .sidebar__logo {
-  height: 2rem;
+  height: 3rem;
 }
 
 .sidebar__nav {

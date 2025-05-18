@@ -19,6 +19,7 @@
 .left-block {
   display: flex;
   gap: 19px;
+  align-items: center;
 }
 .logo-uni {
   width: 10vw;
@@ -42,6 +43,7 @@
 .right-block {
   display: flex;
   gap: 16px;
+  align-items: center;
 }
 .upgrade-btn {
   display: flex;

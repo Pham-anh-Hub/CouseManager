@@ -1,4 +1,9 @@
-const courseList = JSON.parse(localStorage.getItem("courseList"));
+const courseList = JSON.parse(localStorage.getItem("courseList")); // Danh sách khóa học
+const accountList = JSON.parse(localStorage.getItem("accounts"));
+console.log(accountList);
+
+
+
 
 const indexCourse = window.location.href.split("?course=");
 console.log("khóa học cần mở - ", courseList[indexCourse[1]]);
@@ -9,7 +14,7 @@ console.log("listLearner - ", listLearner);
 const listStudentTable = document.querySelector(".tbody");
 
 
-const totalPerPage = 2;
+const totalPerPage = 5;
 let currentPage = 1; // Mặc định trang đầu tiên là 1
 let totalPages;
 let start = 0; // Biến cho vị trí bắt đầu
@@ -20,6 +25,12 @@ const btnAddLearner = document.querySelector(".btn-add-learner")
 const quantityLearner = document.querySelector(".quatity-learner");
 const learnerQuantity = document.querySelector("#quatity-learner");
 const modelAddLearner = document.querySelector(".modal-overlay");
+const nameInput = document.querySelector("#fullname")
+const emailLearner = document.querySelector("#email-learner")
+const dobLearner = document.querySelector("#dob-learner")
+
+
+
 // Hàm render danh sách học viên
 function renderStudentList(array) {
 
@@ -178,10 +189,16 @@ function addLearner() {
                     } else {
                         listLearner.unshift(learner);
                         console.log("Danh sách học viên:", listLearner);
+                        localStorage.setItem("courseList", JSON.stringify(courseList))
+                        renderStudentList(listLearner);
+                        renderPage(listLearner);
+                        changePage(listLearner)
+                        resetShow();
                         // resetModal();
-                        exitModel();
+
                     }
                 }
+                modelAddLearner.style.display = "none";
             }
         }
     }
@@ -239,6 +256,7 @@ function tostudent(indexCourse) {
     window.location.href = `student-list.html?course=${indexCourse[1]}`
 }
 function resetShow() {
+    document.querySelector(".number-item").textContent = targetCourse.learningProgram.length
     let listFAQ = targetCourse.courseFAQ || [];
     if (listFAQ.length <= 0) {
         // document.querySelector(".empty-question").display = "block";
@@ -368,18 +386,38 @@ function editLearner(id) {
 function ValidateInfor(email, dob) {
     // Kiểm tra email trùng
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const existedAccount = accountList.find((account) => account.email === email);
+    console.log(existedAccount);
 
     if (!emailRegex.test(email)) {
         document.querySelector(".error-email").textContent = "Email không hợp lệ";
+        emailLearner.classList.add("error");
         return false;
     }
     const year = new Date(dob).getFullYear();
     if (year > 2007) {
         document.querySelector(".error-dob").textContent = "Năm sinh không hợp lệ";
+        dobLearner.classList.add("error");
+
+        return false;
+    }
+    if (!existedAccount) {
+        document.querySelector(".error-email").textContent = "Email không tồn tại trong hệ thống";
+        emailLearner.classList.add("error");
         return false;
     }
     return true;
 }
+
+document.querySelector(".form-group input").onkeyup = () => {
+    resetValidate();
+}
+
+
+
+
+
+
 
 // reset Validate
 function resetValidate() {
@@ -391,15 +429,17 @@ function resetValidate() {
     document.querySelector("#email-learner").classList.remove("error");
 
 }
-
-function resetShow() {
-    let listFAQ = targetCourse.courseFAQ || [];
-    if (listFAQ.length <= 0) {
-        // document.querySelector(".empty-question").display = "block";
-        document.querySelector(".number-question").textContent = "0";
-
-    } else {
-        // document.querySelector(".empty-question").display = "none";
-        document.querySelector(".number-question").textContent = `${listFAQ.length}`;
-    }
+function cancelUpdate() {
+    window.location.href = `details-course.html?course=${indexCourse[1]}`
 }
+// function resetShow() {
+//     let listFAQ = targetCourse.courseFAQ || [];
+//     if (listFAQ.length <= 0) {
+//         // document.querySelector(".empty-question").display = "block";
+//         document.querySelector(".number-question").textContent = "0";
+
+//     } else {
+//         // document.querySelector(".empty-question").display = "none";
+//         document.querySelector(".number-question").textContent = `${listFAQ.length}`;
+//     }
+// }

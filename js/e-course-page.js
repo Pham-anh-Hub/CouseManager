@@ -194,6 +194,17 @@ if (loginStatus) {
         localStorage.setItem("loginStatus", JSON.stringify(false)); // Đặt trạng thái đăng nhập là false
         window.location.href = "../html/Home-page.html"; // Chuyển hướng về trang đăng nhập
     };
+
+    document.querySelector(".major").addEventListener("change", function () {
+        const majorInput = document.querySelector(".major").value;
+        console.log(majorInput);
+
+        const partnerFilter = partnerList.filter((partner) => partner.specialization.includes(majorInput));
+        console.log(partnerFilter);
+        renderPartner(partnerFilter);
+    })
+
+
 } else {
     // Giả lập hết hạn đăng nhập sau 5 giây (demo)
     setTimeout(() => {
@@ -700,4 +711,13 @@ function showCourse(id) {
     console.log(courseShowIndex);
     window.location.href = `details-course.html?course=${courseShowIndex}`
     localStorage.setItem("targetCourse", JSON.stringify(courseToShow));
+}
+
+
+function renderPartner(array) {
+    document.querySelector(".organization").innerHTML = `<option value="0" selected>Trung tâm đào tạo</option>`;
+    for (let i = 0; i < array.length; i++) {
+        document.querySelector(".organization").innerHTML += `<option>${array[i].name}</option>`
+
+    }
 }

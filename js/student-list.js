@@ -340,6 +340,8 @@ function editLearner(id) {
         const newEmail = document.querySelector("#email-learner").value.trim();
         const avatarInput = document.querySelector("#avatarInput");
         const avatarFile = avatarInput.files[0];
+        console.log(newFullName, newBirthDate, newEmail);
+
 
         // Validate đơn giản
         if (!newFullName || !newBirthDate || !newEmail) {
@@ -349,7 +351,9 @@ function editLearner(id) {
             document.querySelector("#email-learner").classList.add("error");
             return;
         } else {
-            if (ValidateInfor(newEmail, newBirthDate)) {
+            if (ValidateInfor(newEmail, newFullName, newBirthDate)) {
+                console.log(newEmail, nameInput.value, newBirthDate);
+
 
                 learner.learnerName = newFullName;
                 learner.birthDate = newBirthDate;
@@ -383,18 +387,27 @@ function editLearner(id) {
 
 
 
-function ValidateInfor(email, dob) {
+function ValidateInfor(email, fullname, dob) {
+    console.log(email, nameInput.value, dob);
+
     // Kiểm tra email trùng
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const existedAccount = accountList.find((account) => account.email === email);
     console.log(existedAccount);
+    console.log(existedAccount.name);
+    console.log(dob);
+    if (nameInput.value !== existedAccount.name) {
+        document.querySelector(".error-fullname").textContent = "Tên học viên không đúng"
+        nameInput.classList.add("error");
+        return false;
+    }
 
     if (!emailRegex.test(email)) {
         document.querySelector(".error-email").textContent = "Email không hợp lệ";
         emailLearner.classList.add("error");
         return false;
     }
-    const year = new Date(dob).getFullYear();
+    const year = new Date(dobLearner.value).getFullYear();
     if (year > 2007) {
         document.querySelector(".error-dob").textContent = "Năm sinh không hợp lệ";
         dobLearner.classList.add("error");
@@ -443,3 +456,20 @@ function cancelUpdate() {
 //         document.querySelector(".number-question").textContent = `${listFAQ.length}`;
 //     }
 // }
+
+document.querySelector(".set-update-student").onclick = () => {
+    Swal.fire({
+        title: "Bạn có xác nhận lưu cập nhật này?",
+        showDenyButton: true,
+        showCancelButton: true,
+        confirmButtonText: "Lưu",
+        denyButtonText: `Không lưu`
+    }).then((result) => {
+        /* Read more about isConfirmed, isDenied below */
+        if (result.isConfirmed) {
+            localStorage.setItem("courseList", JSON.stringify(courseList))
+        } else if (result.isDenied) {
+            Swal.fire("Changes are not saved", "", "info");
+        }
+    });
+}

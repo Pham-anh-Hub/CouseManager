@@ -198,6 +198,19 @@ function validateForm() {
         }
     });
 
+    const specializationInput = document.getElementById('partner-specialization');
+    const specializationValue = specializationInput.value.trim().toLowerCase();
+    const partners = JSON.parse(localStorage.getItem('partners')) || listPartner;
+
+    const isDuplicateSpecialization = partners.some((partner) =>
+        partner.specialization.toLowerCase() === specializationValue
+    );
+
+    if (isDuplicateSpecialization) {
+        showError(specializationInput, 'Chuyên ngành đã tồn tại. Vui lòng nhập chuyên ngành khác.');
+        isValid = false;
+    }
+
     return isValid;
 }
 

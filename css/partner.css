@@ -416,7 +416,7 @@ a:hover::after {
 
 .frame5 {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin: 0 24px;
 }
 

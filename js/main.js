@@ -6,6 +6,8 @@ const accountTypeSelect = document.getElementById('accountType');
 const studentInfoSectionContainer = document.getElementById('studentInfoSectionContainer');
 const fileInput = document.getElementById('file-upload');
 const avatarPreview = document.querySelector('.avatar-upload__preview');
+const logingAccount = JSON.parse(localStorage.getItem("logingAccount"));
+
 
 /* === New Delete Confirmation Modal & Toast Code === */
 const deleteConfirmModal = document.getElementById('deleteConfirmModal');
@@ -14,6 +16,16 @@ const confirmDeleteButton = document.getElementById('confirmDeleteButton');
 const deleteSuccessToast = document.getElementById('deleteSuccessToast');
 const tableBody = document.querySelector('.data-table__body');
 let toastTimer = null; // Variable to hold the timeout ID for the toast
+
+// set account đăng nhập
+
+document.querySelector(".sidebar__profile-name").textContent = logingAccount.username;
+document.querySelector(".sidebar__profile-email").textContent = logingAccount.userEmail;
+
+
+
+
+
 
 console.log('Modal JS Loaded'); // Check if script runs
 

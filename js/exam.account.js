@@ -1,6 +1,6 @@
 // exam.account.js - Quản lý danh sách kỳ thi
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // DOM elements
     const tableBody = document.querySelector('.data-table__body');
     const openModalBtn = document.getElementById('openExamModalBtn');
@@ -149,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Xử lý submit form
     if (createExamForm) {
-        createExamForm.onsubmit = function(e) {
+        createExamForm.onsubmit = function (e) {
             e.preventDefault();
             const course = createExamForm.examCourse.value.trim();
             const name = createExamForm.examName.value.trim();
@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (course.includes('C++')) partner = 'FPT Software';
             else if (course.includes('Python')) partner = 'Rikkei Academy';
             else partner = 'FPT';
-            const today = new Date().toISOString().slice(0,10);
+            const today = new Date().toISOString().slice(0, 10);
             const status = date >= today ? 'Đang diễn ra' : 'Hoàn thành';
 
             // Validate chi tiết
@@ -202,13 +202,13 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Xử lý click nút Thêm
-    openModalBtn.onclick = function() {
+    openModalBtn.onclick = function () {
         editExamId = null;
         openModal(false);
     };
 
     // Xử lý click Sửa/Xóa
-    tableBody.onclick = function(e) {
+    tableBody.onclick = function (e) {
         const courseLink = e.target.closest('.exam-course-link');
         if (courseLink) {
             const id = courseLink.dataset.id;
@@ -233,10 +233,10 @@ document.addEventListener('DOMContentLoaded', function() {
     function generateExamId() {
         let max = 0;
         exams.forEach(e => {
-            const num = parseInt(e.id.replace('EX',''));
+            const num = parseInt(e.id.replace('EX', ''));
             if (!isNaN(num) && num > max) max = num;
         });
-        return 'EX' + String(max+1).padStart(3,'0');
+        return 'EX' + String(max + 1).padStart(3, '0');
     }
 
     // Toast notification chuẩn hóa cho xóa, thêm, cập nhật
@@ -308,7 +308,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let examIdToDelete = null;
 
     if (downloadExcelButton) {
-        downloadExcelButton.onclick = function() {
+        downloadExcelButton.onclick = function () {
             const excelData = exams.map(exam => ({
                 'Mã kỳ thi': exam.id,
                 'Tên kỳ thi': exam.name,
@@ -326,7 +326,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     if (importFileButton) {
-        importFileButton.onclick = function() {
+        importFileButton.onclick = function () {
             const fileInput = document.createElement('input');
             fileInput.type = 'file';
             fileInput.accept = '.xlsx,.xls,.csv';
@@ -355,14 +355,14 @@ document.addEventListener('DOMContentLoaded', function() {
                             let errors = [];
                             const newExams = normalizedData.map((item, idx) => {
                                 if (!item['Mã kỳ thi'] || !item['Tên kỳ thi'] || !item['Khóa học'] || !item['Ngày thi']) {
-                                    errors.push(`Dòng ${idx+2}: Thiếu thông tin bắt buộc!`);
+                                    errors.push(`Dòng ${idx + 2}: Thiếu thông tin bắt buộc!`);
                                     return null;
                                 }
                                 // Chuyển ngày về yyyy-mm-dd
                                 let date = '';
                                 if (typeof item['Ngày thi'] === 'string' && item['Ngày thi'].includes('/')) {
                                     const [d, m, y] = item['Ngày thi'].split('/');
-                                    date = `${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`;
+                                    date = `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
                                 } else if (typeof item['Ngày thi'] === 'string' && item['Ngày thi'].includes('-')) {
                                     date = item['Ngày thi'];
                                 } else {
@@ -372,10 +372,10 @@ document.addEventListener('DOMContentLoaded', function() {
                                     id: String(item['Mã kỳ thi']).trim(),
                                     name: String(item['Tên kỳ thi']).trim(),
                                     course: String(item['Khóa học']).trim(),
-                                    partner: String(item['Tên đối tác']||'').trim(),
+                                    partner: String(item['Tên đối tác'] || '').trim(),
                                     date,
                                     status: String(item['Trạng thái']).trim(),
-                                    description: String(item['Mô tả']||'').trim()
+                                    description: String(item['Mô tả'] || '').trim()
                                 };
                             }).filter(Boolean);
                             if (errors.length > 0) {
@@ -403,11 +403,11 @@ document.addEventListener('DOMContentLoaded', function() {
         examIdToDelete = id;
         deleteConfirmModal.classList.remove('hidden');
     }
-    cancelDeleteButton.onclick = function() {
+    cancelDeleteButton.onclick = function () {
         deleteConfirmModal.classList.add('hidden');
         examIdToDelete = null;
     };
-    confirmDeleteButton.onclick = function() {
+    confirmDeleteButton.onclick = function () {
         if (examIdToDelete) {
             exams = exams.filter(exam => exam.id !== examIdToDelete);
             saveExams();
@@ -479,8 +479,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Hàm tìm kiếm kỳ thi
     function searchExams(query) {
         query = query.toLowerCase().trim();
-        filteredExams = exams.filter(exam => 
-            exam.course.toLowerCase().includes(query) || 
+        filteredExams = exams.filter(exam =>
+            exam.course.toLowerCase().includes(query) ||
             exam.id.toLowerCase().includes(query)
         );
         currentPage = 1; // Reset về trang 1 khi tìm kiếm
@@ -489,7 +489,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Xử lý sự kiện tìm kiếm
     if (searchInput) {
-        searchInput.addEventListener('input', function(e) {
+        searchInput.addEventListener('input', function (e) {
             searchExams(e.target.value);
         });
     }
@@ -517,8 +517,20 @@ document.addEventListener('DOMContentLoaded', function() {
             emailEl.textContent = logingAccount.userEmail;
         }
     }
-}); 
+});
 function logOut() {
-    window.location.href = "Home-page.html";
-    localStorage.setItem("loginStatus", JSON.stringify(false));
+    Swal.fire({
+        title: "Đăng xuất?",
+        text: "Bạn muốn đăng xuất?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Đăng xuất"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = "Home-page.html";
+            localStorage.setItem("loginStatus", JSON.stringify(false));
+        }
+    });
 }

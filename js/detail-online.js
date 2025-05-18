@@ -3,6 +3,9 @@ const indexCourse = window.location.href.split("?course=");
 console.log("khóa học cần mở - ", courseList[indexCourse[1]]);
 const courseOpen = courseList[indexCourse[1]];
 const learningProgram = courseList[indexCourse[1]].learningProgram;
+const FAQList = courseOpen.courseFAQ;
+console.log(FAQList);
+
 console.log(learningProgram);
 
 // Khai baso cacs element
@@ -11,42 +14,38 @@ console.log(bodyListBlock);
 const btn_list = document.querySelector(".foot-1");
 const footerCourse1 = document.querySelector(".foot-2");
 const footerCourse2 = document.querySelector(".foot-inf-2");
+const overView = document.querySelector(".btn-1")
+const toFAQlist = document.querySelector(".btn-2")
 console.log(footerCourse1);
 console.log(footerCourse2);
 
 
 
 function render() {
+  document.querySelector(".FAQ-list").style.display = "none"
   bodyListBlock.innerHTML = "";
   for (let i = 0; i < learningProgram.length; i++) {
-    bodyListBlock.innerHTML += `<div onclick="openLesson(${learningProgram[i].id})" class="body-list">
+    bodyListBlock.innerHTML += `<div class="body-list">
                   <div class="list-item-1">
-                    <span style="display: flex; align-items: center; gap: 8px"
+                    <span onclick="openLesson(${learningProgram[i].id})" style="display: flex; align-items: center; gap: 8px"
                       ><span
                         ><img
                           src="../assest/icon/play-circle.png"
                           alt=""
-                          style="width: 20px; height: 20px"
+                          style="width: 26px; height: 26px"
                       /></span>
-                      <span style="font-weight: 600; font-size: 16px"
+                      <span style="font-weight: 600; font-size: 22px"
                         >${i + 1}. ${learningProgram[i].title} </span
                       >
                     </span>
-    
-                    <span style="height: 24px"
-                      ><img
-                        src="../assest/icon/Vector.png"
-                        alt=""
-                        style="width: 24px; height: 24px"
-                    /></span>
-                  </div>
-                  <div class="list-item-2">
-                    <a href="${learningProgram[i].learningSrcVid[0]}" target="blank" style="height: 16px"
-                      ><img
-                        src="../assest/icon/Video.png"
-                        alt=""
-                        style="width: 25px; height: 25px; cursor:pointer"
-                    /></a>
+                    <span class="list-item-2">
+                      <a href="${learningProgram[i].learningSrcVid[0]}" target="blank" style="height: 16px"
+                        ><img
+                          src="../assest/icon/Video.png"
+                          alt=""
+                          style="width: 25px; height: 25px; cursor:pointer"
+                      /></a>
+                    </span>
                   </div>
                 </div>`
 
@@ -102,26 +101,41 @@ function toEmbedUrl(youtubeUrl) {
   return `https://www.youtube.com/embed/${videoId}`;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 function exitShowPreview() {
   window.location.href = `update-infor-course.html?course=${indexCourse[1]}`
 }
 
+function renderFAQ() {
+  document.querySelector(".FAQ-list").innerHTML = "";
+  for (let i = 0; i < FAQList.length; i++) {
+    document.querySelector(".FAQ-list").innerHTML += `<div class="FAQ-item">
+                <span
+                  >Câu hỏi 1:
+                  <div class="question-content">🤔 ${FAQList[i].question}?</div></span
+                >
+                <div class="answer-content">👉 ${FAQList[i].answer}</div>
+              </div>`;
+  }
+}
+
+toFAQlist.onclick = () => {
+  document.querySelector(".FAQ-list").style.display = "block"
+  toFAQlist.style = "padding: 10px;background-color: rgb(255, 227, 194);color: #932f08;"
+  overView.style = "padding: 10px; color: #667085; background-color: white"
+  renderFAQ();
+  document.querySelector(".foot-2").style.display = "none";
+  document.querySelector(".foot-3").style.display = "none";
+}
 
 
-
-
+overView.onclick = () => {
+  document.querySelector(".FAQ-list").style.display = "none"
+  overView.style = "padding: 10px;background-color: rgb(255, 227, 194);color: #932f08;"
+  toFAQlist.style = "padding: 10px; color: #667085; background-color: white"
+  render();
+  document.querySelector(".foot-2").style.display = "flex";
+  document.querySelector(".foot-3").style.display = "block";
+}
 
 
 

@@ -366,19 +366,25 @@ a:hover::after {
   border-radius: 8px;
   background-color: #ffffff;
   padding: 10px;
-  padding-left: 25px;
+  padding-left: 3vw;
+  font-size: 15px;
 }
 .search-placeholder {
   position: absolute;
-  top: 25%;
+  top: 22%;
   left: 5px;
   color: #667085;
   display: flex;
   align-items: center;
+  padding-left: 6px;
+}
+.input-search-block:focus {
+  outline: none;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
 }
 .search-placeholder img {
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
 }
 
 /* Table danh sách  */

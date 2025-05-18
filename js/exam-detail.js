@@ -1,3 +1,7 @@
+const courseList = JSON.parse(localStorage.getItem("courseList"));
+const idCourse = indexCourse = window.location.href.split("?id=");
+// const 
+
 function formatDate(dateStr) {
     if (!dateStr) return '';
     const [year, month, day] = dateStr.split('-');
@@ -30,8 +34,8 @@ function getDefaultStudents() {
         '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png',
         '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png', '../images/Avatar.png'
     ];
-    return Array.from({length: 15}).map((_, i) => ({
-        id: 'TK' + (23531 + (i%2)) + (i+1),
+    return Array.from({ length: 15 }).map((_, i) => ({
+        id: 'TK' + (23531 + (i % 2)) + (i + 1),
         name: names[i],
         email: emails[i],
         avatar: avatars[i],
@@ -44,7 +48,7 @@ const itemsPerPage = 8;
 let totalPages = 1;
 let students = [];
 let examId = null;
-
+renderExamDetail();
 function renderExamDetail() {
     const params = new URLSearchParams(window.location.search);
     examId = params.get('id');
@@ -62,6 +66,9 @@ function renderExamDetail() {
         saveExams(exams);
     }
     students = exam.students;
+    const studentList = courseList.find((course) => course.courseName == exam.course.split(" T")[0]);
+    console.log(studentList.courseStudent);
+
     document.getElementById('examDetailBox').style.display = '';
     document.getElementById('examDetailTitle').textContent = `${exam.name} - ${exam.course}`;
     document.getElementById('breadcrumbExamName').textContent = `${exam.name} - ${exam.course}`;
@@ -92,10 +99,10 @@ function renderExamDetail() {
         <div class="exam-detail-desc-label">Mô tả</div>
         <div class="exam-detail-desc">${exam.description || '<span style=\'color:#aaa\'>Không có mô tả</span>'}</div>
     `;
-    renderStudentTable();
+    renderStudentTable(studentList.courseStudent);
 }
 
-function renderStudentTable() {
+function renderStudentTable(array) {
     const tableBody = document.getElementById('studentTableBody');
     const studentCount = document.getElementById('studentCount');
     const paginationInfo = document.getElementById('paginationInfo');
@@ -105,19 +112,20 @@ function renderStudentTable() {
     if (currentPage < 1) currentPage = 1;
     const startIdx = (currentPage - 1) * itemsPerPage;
     const endIdx = startIdx + itemsPerPage;
-    const pageStudents = students.slice(startIdx, endIdx);
-    tableBody.innerHTML = pageStudents.map((s, idx) => `
-        <tr style="height:72px;background:${(startIdx+idx)%2===0?'#fff':'#F8FAFC'};">
-            <td class="student-name">${s.id}</td>
+    const pageStudents = array.slice(startIdx, endIdx);
+    document.querySelector("#studentCount").textContent = array.length
+    tableBody.innerHTML = array.map((s, idx) => `
+        <tr style="height:72px;background:${(startIdx + idx) % 2 === 0 ? '#fff' : '#F8FAFC'};">
+            <td class="student-name" style="margin-left: 2vw">${s.id}</td>
             <td>
                 <div style="display:flex;align-items:center;gap:12px;">
-                    <img src="${s.avatar}" class="student-avatar">
-                    <span class="student-name">${s.name}</span>
+                    <img src="../assest/img/${s.avatarName}" class="student-avatar">
+                    <span class="student-name">${s.learnerName}</span>
                 </div>
             </td>
-            <td><div class="student-email">${s.email}</div></td>
+            <td><div class="student-email">${s.learnerEmail}</div></td>
             <td style="text-align:center;">
-                <input type="checkbox" class="student-join-checkbox" data-idx="${startIdx+idx}" ${s.joined ? 'checked' : ''}>
+                <input type="checkbox" class="student-join-checkbox" data-idx="${startIdx + idx}" ${s.joined ? 'checked' : ''}>
             </td>
         </tr>
     `).join('');
@@ -125,7 +133,7 @@ function renderStudentTable() {
     paginationInfo.textContent = `Trang ${currentPage} trong ${totalPages}`;
     // Sự kiện checkbox (chỉ cho cột đầu)
     document.querySelectorAll('.student-join-checkbox:not([disabled])').forEach(cb => {
-        cb.addEventListener('change', function() {
+        cb.addEventListener('change', function () {
             const idx = +this.dataset.idx;
             students[idx].joined = this.checked;
             // Lưu lại vào localStorage
@@ -142,20 +150,20 @@ function renderStudentTable() {
     document.getElementById('nextPageBtn').disabled = currentPage === totalPages;
 }
 
-document.getElementById('prevPageBtn').onclick = function() {
+document.getElementById('prevPageBtn').onclick = function () {
     if (currentPage > 1) {
         currentPage--;
         renderStudentTable();
     }
 };
-document.getElementById('nextPageBtn').onclick = function() {
+document.getElementById('nextPageBtn').onclick = function () {
     if (currentPage < totalPages) {
         currentPage++;
         renderStudentTable();
     }
 };
 
-document.getElementById('downloadStudentExcel').onclick = function() {
+document.getElementById('downloadStudentExcel').onclick = function () {
     // Tải danh sách học viên ra excel
     const excelData = students.map(s => ({
         'Mã học viên': s.id,
@@ -180,4 +188,3 @@ function exportStudentExcel(data) {
     XLSX.writeFile(workbook, 'danh_sach_hoc_vien.xlsx');
 }
 
-renderExamDetail();

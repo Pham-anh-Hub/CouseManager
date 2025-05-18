@@ -268,6 +268,18 @@ function showToast(type, message) {
 }
 
 function logOut() {
-    window.location.href = "Home-page.html";
-    localStorage.setItem("loginStatus", JSON.stringify(false));
+    Swal.fire({
+        title: "Đăng xuất?",
+        text: "Bạn muốn đăng xuất?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Đăng xuất"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = "Home-page.html";
+            localStorage.setItem("loginStatus", JSON.stringify(false));
+        }
+    });
 }

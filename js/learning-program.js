@@ -19,11 +19,18 @@ const btnSaveUpdate = document.querySelector(".btn-save");
 
 function renderLearningProgram(array) {
     console.log(array);
+    resetShow();
 
     const bodyLearningCourse = document.querySelector(".bodyLearningCourse");
     bodyLearningCourse.innerHTML = ""; // reset
-    array.forEach((item, i) => {
-        const program = item.learningProgram || [];
+    console.log(array[indexCourse[1]].learningProgram);
+    console.log(bodyLearningCourse.innerHTML);
+
+
+    array[indexCourse[1]].learningProgram.forEach((item, i) => {
+        console.log(i);
+
+        const program = array[indexCourse[1]].learningProgram;
         console.log(program);
 
         if (!program || program.length === 0) {
@@ -31,6 +38,8 @@ function renderLearningProgram(array) {
             emptyInform.textContent = "Danh sách câu hỏi trống"
             console.log("Danh sách câu hỏi trống");
         } else {
+            bodyLearningCourse.innerHTML = ""; // reset
+
             program.forEach((programItem, j) => {
                 // emptyInform.style.display = "none";
                 const block = document.createElement("div");
@@ -60,13 +69,13 @@ function renderLearningProgram(array) {
                         </select>
                     </div>
 
-                    <div id="form-learning-present-${j}" class="form-learning-present" style="display: flex; flex-direction: row; gap: 16px; align-items: flex-start;">
-                        <img class="video-thumnail"
-                             src="${programItem.learningVidThumnailSrc[0]}"
-                             alt="thumbnail" style="width: 200px; height: auto;" />
+                    <div id="form-learning-present-${j}" class="form-learning-present" style="text-decoration:none;display: flex; flex-direction: row; gap: 16px; align-items: flex-start;">
+                        <a href="${programItem.learningSrcVid[0]}" target="blank">
+                        <img class="video-thumnail" src="${programItem.learningVidThumnailSrc[0]}" alt="thumbnail" style="width: 200px; height: auto;" />
+                        </a>    
                         <div class="present-discript">
                             <div class="title">
-                                <span>Lesson ${j + 1}.</span><span> ${programItem.title}</span>
+                                <span style="margin-top: 8px; font-weight: 500; font-size: 22px; color:rgb(0, 0, 0);">Lesson ${j + 1}.</span><span style="margin-top: 8px; font-weight: 500; font-size: 22px; color:rgb(0, 0, 0);"> ${programItem.title}</span>
                                 <div class="time-line" style="margin-top: 8px; font-weight: 500; font-size: 12px; color: #667085;">
                                     <span>6:20:48</span> - <span>570 MB</span>
                                 </div>
@@ -174,6 +183,8 @@ function addItem() {
 function updateField(index) {
     // Thêm hình thức học 
     console.log("index", index);
+    console.log(indexCourse[1]);
+
 
     const container = document.querySelector(".bodyLearningCourse");
     const newBlock = container.querySelectorAll(".block-infor")[index]; // Lấy tất cả các khối thông tin của đầu mục đó
@@ -226,7 +237,7 @@ function updateField(index) {
                         </div>
                         </div>
                         <div class="btn-base">
-                        <button onclick="addThumnail(${indexCourse[1]}, ${index})" 
+                        <button onclick="addThumnail(${index})" 
                             style="
                             display: flex;
                             align-items: center;
@@ -241,7 +252,7 @@ function updateField(index) {
                             />
                             <span>Thêm ảnh bìa</span>
                         </button>
-                        <button onclick="addVid(${indexCourse[1]}, ${index})"
+                        <button onclick="addVid(${index})"
                             style="
                             display: flex;
                             align-items: center;
@@ -267,7 +278,24 @@ function updateField(index) {
 }
 
 btnSaveUpdate.onclick = () => {
-    console.log(courseList);
+
+    Swal.fire({
+        title: "Lưu thay đổi?",
+        showDenyButton: true,
+        showCancelButton: true,
+        confirmButtonText: "Lưu",
+        denyButtonText: `Hủy`
+    }).then((result) => {
+        /* Read more about isConfirmed, isDenied below */
+        if (result.isConfirmed) {
+            Swal.fire("Đã lưu cập nhật!", "", "success");
+            console.log("courseList = ", courseList);
+            resetShow();
+        } else if (result.isDenied) {
+            Swal.fire("Đã hủy cập nhật", "", "info");
+        }
+    });
+
 
 
 }
@@ -275,43 +303,37 @@ btnSaveUpdate.onclick = () => {
 
 
 
-function addThumnail(indexCourse, index) {
-    console.log("addThumnail called for", indexCourse, index);
+function addThumnail(index) {
+    console.log(index);
 
     const srcThumnail = prompt("Nhập link ảnh");
     if (!srcThumnail) return;
 
-    const course = courseList[indexCourse];
-    if (!course || !course.learningProgram || !course.learningProgram[index]) {
-        console.error("Dữ liệu không hợp lệ:", { course, indexCourse, index });
-        return;
+    // Cập nhật vào mảng learningProgram đang thao tác
+    if (!Array.isArray(learningProgram[index].learningVidThumnailSrc)) {
+        learningProgram[index].learningVidThumnailSrc = [];
     }
+    learningProgram[index].learningVidThumnailSrc[0] = srcThumnail;
 
-    // Đảm bảo mảng tồn tại
-    if (!Array.isArray(course.learningProgram[index].learningVidThumnailSrc)) {
-        course.learningProgram[index].learningVidThumnailSrc = [];
-    }
-    console.log(srcThumnail);
-
-    course.learningProgram[index].learningVidThumnailSrc[0] = srcThumnail;
-
-    // localStorage.setItem("courseList", JSON.stringify(courseList));
+    // Đồng bộ lại vào courseList trước khi lưu
+    courseList[indexCourse[1]].learningProgram = learningProgram;
+    localStorage.setItem("courseList", JSON.stringify(courseList));
     renderLearningProgram(courseList);
 }
 
-function addVid(index) {
-    console.log("addVidlink");
+function addVid(indexCourse, index) {
+    const srcVid = prompt("Nhập link video");
+    if (!srcVid) return;
 
-    const srcVideo = prompt(`Nhập link vid`);
-    learningProgram[index].learningSrcVid.push(srcVideo)
+    if (!Array.isArray(learningProgram[index].learningSrcVid)) {
+        learningProgram[index].learningSrcVid = [];
+    }
+    learningProgram[index].learningSrcVid[0] = srcVid;
 
-    // Test
-    console.log(learningProgram[index])
-    // window.location.href = srcVideo;
-    console.log(courseList[indexCourse[1]]);
-
+    // Đồng bộ lại vào courseList trước khi lưu
+    courseList[indexCourse].learningProgram = learningProgram;
     localStorage.setItem("courseList", JSON.stringify(courseList));
-
+    renderLearningProgram(courseList);
 }
 
 
@@ -339,13 +361,10 @@ function tostudent(indexCourse) {
 }
 function resetShow() {
     let listFAQ = targetCourse.courseFAQ || [];
-    if (listFAQ.length <= 0) {
-        // document.querySelector(".empty-inform").display = "block";
-        // document.querySelector(".empty-question").textContent = "Danh sách câu hỏi trống";
-        document.querySelector(".number-question").textContent = "0";
+    document.querySelector(".number-item").textContent = targetCourse.learningProgram.length
+    document.querySelector(".number-question").textContent = `${listFAQ.length}`;
+}
 
-    } else {
-        // document.querySelector(".empty-question").display = "none";
-        document.querySelector(".number-question").textContent = `${listFAQ.length}`;
-    }
+function cancelUpdate() {
+    window.location.href = `details-course.html?course=${indexCourse[1]}`
 }

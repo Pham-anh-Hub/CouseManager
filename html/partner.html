@@ -511,22 +511,6 @@
       crossorigin="anonymous"
     ></script>
     <script src="../js/partner.js"></script>
-    <script>
-      // Đảm bảo cập nhật thông tin tài khoản đăng nhập vào sidebar sau khi DOM đã sẵn sàng
-      const logingAccount = JSON.parse(localStorage.getItem("logingAccount"));
-      console.log(logingAccount);
-      if (logingAccount) {
-        // Tên
-        const nameEl = document.querySelector(".sidebar__profile-name");
-        if (nameEl) {
-          nameEl.textContent = logingAccount.username;
-        }
-        // Email
-        const emailEl = document.querySelector(".sidebar__profile-email");
-        if (emailEl) {
-          emailEl.textContent = logingAccount.userEmail;
-        }
-      }
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </body>
 </html>

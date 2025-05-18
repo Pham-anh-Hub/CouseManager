@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Lắng nghe submit form cập nhật
     if (editAccountForm) {
-        editAccountForm.addEventListener('submit', function(e) {
+        editAccountForm.addEventListener('submit', function (e) {
             e.preventDefault();
             const id = getAccountIdFromUrl();
             if (!id) return;
@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
             try {
                 const accounts = JSON.parse(localStorage.getItem('accounts')) || [];
                 const accountIndex = accounts.findIndex(acc => acc.id === id);
-                
+
                 if (accountIndex === -1) {
                     showToast('error', 'Không tìm thấy tài khoản để cập nhật!');
                     return;
@@ -360,7 +360,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const avatarFile = formData.get('file-upload');
                 if (avatarFile && avatarFile.size > 0) {
                     const reader = new FileReader();
-                    reader.onload = function(e) {
+                    reader.onload = function (e) {
                         updatedAccount.avatar = e.target.result;
                         // Cập nhật vào mảng accounts
                         accounts[accountIndex] = updatedAccount;
@@ -400,6 +400,18 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 function logOut() {
-    window.location.href = "Home-page.html";
-    localStorage.setItem("loginStatus", JSON.stringify(false));
+    Swal.fire({
+        title: "Đăng xuất?",
+        text: "Bạn muốn đăng xuất?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Đăng xuất"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = "Home-page.html";
+            localStorage.setItem("loginStatus", JSON.stringify(false));
+        }
+    });
 }

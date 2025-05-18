@@ -102,8 +102,20 @@ function redirectToLogin() {
 }
 
 function logOut() {
-    localStorage.setItem("loginStatus", JSON.parse(false));
-    window.location.href = "../html/Home-page.html"; // Thay đường dẫn này bằng URL trang đăng nhập của bạn
+    Swal.fire({
+        title: "Đăng xuất?",
+        text: "Bạn muốn đăng xuất?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Đăng xuất"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = "Home-page.html";
+            localStorage.setItem("loginStatus", JSON.stringify(false));
+        }
+    });
 }
 function updateCourse() {
     localStorage.setItem("targetCourse", JSON.stringify(targetCourse));

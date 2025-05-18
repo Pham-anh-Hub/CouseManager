@@ -75,7 +75,7 @@
         <div class="head-update">
           <p>Cập nhật thông tin khóa học</p>
           <div class="btn-update">
-            <button class="btn-cancel">Hủy</button>
+            <button onclick="cancelUpdate()" class="btn-cancel">Hủy</button>
             <button style="
                   border: 1px solid #d0d5dd;
                   border-radius: 8px;
@@ -102,7 +102,8 @@
         <div class="sidebar">
           <span onclick="toUpdateInfor(indexCourse)">Thông tin chung</span>
           <span style="background-color: #fff1eb; color: #932f08" onclick="tolearningProgram(indexCourse)">
-            Chương trình học<span style="background-color: #ffd3c0;color: #932f08;border: 1px solid #ffd3c0;">
+            Chương trình học<span class="number-item"
+            style="background-color: #ffd3c0;color: #932f08;border: 1px solid #ffd3c0;">
               5</span></span>
           <span onclick="toFAQ(indexCourse)">FAQ<span class="number-question">3</span></span>
           <span onclick="tostudent(indexCourse)">Học viên<span class="quatity-learner">25</span></span>

@@ -426,6 +426,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+const logingAccount = JSON.parse(localStorage.getItem('logingAccount'));
+console.log(logingAccount);
+if (logingAccount) {
+    // Tên
+    const nameLog = document.querySelector('.name-1');
+    if (nameLog) {
+        nameLog.textContent = logingAccount.username;
+    }
+    // Email
+    const emailLog = document.querySelector('.email');
+    if (emailLog) {
+        emailLog.textContent = logingAccount.userEmail;
+        emailLog.style.color = '#667085';
+        emailLog.style.fontSize = '14px';
+
+    }
+}
+
 function logOut() {
     Swal.fire({
         title: "Đăng xuất?",

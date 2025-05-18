@@ -179,6 +179,11 @@
   flex: 5;
   padding: 16px;
 }
+.main-content input:focus,
+.main-content textarea:focus {
+  outline: none;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
 
 .main-content .head {
   display: flex;

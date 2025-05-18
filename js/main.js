@@ -82,7 +82,7 @@ if (fileInput && avatarPreview) {
             const reader = new FileReader();
             reader.onload = (e) => {
                 avatarPreview.innerHTML = `<img src="${e.target.result}" alt="Avatar Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`; // Added border-radius
-                 console.log('Avatar preview updated.');
+                console.log('Avatar preview updated.');
             };
             reader.readAsDataURL(file);
         }
@@ -99,7 +99,7 @@ const toggleStudentInfo = () => {
         studentInfoSectionContainer.classList.toggle('hidden', !isStudent);
         console.log(`Student section container hidden: ${!isStudent}`);
     } else {
-         console.error('Required elements for toggleStudentInfo not found:', {
+        console.error('Required elements for toggleStudentInfo not found:', {
             accountTypeSelectExists: !!accountTypeSelect,
             studentInfoSectionContainerExists: !!studentInfoSectionContainer
         });
@@ -268,6 +268,18 @@ function showToast(type, message) {
 }
 
 function logOut() {
-    window.location.href = "Home-page.html";
-    localStorage.setItem("loginStatus", JSON.stringify(false));
+    Swal.fire({
+        title: "Đăng xuất?",
+        text: "Bạn muốn đăng xuất?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Đăng xuất"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = "Home-page.html";
+            localStorage.setItem("loginStatus", JSON.stringify(false));
+        }
+    });
 }

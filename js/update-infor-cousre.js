@@ -22,7 +22,7 @@ if (loginStatus === true) {
     renderListSkill();
     resetShow();
     document.querySelector(".cancel-update-btn").onclick = () => {
-        window.history.back();
+        window.location.href = `details-course.html?course=${indexCourse[1]}`
     };
 } else {
     // Giả lập hết hạn đăng nhập sau 5 giây (demo)
@@ -203,4 +203,8 @@ function toFAQ(indexCourse) {
 }
 function tostudent(indexCourse) {
     window.location.href = `student-list.html?course=${indexCourse[1]}`
+}
+
+function showPreview() {
+    window.location.href = `details-online.html?course=${indexCourse[1]}`
 }

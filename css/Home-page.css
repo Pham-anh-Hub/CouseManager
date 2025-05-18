@@ -77,6 +77,7 @@
   cursor: pointer;
   color: #d75726;
   border-bottom: 2px solid #d75726;
+  font-size: 18px;
   /* background-color: #fddfd383; */
 }
 .site-header .site-header-left select:focus {
@@ -158,11 +159,13 @@
 }
 
 .site-header .site-header-right .site-header-link {
+  font-size: 18px;
   color: #101828;
 }
 .site-header .site-header-right .login {
   border: 1px solid #d0d5dd;
   padding: 7px 12px;
+  font-size: 18px;
   background-color: #ffffff;
   border-radius: 8px;
 }
@@ -173,6 +176,7 @@
 .site-header .site-header-right .register {
   border: 1px solid #b54115;
   padding: 7px 10px;
+  font-size: 18px;
   background-color: #b54115;
   color: #ffffff;
   border-radius: 8px;
@@ -183,8 +187,8 @@
 }
 
 .site-header .site-header-right .icon-language {
-  width: 17px;
-  height: 17px;
+  width: 24px;
+  height: 24px;
 }
 /* Phần mainn */
 /* Banner */

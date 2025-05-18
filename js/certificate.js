@@ -6,6 +6,7 @@ const toastDelete = new bootstrap.Toast(document.getElementById('toastDelete'));
 const toastSuccess = new bootstrap.Toast(document.getElementById('toastSuccess'));
 const prevPageButton = document.getElementById('prevPageButton');
 const nextPageButton = document.getElementById('nextPageButton');
+const searchInput = document.getElementById('searchInput');
 const loginStatus = JSON.parse(localStorage.getItem("loginStatus")) || ""; // Lấy trạng thái đăng nhập từ localStorage
 
 
@@ -14,11 +15,11 @@ let currentPage = 1;
 const itemsPerPage = 5;
 
 let listCertificates = [
-    { id: 'TK000001', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-01', description: 'Đã cấp' },
-    { id: 'TK000002', name: 'Chứng chỉ Lập trình cơ bản', examDate: '2025-05-02', description: 'Đã cấp' },
-    { id: 'TK000003', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-03', description: 'Đã cấp' },
-    { id: 'TK000004', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-04', description: 'Đã cấp' },
-    { id: 'TK000005', name: 'Chứng chỉ Khóa học lập trình nâng cao', examDate: '2025-05-05', description: 'Đã cấp' },
+    { id: 'TK000001', name: 'Chứng chỉ Khóa học lập trình Fullstack', examDate: '2025-05-01', description: 'Học frontend, backend, database để xây dựng ứng dụng web hoàn chỉnh từ A-Z.' },
+    { id: 'TK000002', name: 'Chứng chỉ Lập trình cơ bản', examDate: '2025-05-02', description: 'Dạy nền tảng code, logic và ngôn ngữ đơn giản cho người mới bắt đầu.' },
+    { id: 'TK000003', name: 'Chứng chỉ Khóa học lập trình Front End', examDate: '2025-05-03', description: 'Học HTML, CSS, JavaScript để thiết kế giao diện web đẹp và tương tác.' },
+    { id: 'TK000004', name: 'Chứng chỉ Khóa học lập trình C', examDate: '2025-05-04', description: 'Dạy căn bản C, thuật toán, lập trình hệ thống cho người mới.' },
+    { id: 'TK000005', name: 'Chứng chỉ Khóa học lập trình Scratch', examDate: '2025-05-05', description: 'Học lập trình cơ bản qua kéo thả khối lệnh, sáng tạo game và hoạt hình dễ hiểu.' },
 ];
 
 function updatePagination(totalItems) {
@@ -124,6 +125,17 @@ function validateForm() {
             isValid = false;
         }
     });
+
+    const nameInput = document.getElementById('certificate-name');
+    const certificates = JSON.parse(localStorage.getItem('certificates')) || listCertificates;
+    const isDuplicate = certificates.some(
+        (certificate) => certificate.name.toLowerCase() === nameInput.value.trim().toLowerCase()
+    );
+
+    if (isDuplicate) {
+        showError(nameInput, 'Tên chứng chỉ đã tồn tại');
+        isValid = false;
+    }
 
     return isValid;
 }
@@ -247,6 +259,18 @@ function editCertificate(id) {
     editModal.show();
 }
 
+function searchCertificate() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const certificates = JSON.parse(localStorage.getItem('certificates')) || listCertificates;
+
+    const filteredCertificates = certificates.filter((certificate) =>
+        certificate.name.toLowerCase().includes(searchTerm)
+    );
+
+    currentPage = 1;
+    renderTable(filteredCertificates);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     loadFromLocalStorage();
     if (saveCertificateButton) {
@@ -269,6 +293,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderTable(certificates);
             }
         });
+    }
+    if (searchInput) {
+        searchInput.addEventListener('input', searchCertificate);
     }
 });
 

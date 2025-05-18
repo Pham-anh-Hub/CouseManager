@@ -426,7 +426,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+const logingAccount = JSON.parse(localStorage.getItem('logingAccount'));
+console.log(logingAccount);
+if (logingAccount) {
+    // Tên
+    const nameLog = document.querySelector('.name-1');
+    if (nameLog) {
+        nameLog.textContent = logingAccount.username;
+    }
+    // Email
+    const emailLog = document.querySelector('.email');
+    if (emailLog) {
+        emailLog.textContent = logingAccount.userEmail;
+        emailLog.style.color = '#667085';
+        emailLog.style.fontSize = '14px';
+
+    }
+}
+
 function logOut() {
-    window.location.href = "Home-page.html";
-    localStorage.setItem("loginStatus", JSON.stringify(false));
+    Swal.fire({
+        title: "Đăng xuất?",
+        text: "Bạn muốn đăng xuất?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Đăng xuất"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = "Home-page.html";
+            localStorage.setItem("loginStatus", JSON.stringify(false));
+        }
+    });
 }

@@ -109,7 +109,7 @@ if (loginStatus) {
             } else {
                 document.querySelector(".error-inform").style.display = "block";
                 document.querySelector("#password-input").classList.add("error");
-                document.querySelector(".error-inform").textContent = "Tối thiểu 8 ký tự, gồm chữ thường, chữ hoa, số, và ký tự đặc biệt.";
+                document.querySelector(".error-inform").textContent = "Vui lòng nhập mật khẩu.";
             }
 
         } else {

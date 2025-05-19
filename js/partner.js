@@ -13,8 +13,10 @@ let partnerToDeleteId = null;
 let currentPage = 1;
 const itemsPerPage = 5;
 
+// Dữ liệu ban đầu đã bao gồm email và ảnh mặc định
 let listPartner = [
-    { id: 'TK001', name: 'FPT', specialization: 'CNTT, Marketing', address: 'Hà Nội' },
+    { id: 'TK001', name: 'FPT', specialization: 'CNTT, Marketing', address: 'Hà Nội', courseCount: 10, hotline: '0123456789', website: 'https://fpt.com', email: 'fpt@gmail.com', image: '../assest/icon/Avatar.png' },
+    { id: 'TK002', name: 'Rikkei', specialization: 'CNTT, Automative, Design', address: 'Hà Nội', courseCount: 3, hotline: '0987654321', website: 'https://rikkei.com', email: 'rikkei@gmail.com', image: '../assest/icon/Avatar.png' },
 ];
 
 const specializationColors = {
@@ -59,7 +61,7 @@ function renderTable(partners) {
 
     partnersToDisplay.forEach((partner) => {
         tableBody.appendChild(
-            addPartnerRow(partner.id, partner.name, partner.specialization, partner.address)
+            addPartnerRow(partner.id, partner.name, partner.specialization, partner.address, partner.courseCount)
         );
     });
 
@@ -68,12 +70,25 @@ function renderTable(partners) {
 
 function saveToLocalStorage() {
     const rows = Array.from(document.querySelectorAll('#partnerTableBody tr'));
-    const partners = rows.map((row) => ({
-        id: row.cells[1].textContent.trim(),
-        name: row.cells[2].textContent.trim(),
-        specialization: row.cells[3].getAttribute('data-full-specialization'),
-        address: row.cells[5].textContent.trim(),
-    }));
+    const partners = rows.map((row) => {
+        const partner = {
+            id: row.cells[1].textContent.trim(),
+            name: row.cells[2].textContent.trim(),
+            specialization: row.cells[3].getAttribute('data-full-specialization'),
+            courseCount: parseInt(row.cells[4].textContent.trim()),
+            address: row.cells[5].textContent.trim(),
+        };
+        // Lấy hotline, website, email, và image từ localStorage để giữ nguyên giá trị
+        const storedPartners = JSON.parse(localStorage.getItem('partners')) || listPartner;
+        const storedPartner = storedPartners.find(p => p.id === partner.id);
+        if (storedPartner) {
+            partner.hotline = storedPartner.hotline;
+            partner.website = storedPartner.website;
+            partner.email = storedPartner.email;
+            partner.image = storedPartner.image;
+        }
+        return partner;
+    });
 
     localStorage.setItem('partners', JSON.stringify(partners));
     renderTable(partners);
@@ -101,15 +116,30 @@ function getNextId() {
     return `TK${String(maxId + 1).padStart(3, '0')}`;
 }
 
-function addPartnerRow(id, name, specialization, address) {
+function addPartnerRow(id, name, specialization, address, courseCount) {
     const newRow = document.createElement('tr');
     const specializations = specialization.split(',').map((s) => s.trim());
     const maxVisibleTags = 3;
 
+    // Loại bỏ các chuyên ngành trùng lặp
+    const uniqueSpecializations = [...new Set(specializations)];
+
+    // Nếu courseCount chưa tồn tại, tạo số ngẫu nhiên và lưu vào partner
+    let finalCourseCount = courseCount;
+    if (!finalCourseCount) {
+        finalCourseCount = Math.floor(Math.random() * 20) + 1;
+        const partners = JSON.parse(localStorage.getItem('partners')) || listPartner;
+        const partnerIndex = partners.findIndex(p => p.id === id);
+        if (partnerIndex !== -1) {
+            partners[partnerIndex].courseCount = finalCourseCount;
+            localStorage.setItem('partners', JSON.stringify(partners));
+        }
+    }
+
     let specializationHTML = '';
-    if (specializations.length > 0) {
-        const visibleTags = specializations.slice(0, maxVisibleTags);
-        const hiddenCount = specializations.length - maxVisibleTags;
+    if (uniqueSpecializations.length > 0) {
+        const visibleTags = uniqueSpecializations.slice(0, maxVisibleTags);
+        const hiddenCount = uniqueSpecializations.length - maxVisibleTags;
 
         visibleTags.forEach((spec) => {
             const color = getSpecializationColor(spec);
@@ -117,7 +147,7 @@ function addPartnerRow(id, name, specialization, address) {
         });
 
         if (hiddenCount > 0) {
-            const hiddenTags = specializations.slice(maxVisibleTags).join(', ');
+            const hiddenTags = uniqueSpecializations.slice(maxVisibleTags).join(', ');
             specializationHTML += `<span class="more-tags" title="${hiddenTags}">+${hiddenCount}</span>`;
         }
     }
@@ -126,8 +156,8 @@ function addPartnerRow(id, name, specialization, address) {
         <td><input type="checkbox" style="width: 20px; height: 20px; margin: 5px 0 0 25px;"></td>
         <td>${id}</td>
         <td>${name}</td>
-        <td class="specialization-cell" data-full-specialization="${specialization}">${specializationHTML}</td>
-        <td>19</td>
+        <td class="specialization-cell" data-full-specialization="${uniqueSpecializations.join(', ')}">${specializationHTML}</td>
+        <td>${finalCourseCount}</td>
         <td>${address}</td>
         <td>
             <span><img src="../assest/icon/Delete.png" onclick="deletePartner('${id}')" alt="Delete" style="width: 20px; height: 20px; cursor: pointer;"></span>
@@ -145,9 +175,21 @@ function addPartnerRow(id, name, specialization, address) {
     });
     newRow.addEventListener('click', (e) => {
         if (e.target.tagName !== 'IMG' && e.target.tagName !== 'INPUT') {
-            if (name === 'FPT') {
-                window.location.href = '../html/details-partner.html';
-            }
+            const partners = JSON.parse(localStorage.getItem('partners')) || listPartner;
+            const selected = partners.find(p => p.id === id) || { id, name, specialization, address, courseCount, hotline: '', website: '', email: '', image: '../assest/icon/Avatar.png' };
+            const partner = {
+                id: selected.id,
+                name: selected.name,
+                specialization: selected.specialization,
+                address: selected.address,
+                courseCount: selected.courseCount,
+                hotline: selected.hotline || '',
+                website: selected.website || '',
+                email: selected.email || '',
+                image: selected.image || '../assest/icon/Avatar.png'
+            };
+            localStorage.setItem('selectedPartner', JSON.stringify(partner));
+            window.location.href = '../html/details-partner.html';
         }
     });
 
@@ -199,14 +241,32 @@ function validateForm() {
     });
 
     const specializationInput = document.getElementById('partner-specialization');
-    const specializationValue = specializationInput.value.trim().toLowerCase();
-    const partners = JSON.parse(localStorage.getItem('partners')) || listPartner;
+    const specializationValue = specializationInput.value.trim();
+    // Chuẩn hóa: loại bỏ khoảng trắng thừa và chuyển về chữ thường
+    const specializations = specializationValue.split(',')
+        .map(s => s.trim().toLowerCase())
+        .filter(s => s !== ''); // Loại bỏ các phần tử rỗng
 
-    const isDuplicateSpecialization = partners.some((partner) =>
-        partner.specialization.toLowerCase() === specializationValue
+    // Kiểm tra trùng lặp nội bộ trong danh sách chuyên ngành
+    const specializationCount = {};
+    specializations.forEach(spec => {
+        specializationCount[spec] = (specializationCount[spec] || 0) + 1;
+    });
+
+    // Báo lỗi nếu bất kỳ chuyên ngành nào xuất hiện 2 lần trở lên
+    const duplicateSpecialization = Object.keys(specializationCount).find(spec => specializationCount[spec] >= 2);
+    if (duplicateSpecialization) {
+        showError(specializationInput, `Chuyên ngành "${duplicateSpecialization}" không được nhập trùng lặp.`);
+        isValid = false;
+    }
+
+    // Kiểm tra trùng lặp chuyên ngành với các đối tác khác
+    const partners = JSON.parse(localStorage.getItem('partners')) || listPartner;
+    const isDuplicateSpecializationWithOthers = partners.some((partner) =>
+        partner.specialization.toLowerCase() === specializationValue.toLowerCase()
     );
 
-    if (isDuplicateSpecialization) {
+    if (isDuplicateSpecializationWithOthers) {
         showError(specializationInput, 'Chuyên ngành đã tồn tại. Vui lòng nhập chuyên ngành khác.');
         isValid = false;
     }
@@ -255,11 +315,13 @@ function handleSavePartner(e) {
     const hotline = document.getElementById('partner-hotline').value.trim();
     const email = document.getElementById('partner-email').value.trim();
     const specialization = document.getElementById('partner-specialization').value.trim();
+    const image = previewImageElement.src || '../assest/icon/Avatar.png';
 
     const partners = JSON.parse(localStorage.getItem('partners')) || listPartner;
     const newId = getNextId();
+    const newCourseCount = Math.floor(Math.random() * 20) + 1;
 
-    partners.push({ id: newId, name, specialization, address });
+    partners.push({ id: newId, name, specialization, address, courseCount: newCourseCount, hotline, website, email, image });
     localStorage.setItem('partners', JSON.stringify(partners));
 
     partnerForm.reset();
@@ -302,9 +364,21 @@ function editPartner(id) {
     const specialization = rowToEdit.querySelector('.specialization-cell').getAttribute('data-full-specialization');
     const address = rowToEdit.cells[5].textContent;
 
+    const partners = JSON.parse(localStorage.getItem('partners')) || listPartner;
+    const partner = partners.find(p => p.id === id);
+    const courseCount = partner.courseCount;
+    const hotline = partner.hotline;
+    const website = partner.website;
+    const email = partner.email;
+    const image = partner.image;
+
     document.getElementById('partner-name').value = name;
     document.getElementById('partner-specialization').value = specialization;
     document.getElementById('partner-address').value = address;
+    document.getElementById('partner-hotline').value = hotline;
+    document.getElementById('partner-website').value = website;
+    document.getElementById('partner-email').value = email;
+    previewImageElement.src = image || '../assest/icon/Avatar.png';
 
     const saveButton = document.getElementById('savePartnerButton');
     saveButton.textContent = 'Cập nhật';
@@ -318,18 +392,23 @@ function editPartner(id) {
         const newName = document.getElementById('partner-name').value.trim();
         const newSpecialization = document.getElementById('partner-specialization').value.trim();
         const newAddress = document.getElementById('partner-address').value.trim();
+        const newHotline = document.getElementById('partner-hotline').value.trim();
+        const newWebsite = document.getElementById('partner-website').value.trim();
+        const newEmail = document.getElementById('partner-email').value.trim();
+        const newImage = previewImageElement.src || '../assest/icon/Avatar.png';
 
         rowToEdit.cells[2].textContent = newName;
         rowToEdit.querySelector('.specialization-cell').setAttribute('data-full-specialization', newSpecialization);
         rowToEdit.cells[5].textContent = newAddress;
 
         const specializations = newSpecialization.split(',').map((s) => s.trim());
+        const uniqueSpecializations = [...new Set(specializations)];
         const maxVisibleTags = 3;
         let specializationHTML = '';
 
-        if (specializations.length > 0) {
-            const visibleTags = specializations.slice(0, maxVisibleTags);
-            const hiddenCount = specializations.length - maxVisibleTags;
+        if (uniqueSpecializations.length > 0) {
+            const visibleTags = uniqueSpecializations.slice(0, maxVisibleTags);
+            const hiddenCount = uniqueSpecializations.length - maxVisibleTags;
 
             visibleTags.forEach((spec) => {
                 const color = getSpecializationColor(spec);
@@ -337,14 +416,29 @@ function editPartner(id) {
             });
 
             if (hiddenCount > 0) {
-                const hiddenTags = specializations.slice(maxVisibleTags).join(', ');
+                const hiddenTags = uniqueSpecializations.slice(maxVisibleTags).join(', ');
                 specializationHTML += `<span class="more-tags" title="${hiddenTags}">+${hiddenCount}</span>`;
             }
         }
 
         rowToEdit.querySelector('.specialization-cell').innerHTML = specializationHTML;
 
-        saveToLocalStorage();
+        const partners = JSON.parse(localStorage.getItem('partners')) || listPartner;
+        const partnerIndex = partners.findIndex(p => p.id === id);
+        if (partnerIndex !== -1) {
+            partners[partnerIndex] = {
+                id,
+                name: newName,
+                specialization: uniqueSpecializations.join(', '),
+                address: newAddress,
+                courseCount: courseCount,
+                hotline: newHotline,
+                website: newWebsite,
+                email: newEmail,
+                image: newImage
+            };
+            localStorage.setItem('partners', JSON.stringify(partners));
+        }
 
         const modalElement = document.getElementById('exampleModal');
         const modalInstance = bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement);
@@ -387,7 +481,10 @@ function searchPartners() {
         partner.id.toLowerCase().includes(searchTerm) ||
         partner.name.toLowerCase().includes(searchTerm) ||
         partner.specialization.toLowerCase().includes(searchTerm) ||
-        partner.address.toLowerCase().includes(searchTerm)
+        partner.address.toLowerCase().includes(searchTerm) ||
+        (partner.hotline && partner.hotline.toLowerCase().includes(searchTerm)) ||
+        (partner.website && partner.website.toLowerCase().includes(searchTerm)) ||
+        (partner.email && partner.email.toLowerCase().includes(searchTerm))
     );
 
     currentPage = 1;
@@ -429,18 +526,15 @@ document.addEventListener('DOMContentLoaded', () => {
 const logingAccount = JSON.parse(localStorage.getItem('logingAccount'));
 console.log(logingAccount);
 if (logingAccount) {
-    // Tên
     const nameLog = document.querySelector('.name-1');
     if (nameLog) {
         nameLog.textContent = logingAccount.username;
     }
-    // Email
     const emailLog = document.querySelector('.email');
     if (emailLog) {
         emailLog.textContent = logingAccount.userEmail;
         emailLog.style.color = '#667085';
         emailLog.style.fontSize = '14px';
-
     }
 }
 

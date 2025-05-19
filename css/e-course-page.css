@@ -17,6 +17,7 @@
   flex-direction: column;
   height: 100vh;
   border-right: 1px solid #e4e7ec;
+  padding: 32px 16px 0px;
 }
 /* Khối quản lí phía trên */
 .manager-item {
@@ -54,12 +55,13 @@
 ul {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 0px 8px;
+  gap: 12px;
+  padding: 30px 8px;
   height: fit-content;
 }
 .list-manager li {
-  font-size: 14px;
+  list-style: none;
+  font-size: 18px;
   padding: 8px 8px;
 }
 .list-manager li a {
@@ -69,7 +71,7 @@ ul {
   text-decoration: none;
   color: #344054;
   font-weight: 500;
-  font-size: 14px;
+  font-size: 16px;
 }
 .list-manager li a {
   position: relative;
@@ -100,8 +102,8 @@ ul {
   padding: 6px 6px;
 }
 .list-manager .menu-icon {
-  width: 20px;
-  height: 18px;
+  width: 25px;
+  height: 22px;
 }
 /* user account */
 .Account {
@@ -116,6 +118,7 @@ ul {
 .avt-present img {
   width: 35px;
   height: 35px;
+  border-radius: 50%;
 }
 .infor-account {
   display: flex;
@@ -130,16 +133,17 @@ ul {
   justify-content: space-between;
 }
 .user-name {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
 }
 .logOut-icon img {
-  width: 15px;
-  height: 15px;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
 }
 .user-email {
   padding: auto 10px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   color: #667085;
 }
@@ -187,8 +191,8 @@ a:hover::after {
   font-size: 14px;
 }
 .icon-home img {
-  width: 15px;
-  height: 16px;
+  width: 20px;
+  height: 22px;
 }
 .icon-nav img {
   width: 4px;
@@ -506,10 +510,10 @@ table thead #thead-row {
 }
 .around {
   position: absolute;
-  top: 50%;
+  top: 40%;
   left: 50%;
   bottom: 60%;
-  transform: translate(-50%, -95%);
+  transform: translate(-50%, -100%);
   width: 80vw;
   height: fit-content;
   display: flex;

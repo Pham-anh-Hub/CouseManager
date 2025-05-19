@@ -191,8 +191,20 @@ if (loginStatus) {
     // Logout
     const logoutBtn = document.querySelector(".logOut");
     logoutBtn.onclick = function () {
-        localStorage.setItem("loginStatus", JSON.stringify(false)); // Đặt trạng thái đăng nhập là false
-        window.location.href = "../html/Home-page.html"; // Chuyển hướng về trang đăng nhập
+        Swal.fire({
+            title: "Đăng xuất?",
+            text: "Bạn muốn đăng xuất?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Đăng xuất"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "Home-page.html";
+                localStorage.setItem("loginStatus", JSON.stringify(false));
+            }
+        });
     };
 
     document.querySelector(".major").addEventListener("change", function () {

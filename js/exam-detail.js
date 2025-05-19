@@ -66,7 +66,11 @@ function renderExamDetail() {
         saveExams(exams);
     }
     students = exam.students;
+    console.log(exam.course.split(" T")[0]);
+
     const studentList = courseList.find((course) => course.courseName == exam.course.split(" T")[0]);
+    console.log(studentList);
+
     console.log(studentList.courseStudent);
 
     document.getElementById('examDetailBox').style.display = '';
@@ -113,7 +117,6 @@ function renderStudentTable(array) {
     const startIdx = (currentPage - 1) * itemsPerPage;
     const endIdx = startIdx + itemsPerPage;
     const pageStudents = array.slice(startIdx, endIdx);
-    document.querySelector("#studentCount").textContent = array.length
     tableBody.innerHTML = array.map((s, idx) => `
         <tr style="height:72px;background:${(startIdx + idx) % 2 === 0 ? '#fff' : '#F8FAFC'};">
             <td class="student-name" style="margin-left: 2vw">${s.id}</td>

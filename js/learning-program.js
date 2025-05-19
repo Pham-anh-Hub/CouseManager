@@ -306,7 +306,7 @@ btnSaveUpdate.onclick = () => {
 function addThumnail(index) {
     console.log(index);
 
-    const srcThumnail = prompt("Nhập link ảnh");
+    const srcThumnail = prompt("Nhập link ảnh - (image address)");
     if (!srcThumnail) return;
 
     // Cập nhật vào mảng learningProgram đang thao tác
@@ -322,7 +322,7 @@ function addThumnail(index) {
 }
 
 function addVid(indexCourse, index) {
-    const srcVid = prompt("Nhập link video");
+    const srcVid = prompt("Nhập link video - (link youtube)");
     if (!srcVid) return;
 
     if (!Array.isArray(learningProgram[index].learningSrcVid)) {

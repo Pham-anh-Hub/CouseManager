@@ -53,25 +53,7 @@ function renderFAQList(array) {
 
 
 
-btnSaveUpdate.onclick = function () {
-    Swal.fire({
-        title: "Xác nhận cập nhật thay đổi ",
-        showDenyButton: true,
-        showCancelButton: true,
-        confirmButtonText: "Cập nhật",
-        denyButtonText: `Hủy`
-    }).then((result) => {
-        /* Read more about isConfirmed, isDenied below */
-        if (result.isConfirmed) {
-            Swal.fire("Đã cập nhật!", "", "success");
-            getAllQuestions();
-        } else if (result.isDenied) {
-            Swal.fire("Hủy cập nhật", "", "info");
-        }
-    });
 
-
-}
 renderFAQList(listFAQ);
 resetShow();
 
@@ -102,6 +84,26 @@ function addQuestion() {
 
     container.appendChild(newBlock);
 
+}
+btnSaveUpdate.onclick = function () {
+    Swal.fire({
+        title: "Xác nhận cập nhật thay đổi ",
+        showDenyButton: true,
+        showCancelButton: true,
+        confirmButtonText: "Cập nhật",
+        denyButtonText: `Hủy`
+    }).then((result) => {
+        /* Read more about isConfirmed, isDenied below */
+        if (result.isConfirmed) {
+            Swal.fire("Đã cập nhật!", "", "success");
+            console.log("caapj nhaatj");
+
+            getAllQuestions();
+        } else if (result.isDenied) {
+            Swal.fire("Hủy cập nhật", "", "info");
+        }
+    });
+
 
 }
 
@@ -125,7 +127,7 @@ function getAllQuestions() {
         const title = block.querySelector(".question-title")?.value.trim();
         const answer = block.querySelector(".question-answer")?.value.trim();
 
-        listFAQ.push({
+        listFAQ.unshift({
             id: listFAQ.length + 1,
             question: title,
             answer: answer

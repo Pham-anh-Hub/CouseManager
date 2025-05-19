@@ -4,6 +4,8 @@ const duplicateBtn = document.querySelector(".duplicate-course");
 const logingAccount = JSON.parse(localStorage.getItem("logingAccount"));
 
 
+
+
 const indexCourse = window.location.href.split("?course=");
 console.log("khóa học cần mở - ", courseList[indexCourse[1]]);
 const targetCourse = courseList[indexCourse[1]]; // Khóa học cần mở
@@ -23,6 +25,7 @@ if (loginStatus) {
     document.querySelector(".user-email").textContent = `${logingAccount.userEmail}`
 
     // set số lượng cho các thông tin khóa học
+    console.log(targetCourse);
 
     document.getElementById("expiredModal").style.display = "none";
     document.querySelector(".course-name").textContent = targetCourse.courseName;
@@ -32,6 +35,7 @@ if (loginStatus) {
     document.querySelector(".learned-object").textContent = targetCourse.learnObject;
     document.querySelector(".major").textContent = targetCourse.major;
     document.querySelector(".course-discript").textContent = targetCourse.courseDiscript;
+    document.querySelector(".training-center").textContent = targetCourse.organization;
 
     if (skillInCourse.length) {
         for (let i = 0; i < skillInCourse.length; i++) {
@@ -42,6 +46,9 @@ if (loginStatus) {
         document.querySelector(".list-skill").textContent = "Danh sách kĩ năng trống."
         document.querySelector(".list-skill").style.color = "#b54115";
     }
+
+
+
     // Nhân đôi khóa học
     duplicateBtn.onclick = () => {
         const newCourse = {

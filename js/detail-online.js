@@ -110,7 +110,7 @@ function renderFAQ() {
   for (let i = 0; i < FAQList.length; i++) {
     document.querySelector(".FAQ-list").innerHTML += `<div class="FAQ-item">
                 <span
-                  >Câu hỏi 1:
+                  >Câu hỏi ${i + 1}:
                   <div class="question-content">🤔 ${FAQList[i].question}?</div></span
                 >
                 <div class="answer-content">👉 ${FAQList[i].answer}</div>

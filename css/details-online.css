@@ -240,6 +240,12 @@ iframe {
   color: #344054;
   font-size: 30px;
   font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.FAQ-list .FAQ-item {
+  margin-top: 24px;
 }
 
 .question-content,

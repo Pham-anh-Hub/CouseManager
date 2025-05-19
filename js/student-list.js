@@ -194,6 +194,7 @@ function addLearner() {
                         renderPage(listLearner);
                         changePage(listLearner)
                         resetShow();
+                        exitModel();
                         // resetModal();
 
                     }
@@ -392,34 +393,42 @@ function ValidateInfor(email, fullname, dob) {
 
     // Kiểm tra email trùng
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const existedAccount = accountList.find((account) => account.email === email);
-    console.log(existedAccount);
-    console.log(existedAccount.name);
-    console.log(dob);
-    if (nameInput.value !== existedAccount.name) {
-        document.querySelector(".error-fullname").textContent = "Tên học viên không đúng"
-        nameInput.classList.add("error");
-        return false;
-    }
+    const existedAccount = accountList.find((account) => account.email == email);
+    if (existedAccount) {
+        console.log(existedAccount);
+        console.log(existedAccount.name);
+        console.log(dob);
+        if (nameInput.value !== existedAccount.name) {
+            document.querySelector(".error-fullname").textContent = "Tên học viên không đúng"
+            nameInput.classList.add("error");
+            return false;
+        }
 
-    if (!emailRegex.test(email)) {
-        document.querySelector(".error-email").textContent = "Email không hợp lệ";
-        emailLearner.classList.add("error");
-        return false;
-    }
-    const year = new Date(dobLearner.value).getFullYear();
-    if (year > 2007) {
-        document.querySelector(".error-dob").textContent = "Năm sinh không hợp lệ";
+        if (!emailRegex.test(email)) {
+            document.querySelector(".error-email").textContent = "Email không hợp lệ";
+            emailLearner.classList.add("error");
+            return false;
+        }
+        const year = new Date(dobLearner.value).getFullYear();
+        if (year > 2007) {
+            document.querySelector(".error-dob").textContent = "Năm sinh không hợp lệ";
+            dobLearner.classList.add("error");
+
+            return false;
+        }
+        if (!existedAccount) {
+            document.querySelector(".error-email").textContent = "Email không tồn tại trong hệ thống";
+            emailLearner.classList.add("error");
+            return false;
+        }
+        return true;
+    } else {
+        document.querySelector(".error-dob").textContent = "Tài khoản không tồn tại trong hệ thống";
         dobLearner.classList.add("error");
-
-        return false;
-    }
-    if (!existedAccount) {
-        document.querySelector(".error-email").textContent = "Email không tồn tại trong hệ thống";
         emailLearner.classList.add("error");
-        return false;
+        nameInput.classList.add("error");
+        return false
     }
-    return true;
 }
 
 document.querySelector(".form-group input").onkeyup = () => {

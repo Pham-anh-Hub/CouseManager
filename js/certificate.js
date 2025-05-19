@@ -342,7 +342,7 @@ if (loginStatus) {
 
 
 
-    filterCourseType();
+    // filterCourseType();
     // Logout
     const logoutBtn = document.querySelector(".logOut");
     logoutBtn.onclick = function () {

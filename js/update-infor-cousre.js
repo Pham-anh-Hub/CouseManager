@@ -2,6 +2,7 @@
 const loginStatus = JSON.parse(localStorage.getItem("loginStatus"));
 console.log("loginStatus", loginStatus);
 const courseList = JSON.parse(localStorage.getItem("courseList"));
+const partnerList = JSON.parse(localStorage.getItem("partners"));
 
 const indexCourse = window.location.href.split("?course=");
 console.log("khóa học cần mở - ", courseList[indexCourse[1]]);
@@ -11,6 +12,7 @@ const listLearner = targetCourse.courseStudent || [];
 const quantityLearner = document.querySelector(".quatity-learner");
 quantityLearner.textContent = listLearner.length;
 let listFAQ = targetCourse.courseFAQ || [];
+const programList = targetCourse.learningProgram;
 
 
 let skillValues = targetCourse.learnedSkill;
@@ -24,6 +26,17 @@ if (loginStatus === true) {
     document.querySelector(".cancel-update-btn").onclick = () => {
         window.location.href = `details-course.html?course=${indexCourse[1]}`
     };
+
+    document.querySelector(".courseMajor").addEventListener("change", function () {
+        const majorInput = document.querySelector(".courseMajor").value;
+        console.log(majorInput);
+
+        const partnerFilter = partnerList.filter((partner) => partner.specialization.includes(majorInput));
+        console.log(partnerFilter);
+        renderPartner(partnerFilter);
+    })
+
+
 } else {
     // Giả lập hết hạn đăng nhập sau 5 giây (demo)
     setTimeout(() => {
@@ -32,11 +45,11 @@ if (loginStatus === true) {
 }
 
 function renderInforCourse() {
-    const targetCourse = JSON.parse(localStorage.getItem("targetCourse"));
+    // const targetCourse = JSON.parse(localStorage.getItem("targetCourse"));   
     document.querySelector(".courseName").value = targetCourse.courseName
     document.querySelector(".learned-object").value = targetCourse.learnObject
     document.querySelector(".courseMajor").value = targetCourse.major
-    document.querySelector(".training-organize").value = targetCourse.organization
+    document.querySelector(".training-organize").value = ""
     document.querySelector(".discription-course").value = targetCourse.courseDiscript
     document.querySelector(".courseCost").value = targetCourse.courseCost.toLocaleString().split(",").join(".");
 }
@@ -184,11 +197,10 @@ function setUpdate() {
 function resetShow() {
     console.log(listFAQ);
 
-    if (listFAQ.length <= 0) {
-        document.querySelector(".number-question").textContent = "0";
-    } else {
-        document.querySelector(".number-question").textContent = `${listFAQ.length}`;
-    }
+    document.querySelector(".number-program").textContent = `${programList.length}`
+    document.querySelector(".number-question").textContent = `${listFAQ.length}`;
+
+
 }
 
 
@@ -207,4 +219,13 @@ function tostudent(indexCourse) {
 
 function showPreview() {
     window.location.href = `details-online.html?course=${indexCourse[1]}`
+}
+
+
+function renderPartner(array) {
+    document.querySelector(".training-organize").innerHTML = `<option value="0" selected>Trung tâm đào tạo</option>`;
+    for (let i = 0; i < array.length; i++) {
+        document.querySelector(".training-organize").innerHTML += `<option>${array[i].name}</option>`
+
+    }
 }

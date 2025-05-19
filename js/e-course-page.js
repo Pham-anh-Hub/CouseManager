@@ -187,7 +187,7 @@ if (loginStatus) {
 
 
 
-    filterCourseType();
+    filterCourseType()
     // Logout
     const logoutBtn = document.querySelector(".logOut");
     logoutBtn.onclick = function () {
@@ -258,7 +258,7 @@ function filterCourseType() {
         changePage(courseList);
     }
     mktCourse.onclick = () => {
-        filterListCourse = courseList.filter((course) => course.major === "Marketing");
+        filterListCourse = courseList.filter((course) => course.major == "Marketing");
         console.log(filterListCourse);
         mktCourse.classList.replace("block-inactive", "block-active");
         itCourse.classList.replace("block-active", "block-inactive");
@@ -271,7 +271,7 @@ function filterCourseType() {
         changePage(filterListCourse);
     }
     itCourse.onclick = () => {
-        filterListCourse = courseList.filter((course) => course.major === "Công nghệ thông tin");
+        filterListCourse = courseList.filter((course) => course.major == "CNTT");
         console.log(filterListCourse);
         itCourse.classList.replace("block-inactive", "block-active");
         mktCourse.classList.replace("block-active", "block-inactive");
@@ -284,7 +284,7 @@ function filterCourseType() {
         changePage(filterListCourse);
     }
     designCourse.onclick = () => {
-        filterListCourse = courseList.filter((course) => course.major === "Thiết kế");
+        filterListCourse = courseList.filter((course) => course.major == "Design");
         console.log(filterListCourse);
         designCourse.classList.replace("block-inactive", "block-active");
         itCourse.classList.replace("block-active", "block-inactive");
@@ -566,6 +566,17 @@ function editCourse(id) {
             }
         }
         document.querySelector(".course-cost").value = courseEdit.courseCost;
+
+        // Lấy thông tin ngành học để render ra đối tác
+        document.querySelector(".major").addEventListener("change", () => {
+            const majorSelect = document.querySelector(".major").value;
+            console.log(majorSelect);
+            const listPartner = partnerList.filter((partner) => partner.specialization.includes(majorSelect));
+            console.log(listPartner);
+
+
+        })
+
         // 
         document.querySelector(".edit-btn").onclick = function () {
             courseEdit.courseName = document.querySelector(".input-course-name").value;
@@ -687,7 +698,7 @@ function reFreshModel() {
     document.querySelector(".major").value = "0";
     document.querySelector(".organization").value = "0";
     document.querySelector(".discription").value = "";
-    document.querySelector(".skill-input").value = "";
+    // document.querySelector(".skill-input").value = "";
     document.querySelector(".course-cost").value = "";
     const inputsAndSelects = document.querySelectorAll('.modal-body input, .modal-body select');
     console.log(inputsAndSelects);

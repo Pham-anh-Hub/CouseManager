@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Các phần tử DOM
     const searchInput = document.querySelector('.filters-search__search-input');
     const tableBody = document.querySelector('.data-table__body');
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Biến phân trang
     let currentPage = 1;
-    const itemsPerPage = 10;
+    const itemsPerPage = 8;
     let totalPages = 1;
 
     // Avatar mặc định (base64 image)
@@ -30,151 +30,151 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Tải dữ liệu từ localStorage hoặc sử dụng dữ liệu mẫu
     let accounts = JSON.parse(localStorage.getItem('accounts')) || [
-    {
-        "id": "TK002343",
-        "name": "Nguyễn Thị Minh Anh",
-        "email": "minhanh2003@gmail.com",
-        "dob": "2003-03-15",
-        "phone": "0935123456",
-        "address": "Hà Nội",
-        "type": "Sinh viên",
-        "studentInfo": {
-            "school": "Học viện công nghệ BCVT (PTIT)",
-            "studentId": "20210315",
-            "course": "2021-2026",
-            "major": "Công nghệ Thông tin"
+        {
+            "id": "TK002343",
+            "name": "Nguyễn Thị Minh Anh",
+            "email": "minhanh2003@gmail.com",
+            "dob": "2003-03-15",
+            "phone": "0935123456",
+            "address": "Hà Nội",
+            "type": "Sinh viên",
+            "studentInfo": {
+                "school": "Học viện công nghệ BCVT (PTIT)",
+                "studentId": "20210315",
+                "course": "2021-2026",
+                "major": "Công nghệ Thông tin"
+            },
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
         },
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    },
-    {
-        "id": "TK002344",
-        "name": "Trần Văn Hùng",
-        "email": "hungtran94@yahoo.com",
-        "dob": "1994-07-22",
-        "phone": "0987654321",
-        "address": "TP. Hồ Chí Minh",
-        "type": "Giảng viên",
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    },
-    {
-        "id": "TK002345",
-        "name": "Lê Thị Hồng Nhung",
-        "email": "nhungle2001@gmail.com",
-        "dob": "2001-11-30",
-        "phone": "0912345678",
-        "address": "Đà Nẵng",
-        "type": "Sinh viên",
-        "studentInfo": {
-            "school": "Trường Đại học Khoa học Tự nhiên",
-            "studentId": "20211130",
-            "course": "2019-2024",
-            "major": "Khoa học Máy tính"
+        {
+            "id": "TK002344",
+            "name": "Trần Văn Hùng",
+            "email": "hungtran94@yahoo.com",
+            "dob": "1994-07-22",
+            "phone": "0987654321",
+            "address": "TP. Hồ Chí Minh",
+            "type": "Giảng viên",
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
         },
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    },
-    {
-        "id": "TK002346",
-        "name": "Phạm Quốc Bảo",
-        "email": "bao.pham89@gmail.com",
-        "dob": "1989-05-12",
-        "phone": "0978123456",
-        "address": "Cần Thơ",
-        "type": "Nhà trường",
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    },
-    {
-        "id": "TK002347",
-        "name": "Vũ Thị Thanh Tâm",
-        "email": "tamvu2004@outlook.com",
-        "dob": "2004-09-08",
-        "phone": "0905123789",
-        "address": "Hải Phòng",
-        "type": "Trợ giảng",
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    },
-    {
-        "id": "TK002348",
-        "name": "Hoàng Minh Đức",
-        "email": "duc.hoang95@gmail.com",
-        "dob": "1995-12-25",
-        "phone": "0945678901",
-        "address": "Bình Dương",
-        "type": "Nhân viên dịch vụ",
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    },
-    {
-        "id": "TK002349",
-        "name": "Đặng Thị Lan",
-        "email": "lan.dang2002@gmail.com",
-        "dob": "2002-04-18",
-        "phone": "0923456789",
-        "address": "Quảng Ninh",
-        "type": "Sinh viên",
-        "studentInfo": {
-            "school": "Trường Đại học Phenikaa",
-            "studentId": "20220418",
-            "course": "2020-2025",
-            "major": "Quản trị Kinh doanh"
+        {
+            "id": "TK002345",
+            "name": "Lê Thị Hồng Nhung",
+            "email": "nhungle2001@gmail.com",
+            "dob": "2001-11-30",
+            "phone": "0912345678",
+            "address": "Đà Nẵng",
+            "type": "Sinh viên",
+            "studentInfo": {
+                "school": "Trường Đại học Khoa học Tự nhiên",
+                "studentId": "20211130",
+                "course": "2019-2024",
+                "major": "Khoa học Máy tính"
+            },
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
         },
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    },
-    {
-        "id": "TK002350",
-        "name": "Bùi Quang Vinh",
-        "email": "vinhbui88@yahoo.com",
-        "dob": "1988-06-03",
-        "phone": "0967890123",
-        "address": "Khánh Hòa",
-        "type": "Giảng viên",
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    },
-    {
-        "id": "TK002351",
-        "name": "Ngô Thị Mai",
-        "email": "mai.ngo2000@gmail.com",
-        "dob": "2000-02-14",
-        "phone": "0936789012",
-        "address": "Thanh Hóa",
-        "type": "Sinh viên",
-        "studentInfo": {
-            "school": "Trường Đại học Khoa học Tự nhiên",
-            "studentId": "20200214",
-            "course": "2018-2023",
-            "major": "Khoa học Máy tính"
+        {
+            "id": "TK002346",
+            "name": "Phạm Quốc Bảo",
+            "email": "bao.pham89@gmail.com",
+            "dob": "1989-05-12",
+            "phone": "0978123456",
+            "address": "Cần Thơ",
+            "type": "Nhà trường",
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
         },
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    },
-    {
-        "id": "TK002352",
-        "name": "Lý Văn Tuấn",
-        "email": "tuanly97@gmail.com",
-        "dob": "1997-10-29",
-        "phone": "0989012345",
-        "address": "Hưng Yên",
-        "type": "Nhà trường",
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    },
-    {
-        "id": "TK002353",
-        "name": "Trương Thị Hà",
-        "email": "ha.truong2005@gmail.com",
-        "dob": "2005-01-07",
-        "phone": "0917890123",
-        "address": "Nam Định",
-        "type": "Trợ giảng",
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    },
-    {
-        "id": "TK002354",
-        "name": "Đoàn Minh Nhật",
-        "email": "nhatdoan93@gmail.com",
-        "dob": "1993-08-16",
-        "phone": "0941234567",
-        "address": "Quảng Nam",
-        "type": "Nhân viên dịch vụ",
-        "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
-    }
-];
+        {
+            "id": "TK002347",
+            "name": "Vũ Thị Thanh Tâm",
+            "email": "tamvu2004@outlook.com",
+            "dob": "2004-09-08",
+            "phone": "0905123789",
+            "address": "Hải Phòng",
+            "type": "Trợ giảng",
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
+        },
+        {
+            "id": "TK002348",
+            "name": "Hoàng Minh Đức",
+            "email": "duc.hoang95@gmail.com",
+            "dob": "1995-12-25",
+            "phone": "0945678901",
+            "address": "Bình Dương",
+            "type": "Nhân viên dịch vụ",
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
+        },
+        {
+            "id": "TK002349",
+            "name": "Đặng Thị Lan",
+            "email": "lan.dang2002@gmail.com",
+            "dob": "2002-04-18",
+            "phone": "0923456789",
+            "address": "Quảng Ninh",
+            "type": "Sinh viên",
+            "studentInfo": {
+                "school": "Trường Đại học Phenikaa",
+                "studentId": "20220418",
+                "course": "2020-2025",
+                "major": "Quản trị Kinh doanh"
+            },
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
+        },
+        {
+            "id": "TK002350",
+            "name": "Bùi Quang Vinh",
+            "email": "vinhbui88@yahoo.com",
+            "dob": "1988-06-03",
+            "phone": "0967890123",
+            "address": "Khánh Hòa",
+            "type": "Giảng viên",
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
+        },
+        {
+            "id": "TK002351",
+            "name": "Ngô Thị Mai",
+            "email": "mai.ngo2000@gmail.com",
+            "dob": "2000-02-14",
+            "phone": "0936789012",
+            "address": "Thanh Hóa",
+            "type": "Sinh viên",
+            "studentInfo": {
+                "school": "Trường Đại học Khoa học Tự nhiên",
+                "studentId": "20200214",
+                "course": "2018-2023",
+                "major": "Khoa học Máy tính"
+            },
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
+        },
+        {
+            "id": "TK002352",
+            "name": "Lý Văn Tuấn",
+            "email": "tuanly97@gmail.com",
+            "dob": "1997-10-29",
+            "phone": "0989012345",
+            "address": "Hưng Yên",
+            "type": "Nhà trường",
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
+        },
+        {
+            "id": "TK002353",
+            "name": "Trương Thị Hà",
+            "email": "ha.truong2005@gmail.com",
+            "dob": "2005-01-07",
+            "phone": "0917890123",
+            "address": "Nam Định",
+            "type": "Trợ giảng",
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
+        },
+        {
+            "id": "TK002354",
+            "name": "Đoàn Minh Nhật",
+            "email": "nhatdoan93@gmail.com",
+            "dob": "1993-08-16",
+            "phone": "0941234567",
+            "address": "Quảng Nam",
+            "type": "Nhân viên dịch vụ",
+            "avatar": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAACRSURBVHgB7Y+7DYAwDAVf+EjADAxBmXGyCWETRoGOkiGYAVEgQYcQXydxEylXWtadDQS8Q8msNtmPYUhVpl1VJhintafsR7BCaOonlgF6xCFAizgG/iMMge+IuA6UzDdYs+l2WJrzhOmDQ3c7WMCQ9w9F0w6zviXBwrOcKfAuZwh8yx0D/3KHAE1uhZKFRsArdvelKzKR3+PhAAAAAElFTkSuQmCC"
+        }
+    ];
 
     // Lấy id tài khoản từ URL
     function getAccountIdFromUrl() {
@@ -281,7 +281,7 @@ document.addEventListener('DOMContentLoaded', function() {
         `).join('');
         // Gắn lại sự kiện click
         accountTabsList.querySelectorAll('.account-tabs__button').forEach(btn => {
-            btn.addEventListener('click', function() {
+            btn.addEventListener('click', function () {
                 const type = this.getAttribute('data-type');
                 currentTab = type;
                 renderAccountTabs();
@@ -346,7 +346,7 @@ document.addEventListener('DOMContentLoaded', function() {
             addAccountForm.addEventListener('submit', handleAddAccountSubmit);
         }
 
-        document.addEventListener('click', function(event) {
+        document.addEventListener('click', function (event) {
             if (event.target.closest('.data-table__action-button--delete')) {
                 const button = event.target.closest('.data-table__action-button--delete');
                 const accountId = button.dataset.id;
@@ -358,7 +358,7 @@ document.addEventListener('DOMContentLoaded', function() {
             button.addEventListener('click', handleEdit);
         });
 
-        document.addEventListener('change', function(event) {
+        document.addEventListener('change', function (event) {
             if (event.target.matches('.avatar-upload__file-input')) {
                 const file = event.target.files[0];
                 if (file) {
@@ -371,7 +371,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         return;
                     }
                     const reader = new FileReader();
-                    reader.onload = function(e) {
+                    reader.onload = function (e) {
                         const avatarPreview = event.target.closest('.avatar-upload').querySelector('.avatar-upload__preview');
                         avatarPreview.innerHTML = `<img src="${e.target.result}" alt="Avatar preview" class="avatar-upload__preview-image">`;
                     };
@@ -383,7 +383,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Đóng modal khi ấn nút Hủy
         if (cancelModalButton && editAccountModal) {
-            cancelModalButton.addEventListener('click', function(e) {
+            cancelModalButton.addEventListener('click', function (e) {
                 e.preventDefault();
                 editAccountModal.classList.add('hidden');
             });
@@ -686,15 +686,15 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function generateAccountId() {
-        const lastId = accounts.length > 0 ? 
+        const lastId = accounts.length > 0 ?
             parseInt(accounts[accounts.length - 1].id.replace('TK', '')) : 0;
         return `TK${String(lastId + 1).padStart(6, '0')}`;
     }
 
     function handleSearch(event) {
         const searchTerm = event.target.value.toLowerCase();
-        const filteredAccounts = accounts.filter(account => 
-            account.id.toLowerCase().includes(searchTerm) || 
+        const filteredAccounts = accounts.filter(account =>
+            account.id.toLowerCase().includes(searchTerm) ||
             account.email.toLowerCase().includes(searchTerm)
         );
         renderTable(filteredAccounts);
@@ -723,7 +723,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const startIndex = (currentPage - 1) * itemsPerPage;
         const endIndex = startIndex + itemsPerPage;
         const paginatedData = data.slice(startIndex, endIndex);
-        
+
         totalPages = Math.ceil(data.length / itemsPerPage);
         updatePaginationUI();
 
@@ -811,7 +811,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function checkRequiredColumns(headers, requiredFields) {
         const normalizedHeaders = headers.map(normalizeHeader);
-        const missingColumns = Object.keys(requiredFields).filter(field => 
+        const missingColumns = Object.keys(requiredFields).filter(field =>
             !normalizedHeaders.includes(field)
         );
         return missingColumns;
@@ -931,7 +931,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const fileInput = document.createElement('input');
         fileInput.type = 'file';
         fileInput.accept = '.xlsx,.xls,.csv';
-        
+
         fileInput.addEventListener('change', (event) => {
             const file = event.target.files[0];
             if (file) {
@@ -1022,7 +1022,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 reader.readAsArrayBuffer(file);
             }
         });
-        
+
         fileInput.click();
     }
 
@@ -1070,7 +1070,7 @@ document.addEventListener('DOMContentLoaded', function() {
         };
     }
 
-        
+
     // Toast notification chuẩn hóa cho xóa, thêm, cập nhật
     function showToast(type, message) {
         // Xóa toast cũ nếu có

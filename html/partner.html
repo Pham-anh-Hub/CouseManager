@@ -99,7 +99,12 @@
                     ><img
                       src="../assest/icon/Log-out.png"
                       alt=""
-                      style="width: 20px; height: 20px; cursor: pointer"
+                      style="
+                        width: 20px;
+                        height: 20px;
+                        cursor: pointer;
+                        margin-left: 1vw;
+                      "
                   /></span>
                 </div>
                 <div class="email">
@@ -269,6 +274,7 @@
           <div class="modal-header" style="border-bottom: none">
             <h5 class="modal-title">Thêm đối tác</h5>
             <button
+              onclick="resetForm()"
               type="button"
               class="btn-close"
               data-bs-dismiss="modal"
@@ -407,6 +413,7 @@
           </div>
           <div class="modal-footer">
             <button
+              onclick="resetForm()"
               type="button"
               class="btn btn-secondary"
               data-bs-dismiss="modal"

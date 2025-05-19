@@ -554,3 +554,26 @@ function logOut() {
         }
     });
 }
+
+function resetForm() {
+    const form = document.getElementById('exampleModal');
+
+    // 1. Xoá các thông báo lỗi
+    const errorMessages = form.querySelectorAll('.error-message');
+    errorMessages.forEach(error => error.remove());
+
+    // 2. Xoá viền đỏ ở các input
+    const inputs = form.querySelectorAll('input, textarea, select');
+    inputs.forEach(input => {
+        input.style.border = '';
+    });
+
+    // 3. Reset giá trị của các input (trừ input type="button")
+    form.reset();
+
+    //  Reset avatar nếu có upload ảnh
+    const avatarImg = document.getElementById('preview-image');
+    if (avatarImg) {
+        avatarImg.src = '../assest/icon/Avatar.png'; // Đặt lại ảnh mặc định
+    }
+}

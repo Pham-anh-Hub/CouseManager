@@ -1,108 +1,3 @@
-// const courses = [
-//     {
-//         id: 1,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003001",
-//         courseCost: 1000000,
-//         courseName: "Nhập môn Lập trình C++",
-//         link: "../html/details-course.html",
-//         organization: "FPT Software",
-//         hours: 24,
-//         learningDuration: 2,
-//         learningMethod: "E-learning",
-//         learnedSkill: [],
-//         learnObject: "Mới bắt đầu",
-//         major: "Công nghệ thông tin",
-//         courseDiscript: "Khóa học cung cấp kiến thức nền tảng về ngôn ngữ lập trình C++, giúp người học làm quen với tư duy lập trình và cấu trúc cơ bản của chương trình.",
-//         learnerCourse: [],
-//     },
-//     {
-//         id: 2,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003002",
-//         courseCost: 1000000,
-//         courseName: "Thiết kế giao diện Web với HTML & CSS",
-//         link: "../html/details-course.html",
-//         organization: "Rikkei Academy",
-//         hours: 30,
-//         learningDuration: 3,
-//         learningMethod: "E-learning",
-//         learnedSkill: [],
-//         learnObject: "Mới bắt đầu",
-//         major: "Công nghệ thông tin",
-//         courseDiscript: "Học cách tạo giao diện web thân thiện và chuẩn responsive bằng HTML và CSS, dành cho người mới bắt đầu.",
-//         learnerCourse: [],
-//     },
-//     {
-//         id: 3,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003003",
-//         courseCost: 1000000,
-//         courseName: "JavaScript cơ bản cho Web Developer",
-//         link: "../html/details-course.html",
-//         organization: "CodeGym",
-//         hours: 28,
-//         learningDuration: 2.5,
-//         learningMethod: "E-learning",
-//         learnedSkill: [],
-//         learnObject: "Đã bắt đầu",
-//         major: "Thiết kế",
-//         courseDiscript: "Làm quen với cú pháp JavaScript và cách sử dụng ngôn ngữ này để tương tác với trang web.",
-//         learnerCourse: [],
-//     },
-//     {
-//         id: 4,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003004",
-//         courseCost: 1000000,
-//         courseName: "Lập trình Python cơ bản",
-//         link: "../html/details-course.html",
-//         organization: "FUNiX",
-//         hours: 35,
-//         learningDuration: 4,
-//         learningMethod: "E-learning",
-//         learnedSkill: [],
-//         learnObject: "Mới bắt đầu",
-//         major: "Công nghệ thông tin",
-//         courseDiscript: "Khóa học hướng dẫn lập trình cơ bản với Python, phù hợp với người mới bắt đầu trong lĩnh vực lập trình và phân tích dữ liệu.",
-//         learnerCourse: [],
-//     },
-// ]
-// {
-//     id: 5,
-//     courseImg: "../assest/img/course1.png",
-//     courseCode: "TK003005",
-//         courseCost: 1000000,
-//         courseName: "MySQL cho nhà thiết kế web",
-//         link: "../html/details-course.html",
-//         organization: "TechMaster",
-//         hours: 32,
-//         learningDuration: 3,
-//         learningMethod: "E-learning",
-//         learnedSkill: [],
-//         learnObject: "Đã bắt đầu",
-//         major: "Thiết kế",
-//         courseDiscript: "Học cách sử dụng cơ sở dữ liệu MySQL để hỗ trợ các dự án thiết kế web tương t,ác."
-//  learnerCourse: [],    
-// },
-//     {
-//         id: 6,
-//         courseImg: "../assest/img/course1.png",
-//         courseCode: "TK003006",
-//         courseCost: 1000000,
-//         courseName: "Lập trình Java cơ bản cho người mới",
-//         link: "../html/details-course.html",
-//         organization: "FPT",
-//         hours: 40,
-//         learningDuration: 5,
-//         learningMethod: "E-learning",
-//         learnedSkill: [],
-//         learnObject: "Đã bắt đầu",
-//         major: "Marketing",
-//         courseDiscript: "Giới thiệu ngôn ngữ lập trình Java cơ bản và các ứng dụng thực tiễn trong Marketing số."
-//     },
-// ]
-// localStorage.setItem("courseList", JSON.stringify(courses));
 const courseList = JSON.parse(localStorage.getItem("courseList")) || []; // Lấy danh sách khóa học từ localStorage
 const logingAccount = JSON.parse(localStorage.getItem("logingAccount"));
 // const courseList = JSON.parse(localStorage.getItem("courseList")) || [];
@@ -187,7 +82,7 @@ if (loginStatus) {
 
 
 
-    filterCourseType()
+    filterCourseType();
     // Logout
     const logoutBtn = document.querySelector(".logOut");
     logoutBtn.onclick = function () {
@@ -245,6 +140,14 @@ function filterCourseType() {
     renderCourseList(courseList);
     renderPage(courseList);
     changePage(courseList);
+
+    const mktNumber = courseList.filter((course) => course.major == "Marketing");
+    document.querySelector(".mkt-number").textContent = mktNumber.length;
+    const cnttNumber = courseList.filter((course) => course.major == "CNTT");
+    document.querySelector(".cntt-number").textContent = cnttNumber.length;
+    const designNumber = courseList.filter((course) => course.major == "Design");
+    document.querySelector(".design-number").textContent = designNumber.length;
+
     totalCourse.onclick = () => {
 
         totalCourse.classList.replace("block-inactive", "block-active");
@@ -481,7 +384,7 @@ function addCourseToList() {
                 const newCourse = {
                     id: courseList.length + 1, // Tạo id tự động tăng dần
                     courseImg: "../assest/img/course1.png", // Hình ảnh khóa học
-                    courseCode: `TK00${Math.round(Math.random() * 100)}`, // Mã khóa học
+                    courseCode: `TK00${Math.round(Math.random() * 1000)}`, // Mã khóa học
                     courseName: courseName, // Tên khóa học
                     link: "../html/update-infor-course.html", // Đường dẫn đến trang cập nhật thông tin khóa học
                     hours: Math.round(Math.random() * 20), // Số giờ học

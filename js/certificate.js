@@ -13,13 +13,15 @@ const loginStatus = JSON.parse(localStorage.getItem("loginStatus")) || ""; // L�
 let certificateToDeleteId = null;
 let currentPage = 1;
 const itemsPerPage = 5;
-
 let listCertificates = [
     { id: 'TK000001', name: 'Chứng chỉ Khóa học lập trình C++', examDate: '2025-05-01', description: 'Khóa học lập trình C++ giúp người học nắm vững cú pháp, tư duy lập trình và kỹ năng phát triển phần mềm cơ bản.' },
     {
         id: 'TK000002', name: 'Chứng chỉ Khóa học lập trình Python', examDate: '2025-05-02', description: 'Khóa học lập trình Python trang bị kiến thức cơ bản về cú pháp, cấu trúc dữ liệu và ứng dụng thực tế trong lập trình.'
     },
 ];
+
+
+
 
 function updatePagination(totalItems) {
     const totalPages = Math.ceil(totalItems / itemsPerPage);
@@ -139,6 +141,7 @@ function validateForm() {
     return isValid;
 }
 
+
 function showError(inputElement, message) {
     const errorElement = document.createElement('div');
     errorElement.className = 'error-message';
@@ -164,6 +167,18 @@ function showError(inputElement, message) {
         },
         { once: true }
     );
+}
+
+function resetError() {
+    // Xóa tất cả các phần tử lỗi
+    const errors = document.querySelectorAll('.error-message');
+    errors.forEach(error => error.remove());
+
+    // Reset lại border của tất cả input, textarea, select
+    const fields = document.querySelectorAll('input, textarea, select');
+    fields.forEach(field => {
+        field.style.border = '';
+    });
 }
 
 function handleSaveCertificate(e) {
@@ -263,7 +278,7 @@ function searchCertificate() {
     const certificates = JSON.parse(localStorage.getItem('certificates')) || listCertificates;
 
     const filteredCertificates = certificates.filter((certificate) =>
-        certificate.name.toLowerCase().includes(searchTerm)
+        certificate.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
     currentPage = 1;
@@ -335,20 +350,8 @@ function logOut() {
 if (loginStatus) {
     console.log("Đã đăng nhập");
     document.getElementById("expiredModal").style.display = "none";
-
-    // // set tài khoản người dùng
-    // document.querySelector(".user-name").textContent = `${loggingAccount.username}`
-    // document.querySelector(".user-email").textContent = `${loggingAccount.userEmail}`
-
-
-
-    // filterCourseType();
     // Logout
-    const logoutBtn = document.querySelector(".logOut");
-    logoutBtn.onclick = function () {
-        localStorage.setItem("loginStatus", JSON.stringify(false)); // Đặt trạng thái đăng nhập là false
-        window.location.href = "../html/Home-page.html"; // Chuyển hướng về trang đăng nhập
-    };
+
 } else {
     // Giả lập hết hạn đăng nhập sau 5 giây (demo)
     setTimeout(() => {

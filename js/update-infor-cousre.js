@@ -49,7 +49,11 @@ function renderInforCourse() {
     document.querySelector(".courseName").value = targetCourse.courseName
     document.querySelector(".learned-object").value = targetCourse.learnObject
     document.querySelector(".courseMajor").value = targetCourse.major
-    document.querySelector(".training-organize").value = ""
+    console.log(targetCourse.major);
+    console.log(targetCourse.organization);
+
+    document.querySelector(".training-organize").value = targetCourse.organization;
+
     document.querySelector(".discription-course").value = targetCourse.courseDiscript
     document.querySelector(".courseCost").value = targetCourse.courseCost.toLocaleString().split(",").join(".");
 }

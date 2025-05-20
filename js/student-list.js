@@ -261,12 +261,11 @@ function resetShow() {
     let listFAQ = targetCourse.courseFAQ || [];
     if (listFAQ.length <= 0) {
         // document.querySelector(".empty-question").display = "block";
-        document.querySelector(".empty-question").textContent = "Danh sách câu hỏi trống";
         document.querySelector(".number-question").textContent = "0";
 
     } else {
         // document.querySelector(".empty-question").display = "none";
-        document.querySelector(".number-question").textContent = `${listFAQ.length}`;
+        document.querySelector(".number-question").textContent = listFAQ.length;
     }
 }
 

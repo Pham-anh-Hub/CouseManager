@@ -168,19 +168,6 @@
                 onchange="importCourse()"
               />
 
-              <div class="select-input">
-                <select class="import-select">
-                  <option selected value="">Nhập từ file</option>
-                  <option value="">upload file</option>
-                  <option value="">tải template</option>
-                </select>
-                <!-- <img
-                  style="width: 10px; height: 6px"
-                  class="chevron-down"
-                  src="../assest/icon/chevron-down.png"
-                  alt=""
-                /> -->
-              </div>
               <button onclick="addCourseToList()" class="add-course">
                 <img
                   style="width: 12px; height: 12px"
@@ -198,12 +185,14 @@
                 Tất cả
                 <span></span>
               </li>
-              <li class="block-inactive" id="IT-course">CNTT <span></span></li>
+              <li class="block-inactive" id="IT-course">
+                CNTT <span class="cntt-number"></span>
+              </li>
               <li class="block-inactive" id="mkt-course">
-                Marketing <span></span>
+                Marketing <span class="mkt-number"></span>
               </li>
               <li class="block-inactive" id="design-course">
-                Thiết kế <span></span>
+                Thiết kế <span class="design-number"></span>
               </li>
             </ul>
           </div>

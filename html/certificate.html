@@ -71,9 +71,9 @@
                         <div class="nameandemail">
                             <div class="name">
                                 <span class="name-1">Vũ Đình Kiên</span>
-                                <a href="../html/Home-page.html" onclick="logOut()"><span><img
+                                <span><img onclick="logOut()"
                                             src="../assest/icon/Log-out.png" alt=""
-                                            style="width: 20px; height: 20px;cursor: pointer;margin-left: 1vw;"></span></a>
+                                            style="width: 20px; height: 20px;cursor: pointer;margin-left: 1vw;"></span>
                             </div>
                             <div class="email">
                                 <span style="color: #667085">kienvu@phenikaa.com</span>
@@ -178,7 +178,7 @@
             <div class="modal-content">
                 <div class="modal-header" style="border-bottom: none;">
                     <h5 class="modal-title" id="exampleModalLabel">Thêm chứng chỉ</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" onclick="resetError()" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body" style="display: flex; gap: 32px;">
 
@@ -204,7 +204,7 @@
                     </form>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="resetError()">Hủy</button>
                     <button type="button" class="btn btn-primary" id="saveCertificateButton">Thêm chứng chỉ</button>
                 </div>
             </div>

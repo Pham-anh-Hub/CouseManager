@@ -136,7 +136,6 @@ function filterCourseType() {
     const mktCourse = document.querySelector("#mkt-course");
     const designCourse = document.querySelector("#design-course");
     let filterListCourse = [];
-    console.log(filterListCourse);
     renderCourseList(courseList);
     renderPage(courseList);
     changePage(courseList);
@@ -223,7 +222,7 @@ function renderCourseList(array) {
                   ${array[i].courseName}
                 </td>
                 <td>${array[i].organization}</td>
-                <td style="color:#667085;">${array[i].hours}</td>
+                <td class="courseNumber" style="color:#667085;">${array[i].hours}</td>
                 <td style="color:#667085;">${array[i].learningDuration}</td>
                 <td onclick="deleteCourse(${array[i].id})" class="deleteIcon">
                   <img src="../assest/icon/Delete.png" />
